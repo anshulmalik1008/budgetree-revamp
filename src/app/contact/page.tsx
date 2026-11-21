@@ -122,9 +122,9 @@ export default function ContactPage() {
                 className="mt-8 space-y-4"
               >
                 {[
-                  { icon: Mail, t: "hello@budgetree.in", s: "Sales, support & partnerships" },
-                  { icon: Phone, t: "+91 98-7654-3210", s: "Mon–Sat · 9:30–18:30 IST" },
-                  { icon: MapPin, t: "New Delhi, India", s: "Serving 175+ countries" },
+                  { icon: Mail, t: "support@budgetree.in", s: "Sales, support & partnerships" },
+                  { icon: Phone, t: "+91 9193911100", s: "Mon–Sat · 9:30–18:30 IST" },
+                  { icon: MapPin, t: "Greater Noida west , India",  },
                 ].map((c) => (
                   <li
                     key={c.t}
