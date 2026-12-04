@@ -8,7 +8,7 @@ export default function Page() {
     <main className="min-h-screen bg-base px-4 pb-24 pt-28 text-fg sm:px-6">
       <div className="mx-auto max-w-7xl">
         <Link href="/" className="inline-flex items-center gap-2 text-sm text-fg/60 hover:text-fg"><ArrowLeft className="h-4 w-4" /> Back to home</Link>
-        <div className="mt-12 rounded-[2.5rem] bg-gradient-to-br from-volt via-[#D8FF6B] to-mint px-8 py-16 text-coal sm:px-14 sm:py-20">
+        <div className="mt-12 rounded-[2.5rem] bg-[linear-gradient(135deg,#CDFB47_0%,#B8F5A0_38%,#8FE8D8_72%,#A9C4FF_100%)] px-8 py-16 text-coal sm:px-14 sm:py-20">
           <p className="text-xs font-extrabold uppercase tracking-[0.2em]">Neo Plus / Payout Links</p>
           <h1 className="mt-6 max-w-4xl font-display text-4xl font-extrabold tracking-tight sm:text-6xl">Simpler payout collection workflows.</h1>
           <p className="mt-6 max-w-2xl text-base leading-8 text-coal/75 sm:text-lg">Create and share payout requests with recipients through a guided flow.</p>

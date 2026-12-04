@@ -120,10 +120,21 @@ body {
 }
 
 /* Dotted grid backdrop (theme-aware) */
+/* Backdrop grid: fine circuit lines + a soft electric aurora (Juspay-style) */
 .dot-grid,
 .dot-grid-dark {
-  background-image: radial-gradient(rgb(var(--c-line) / 0.14) 1px, transparent 1px);
-  background-size: 26px 26px;
+  background-image:
+    radial-gradient(ellipse 60% 45% at 78% 0%, rgb(var(--c-electric) / 0.16), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 10% 10%, rgb(var(--c-violet) / 0.10), transparent 70%),
+    linear-gradient(rgb(var(--c-line) / 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--c-line) / 0.055) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+}
+.dot-grid-dark {
+  background-image:
+    linear-gradient(rgb(11 15 14 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(11 15 14 / 0.06) 1px, transparent 1px);
+  background-size: 56px 56px, 56px 56px;
 }
 
 /* Pause marquee on hover */

@@ -119,7 +119,7 @@ const Divider = () => <div className="mx-3 my-3 h-px bg-line/10" />;
 
 function Panel({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={cn("overflow-hidden rounded-3xl border border-line/10 bg-raise shadow-card", className)}>
+    <div className={cn("overflow-hidden rounded-[1.75rem] border border-line/10 bg-raise shadow-[0_40px_90px_-30px_rgba(0,0,0,0.5)]", className)}>
       {children}
     </div>
   );

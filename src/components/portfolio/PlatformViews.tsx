@@ -107,7 +107,7 @@ function HeroCtas() {
 export function PlatformIndex() {
   return (
     <main className="relative overflow-hidden pb-10 pt-36">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[600px] dot-grid opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[600px] dot-grid opacity-90 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
       <div className="pointer-events-none absolute -right-40 top-10 h-[520px] w-[520px] rounded-full glow-volt" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <Crumbs items={[{ label: "Home", href: "/" }, { label: "Products" }]} />
@@ -196,7 +196,7 @@ export function CategoryView({ slug }: { slug: string }) {
   return (
     <main className="relative overflow-x-clip">
       <section ref={ref} className="relative pb-20 pt-36">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[700px] dot-grid opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[700px] dot-grid opacity-90 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
         <div
           className="pointer-events-none absolute -right-40 -top-20 h-[620px] w-[620px] rounded-full"
           style={{ background: `radial-gradient(circle, ${col(c.tone, 0.2)} 0%, transparent 70%)` }}
@@ -204,9 +204,13 @@ export function CategoryView({ slug }: { slug: string }) {
         <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.1fr_1fr]">
           <div>
             <Crumbs items={[{ label: "Home", href: "/" }, { label: "Products", href: "/platform" }, { label: c.name }]} />
-            <p className="mt-6 text-xs font-bold uppercase tracking-[0.22em]" style={{ color: col(c.tone) }}>
+            <span
+              className="mt-6 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] sm:text-[11px]"
+              style={{ color: col(c.tone), background: col(c.tone, 0.1), borderColor: col(c.tone, 0.25) }}
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-current" />
               {c.index} · {c.eyebrow}
-            </p>
+            </span>
             <h1 className="mt-4 font-display text-4xl font-bold leading-[1.04] tracking-tight text-fg sm:text-6xl">
               <WordsIn text={c.headline} />
             </h1>
@@ -414,7 +418,7 @@ export function OfferingView({ category, slug }: { category: string; slug: strin
     <main className="relative overflow-x-clip">
       {/* HERO */}
       <section className="relative overflow-hidden pb-16 pt-32 sm:pt-36">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[700px] dot-grid opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[700px] dot-grid opacity-90 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
         <motion.div
           className="pointer-events-none absolute -left-40 top-0 h-[560px] w-[560px] rounded-full"
           style={{ background: `radial-gradient(circle, ${col(tone, 0.18)} 0%, transparent 70%)` }}

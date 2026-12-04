@@ -94,8 +94,10 @@ function Column({ c }: { c: Col }) {
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-line/10 bg-raise">
-      <div className="pointer-events-none absolute -bottom-40 left-1/2 h-80 w-[900px] -translate-x-1/2 rounded-full glow-volt" />
+    <footer className="relative overflow-hidden bg-raise">
+      {/* signature gradient hairline */}
+      <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgb(var(--c-electric)/0.7),rgb(var(--c-cyan)/0.7),rgb(var(--c-acc)/0.7),transparent)]" />
+      <div className="pointer-events-none absolute -bottom-40 left-1/2 h-80 w-[900px] -translate-x-1/2 rounded-full opacity-70" style={{ background: "radial-gradient(circle, rgb(var(--c-electric) / 0.18), transparent 70%)" }} />
       <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6">
         {/* Top: brand + newsletter */}
         <div className="grid gap-10 border-b border-line/10 pb-12 lg:grid-cols-[1.2fr_1fr]">
@@ -147,6 +149,13 @@ export default function Footer() {
           {MORE_COLS.map((c) => (
             <Column key={c.head} c={c} />
           ))}
+        </div>
+
+        {/* oversized wordmark */}
+        <div aria-hidden className="pointer-events-none select-none overflow-hidden border-t border-line/10 pt-8">
+          <p className="bt-grad-text text-center font-display text-[17vw] font-bold leading-[0.9] tracking-[-0.05em] opacity-25 xl:text-[215px]">
+            budgetree
+          </p>
         </div>
 
         <div className="flex flex-col items-center justify-between gap-4 border-t border-line/10 pt-6 text-xs text-fg/45 md:flex-row">

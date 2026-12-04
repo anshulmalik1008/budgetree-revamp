@@ -202,7 +202,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
     <motion.div
       role="status"
       aria-label="Loading Budgetree"
-      className="bt-preloader fixed inset-0 z-[2147483647] flex flex-col overflow-hidden bg-[#0B0F0E] font-display text-[#F4F0E6]"
+      className="bt-preloader fixed inset-0 z-[2147483647] flex flex-col overflow-hidden bg-[#070B10] font-display text-[#F4F0E6]"
       exit={{ y: "-100%" }}
       transition={{ duration: 0.7, ease: EASE }}
     >

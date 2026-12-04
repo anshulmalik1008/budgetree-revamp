@@ -164,15 +164,15 @@ export default function Navbar() {
         className="fixed inset-x-0 top-0 z-50"
       >
         {/* Nav pill */}
-        <div
-          className={cn(
-            "transition-all duration-300",
-            scrolled
-              ? "border-b border-line/10 bg-base/90"
-              : "border-b border-transparent bg-transparent"
-          )}
-        >
-          <nav className="relative mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 py-3 sm:px-6 xl:gap-4">
+        <div className="px-2.5 pt-2.5 sm:px-4 sm:pt-3">
+          <nav
+            className={cn(
+              "relative mx-auto flex max-w-[1380px] items-center justify-between gap-3 rounded-2xl border px-3 py-2.5 transition-all duration-300 sm:px-4 xl:gap-4",
+              scrolled || open
+                ? "border-line/10 bg-raise/85 shadow-[0_12px_40px_-18px_rgba(0,0,0,0.45)] backdrop-blur-xl"
+                : "border-line/[0.07] bg-raise/30 backdrop-blur-md"
+            )}
+          >
             <a href="/" aria-label="Budgetree home">
               <Logo />
             </a>
