@@ -76,7 +76,9 @@ export async function POST(req: NextRequest) {
     const output = new ReadableStream({
       start(controller) {
         // The original Tara ZIP widget expects newline-delimited JSON.
-        const statements = answer.match(/[^.!?\u0964\n]+[.!?\u0964\n]?/g) || [answer];
+        // Split after sentence ends and newlines without dropping any characters,
+        // so line breaks and numbered lists reach the widget intact.
+        const statements = answer.split(/(?<=[.!?\u0964\n])/);
         let pending = "";
         for (const statement of statements) {
           pending += statement;
@@ -85,6 +87,11 @@ export async function POST(req: NextRequest) {
           pending = "";
         }
         if (pending) controller.enqueue(encoder.encode(JSON.stringify({ t: "text", v: pending }) + "\n"));
+        // Visitors asking for a demo, callback, pricing or sales get Tara's lead form
+        const wantsContact = /\b(demo|callback|call back|call me|contact|sales|quote|quotation|pricing|price|baat|sampark)\b|डेमो|संपर्क|कॉल|बात/i.test(last.content);
+        if (wantsContact && data.leadDone !== true) {
+          controller.enqueue(encoder.encode(JSON.stringify({ t: "action", v: "lead_form" }) + "\n"));
+        }
         controller.enqueue(encoder.encode(JSON.stringify({ t: "done" }) + "\n"));
         controller.close();
       }

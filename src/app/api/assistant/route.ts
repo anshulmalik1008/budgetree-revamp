@@ -4,30 +4,113 @@ import { products as suiteProducts } from "@/data/suiteProducts";
 import { SERVICES } from "@/data/services";
 import { POSTS } from "@/data/blog";
 import { LEGAL } from "@/data/legal";
-import { PRODUCTS } from "@/data/products";
+import { CATEGORIES } from "@/data/portfolio";
+import { CATEGORY_FAQS, PROGRAM_TYPES, getDetails } from "@/data/portfolioDetails";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 type Language = "en" | "hi" | "hinglish";
 type HistoryItem = { role: "user" | "assistant"; text: string };
-type Document = { name: string; aliases: string[]; description: string; details: string[]; keywords: string[]; source: string; href: string };
+type Document = { name: string; aliases: string[]; description: string; details: string[]; keywords: string[]; source: string; href: string; weight?: number };
 
+/* Old product names map onto the new portfolio offerings. Their curated notes
+   are folded into the matching offering so answers stay rich. */
+const LEGACY: Record<string, { into: string; aliases: string[] }> = {
+  rewardx: { into: "reward-store", aliases: ["rewardx", "reward x", "rewardsx", "reward points", "reward codes", "reward links", "reward api", "reward marketplace"] },
+  loyaltyx: { into: "channel-loyalty", aliases: ["loyaltyx", "loyalty x", "dealer one", "dealerone", "omnism"] },
+  upi: { into: "qr-cashtoken", aliases: ["upi rewards", "upi reward", "cash token", "cashtoken", "cash tokens", "upi cashback", "digital qr", "qr cash", "qr code cashback"] },
+  payouts: { into: "payouts", aliases: ["payout api", "bulk payout", "connected banking"] },
+  bills: { into: "bill-payments", aliases: ["bbps", "bharat connect", "bill pay"] },
+};
+const legacyFor = (slug: string) => Object.entries(LEGACY).filter(([, v]) => v.into === slug);
+
+const EXTRA_ALIASES: Record<string, string[]> = {
+  "channel-loyalty": ["vyapaarx", "vyapaar x", "channel loyalty", "distributor loyalty", "sfa", "sales force automation", "चैनल लॉयल्टी", "व्यापारएक्स"],
+  "dealer-loyalty": ["dealer loyalty", "dealer program", "dealer scheme", "डीलर लॉयल्टी", "डीलर"],
+  "retailer-loyalty": ["retailer loyalty", "retail loyalty", "shopkeeper", "रिटेलर"],
+  "influencer-loyalty": ["influencer loyalty", "painter", "plumber", "electrician", "mechanic", "contractor", "architect", "mason", "इन्फ्लुएंसर"],
+  "customer-loyalty": ["customer loyalty", "consumer loyalty", "end customer", "कस्टमर लॉयल्टी"],
+  "reward-store": ["reward store", "redemption portal", "redemption", "zero cost", "sdk", "white label store", "रिवॉर्ड स्टोर"],
+  "self-serve-portal": ["self serve", "self-serve", "bulk gift cards", "b2b portal", "buy gift cards"],
+  "qr-cashtoken": ["qr cashtoken", "qr", "scan", "bag tag"],
+  "siripay-reward-card": ["siripay reward card", "reward card", "onecard", "one card", "reward+ card"],
+  "card-issuance": ["card issuance", "prepaid card", "ppi", "closed loop card"],
+  "payment-gateway": ["payment gateway", "pg", "collect payments", "payin", "pay in"],
+  "recharge": ["mobile recharge", "dth", "रिचार्ज"],
+  "gift-card-api": ["gift card api", "giftcard api", "voucher api"],
+  "travel-api": ["travel api", "flight api", "hotel api", "flights", "hotels", "cleartrip"],
+  "gold-silver-api": ["gold", "silver", "digital gold", "गोल्ड"],
+  "merchandise-api": ["merchandise", "products catalogue", "bike", "car", "two wheeler", "four wheeler"],
+  "bbps-api": ["bill payment api", "recharge api", "bbps api"],
+  "verification-apis": ["verification", "kyc", "aadhaar", "pan verification", "gst verification", "penny drop", "pennyless"],
+  "fintech-app": ["fintech app", "fintech apps", "payment app", "paytm like app", "super app", "app development", "फिनटेक ऐप"],
+  "custom-app": ["mobile app", "custom app", "apps", "web app", "android", "ios", "ऐप"],
+  "custom-software": ["custom software", "software development", "software", "development", "सॉफ्टवेयर"],
+  fsa: ["fsa", "field sales", "field force", "beat plan", "salesman app"],
+  crm: ["crm", "lead management", "सीआरएम"],
+  erp: ["erp", "ईआरपी"],
+  "inventory-management": ["inventory", "stock", "warehouse"],
+  "order-management": ["order management", "oms", "orders"],
+  hrms: ["hrms", "hr software", "employee engagement", "engage", "attendance", "leave", "एचआरएमएस"],
+  "employee-rewards": ["employee rewards", "recognition", "spot award", "कर्मचारी"],
+  payroll: ["payroll", "salary", "सैलरी"],
+  "corporate-gifting": ["corporate gifting", "corporate gifts", "gifts", "गिफ्टिंग"],
+  "festive-gifting": ["diwali", "festive", "hamper", "दिवाली"],
+  supergift: ["supergift", "super gift", "multi brand card"],
+  "vehicle-rewards": ["bikes", "cars", "bumper prize", "contest prize"],
+};
+
+const portfolioDocs: Document[] = CATEGORIES.flatMap((c) => {
+  const catDoc: Document = {
+    name: c.name,
+    aliases: [c.slug.replace(/-/g, " "), c.short.toLowerCase(), c.job.toLowerCase(), c.name.toLowerCase()],
+    description: c.desc,
+    details: [
+      c.headline,
+      "Products in " + c.name + ": " + c.offerings.map((o) => o.name + " (" + o.short + ")").join("; ") + ".",
+      ...(c.slug === "loyalty" ? ["Program types Budgetree runs: " + PROGRAM_TYPES.join(", ") + "."] : []),
+      ...(CATEGORY_FAQS[c.slug] ?? []).map((f) => f.q + " " + f.a),
+    ],
+    keywords: [...c.chips, c.eyebrow],
+    source: "/platform/" + c.slug,
+    href: "/platform/" + c.slug,
+  };
+  const offerDocs: Document[] = c.offerings.map((o) => {
+    const d = getDetails(o.slug);
+    const legacy = legacyFor(o.slug);
+    const legacyNotes = legacy.flatMap(([id]) => LIVE_KNOWLEDGE.find((k) => k.id === id)?.details ?? []);
+    return {
+      name: o.name,
+      aliases: [o.slug.replace(/-/g, " "), o.name.toLowerCase(), ...(EXTRA_ALIASES[o.slug] ?? []), ...legacy.flatMap(([, v]) => v.aliases)],
+      description: o.desc + (o.poweredBy && o.poweredBy !== o.name ? " Powered by " + o.poweredBy + "." : ""),
+      details: [
+        o.headline,
+        ...o.features.map((f) => f.title + ": " + f.desc),
+        ...(d.stats ?? []).map((x) => x.label + ": " + x.value),
+        ...(d.capabilities?.length ? ["Capabilities: " + d.capabilities.join(", ") + "."] : []),
+        ...(d.useCases ?? []).map((u) => "Use case - " + u.title + ": " + u.desc),
+        "Built for: " + o.who.join(", ") + ".",
+        ...o.steps.map((x, i) => "Step " + (i + 1) + " - " + x.title + ": " + x.desc),
+        ...legacyNotes,
+        ...(CATEGORY_FAQS[c.slug] ?? []).map((f) => f.q + " " + f.a),
+      ],
+      keywords: [c.name, c.slug, ...(d.capabilities ?? []), ...o.who],
+      source: "/platform/" + c.slug + "/" + o.slug,
+      href: "/platform/" + c.slug + "/" + o.slug,
+      weight: 1.15,
+    };
+  });
+  return [catDoc, ...offerDocs];
+});
+
+const LEGACY_IDS = new Set(Object.keys(LEGACY));
 const docs: Document[] = [
-  ...LIVE_KNOWLEDGE.map((k) => ({
+  ...LIVE_KNOWLEDGE.filter((k) => !LEGACY_IDS.has(k.id)).map((k) => ({
     name: k.name, aliases: k.aliases, description: k.summary,
     details: k.details, keywords: k.keywords, source: k.source, href: k.page,
   })),
-  ...PRODUCTS.map((p) => ({
-    name: p.name,
-    aliases: [p.slug, p.name.replace(/x$/i, " x")],
-    description: p.desc,
-    details: [p.tagline, ...p.long, ...p.features.map((x) => x.title + ": " + x.desc),
-      ...p.steps.map((x) => x.title + ": " + x.desc)],
-    keywords: [p.slug, "product", "features", "use cases"],
-    href: "/products/" + p.slug,
-    source: "/products/" + p.slug,
-  })),
+  ...portfolioDocs,
   ...suiteProducts.map((p) => ({
     name: p.name, aliases: [p.short, p.slug.replace(/-/g, " ")],
     description: p.description || p.tagline,
@@ -52,6 +135,7 @@ const docs: Document[] = [
     details: p.content.map((section) => (section.h || "") + " " + section.p),
     keywords: [p.category, "blog"], href: "/blog/" + p.slug,
     source: "/blog/" + p.slug,
+    weight: 0.55,
   })),
   ...LEGAL.map((p) => ({
     name: p.title, aliases: [p.slug.replace(/-/g, " ")],
@@ -66,16 +150,12 @@ const additionalDocs: Document[] = [
   {
     name: "Budgetree products and solutions",
     aliases: ["budgetree", "budgetree services", "all products", "products", "what is budgetree", "what does budgetree do", "budgetree kya hai", "budgetree kya karta hai", "b2b", "b2c"],
-    description: "Budgetree helps businesses run digital rewards, loyalty programs, cashback, payouts and gifting from a connected platform.",
+    description: "Budgetree (Budgetree Technology Pvt. Ltd., Greater Noida, since 2019) is one technology partner for loyalty, rewards, payments, APIs, custom fintech apps, business software, HR and corporate gifting - trusted by 250+ enterprises, with 10M+ rewards delivered and 500+ gift card brands.",
     details: [
-      "RewardX handles digital gifts, reward points, reward links, reward codes and recognition campaigns.",
-      "LoyaltyX supports dealer, distributor, retailer, customer and employee engagement, points, incentives and redemption.",
-      "UPI Rewards runs cashback and cash-token campaigns with automated rewards and tracking.",
-      "Payouts handles vendors, salaries, incentives, referrals, bulk disbursements and reconciliation.",
-      "Bill Payments covers supported utilities and bill-payment workflows.",
-      "The new Management Suite includes Warehouse, Sales Force, Order, Product Information, Inventory, Target, Scheme & Offers, Pricing and Incentive Management.",
-      "Other solutions include gift-card APIs, corporate gifting, digital QR, developer integrations, Neo Plus banking-product enquiry pages and SiriPay gift cards.",
-      "For pricing, onboarding requirements and live product eligibility, book a demo with the Budgetree team."
+      ...CATEGORIES.map((c) => c.name + ": " + c.offerings.map((o) => o.name).join(", ") + "."),
+      "Budgetree is a FACE member (the RBI-recognised fintech SRO), ISO/IEC 27001:2022 certified and DPIIT recognised.",
+      "All products work alone or together - for example VyapaarX channel loyalty, redemption on the Redemption Portal and cash via Payouts.",
+      "For pricing, onboarding requirements and live product eligibility, book a demo with the Budgetree team at /demo or email sales@budgetree.in.",
     ],
     keywords: ["overview", "what", "why", "works", "company", "product", "solution", "platform", "service", "sab", "sare", "all", "list", "detail"],
     source: "https://budgetree.in/", href: "/"
@@ -154,6 +234,15 @@ const synonymMap: Array<[RegExp, string]> = [
   [/टारगेट/g, " target "], [/मैनेजमेंट/g, " management "],
   [/\breward\s*x\b/gi, " rewardx "], [/\bloyalty\s*x\b/gi, " loyaltyx "],
   [/\bsiri\s*pay\b/gi, " siripay "],
+  [/\bvyapaar\s*x\b/gi, " vyapaarx "], [/व्यापार ?एक्स/g, " vyapaarx "],
+  [/\bcash\s*token\b/gi, " cashtoken "], [/कैश ?टोकन/g, " cashtoken "],
+  [/डीलर/g, " dealer "], [/रिटेलर|दुकानदार/g, " retailer "], [/डिस्ट्रीब्यूटर/g, " distributor "],
+  [/इन्फ्लुएंसर/g, " influencer "], [/कस्टमर|ग्राहक/g, " customer "],
+  [/कर्मचारी|एम्प्लॉई|एम्प्लोयी/g, " employee "], [/सैलरी|वेतन/g, " salary payroll "],
+  [/ऐप|एप्लीकेशन/g, " app "], [/सॉफ्टवेयर/g, " software "], [/फिनटेक/g, " fintech "],
+  [/रिचार्ज/g, " recharge "], [/बिल/g, " bill "], [/गोल्ड|सोना/g, " gold "], [/चांदी/g, " silver "],
+  [/फ्लाइट/g, " flight "], [/होटल/g, " hotel "], [/गिफ्टिंग|उपहार/g, " gifting "],
+  [/वेरिफिकेशन|सत्यापन/g, " verification "], [/आधार/g, " aadhaar "],
 ];
 const stops = new Set([
   "a", "an", "are", "is", "the", "what", "how", "does", "do", "can", "i", "my", "me",
@@ -188,7 +277,7 @@ function score(doc: Document, query: string) {
     if (summary.includes(word)) rank += 3;
     if (details.includes(word)) rank += 0.5;
   }
-  return rank;
+  return rank * (doc.weight ?? 1);
 }
 function findMatches(query: string, history: HistoryItem[]) {
   const queryTerms = tokens(query);
@@ -219,32 +308,60 @@ function findMatches(query: string, history: HistoryItem[]) {
   }
   return matches.slice(0, 5).map((item) => item.doc);
 }
+const T = {
+  features: { en: "Key features", hi: "मुख्य फीचर्स", hinglish: "Main features" },
+  how: { en: "How it works", hi: "कैसे काम करता है", hinglish: "Kaise kaam karta hai" },
+  uses: { en: "Popular use cases", hi: "उपयोग", hinglish: "Kahan use hota hai" },
+  who: { en: "Built for", hi: "किसके लिए", hinglish: "Kiske liye" },
+  more: { en: "Full details", hi: "पूरी जानकारी", hinglish: "Poori details" },
+};
+
+function describe(doc: Document, query: string, language: Language, rich: boolean) {
+  const isSteps = /how|steps|process|kaise|kese|kaam|work|कैसे|शुरू|onboarding|setup|start/i.test(query);
+  const isFaq = (d: string) => d.includes("?");
+  const steps = doc.details.filter((d) => /^Step \d/.test(d)).map((d) => d.replace(/^Step \d+ - /, ""));
+  const uses = doc.details.filter((d) => d.startsWith("Use case - ")).map((d) => d.replace("Use case - ", ""));
+  const who = doc.details.find((d) => d.startsWith("Built for: "));
+  const features = doc.details
+    .slice(1)
+    .filter((d) => !/^(Step \d|Use case - |Built for: |Capabilities: )/.test(d) && !isFaq(d))
+    .slice(0, rich ? 6 : 4);
+  const out: string[] = ["**" + doc.name + "**", doc.description];
+  if (isSteps && steps.length) {
+    out.push("", "**" + T.how[language] + ":**", ...steps.map((x, i) => i + 1 + ". " + x));
+  }
+  if (features.length) {
+    out.push("", "**" + T.features[language] + ":**", ...features.map((x) => "- " + x));
+  }
+  if (!isSteps && steps.length && rich) {
+    out.push("", "**" + T.how[language] + ":**", ...steps.map((x, i) => i + 1 + ". " + x));
+  }
+  if (uses.length) {
+    out.push("", "**" + T.uses[language] + ":**", ...uses.slice(0, rich ? 4 : 2).map((x) => "- " + x));
+  }
+  if (who) out.push("", "**" + T.who[language] + ":** " + who.replace("Built for: ", ""));
+  // A matching FAQ answers the question directly
+  const faq = doc.details.filter(isFaq).find((d) => tokens(query).some((t) => t.length > 3 && normalize(d.split("?")[0]).includes(t)));
+  if (faq) out.push("", "**" + faq.split("?")[0] + "?** " + faq.split("?").slice(1).join("?").trim());
+  const page = doc.href.startsWith("http") ? doc.href : "budgetree.in" + doc.href;
+  out.push("", T.more[language] + ": [" + page + "](" + doc.href + ")");
+  return out.join("\n");
+}
+
 function fallbackAnswer(query: string, matches: Document[], language: Language) {
   if (!matches.length) {
-    if (language === "hi") return "इस सवाल के लिए प्रकाशित वेबसाइट में पर्याप्त जानकारी नहीं मिली। कृपया किसी उत्पाद या सेवा का नाम बताइए। सही जानकारी के लिए Budgetree की टीम से संपर्क भी कर सकते हैं।";
-    if (language === "hinglish") return "Is sawaal ki complete information published website mein nahi mili. Aap product ya service ka naam batayein. Accurate details ke liye Budgetree team se bhi baat kar sakte hain.";
-    return "I couldn't find enough information in the website knowledge base. Ask about a product or service, or contact Budgetree for verified details.";
+    if (language === "hi") return "माफ़ कीजिए, इस सवाल की पक्की जानकारी मेरे पास नहीं है। आप किसी प्रोडक्ट का नाम बताइए - जैसे VyapaarX, QR Cashtoken, Payouts, HRMS या Gift Card API - या हमारी टीम से बात करें: sales@budgetree.in";
+    if (language === "hinglish") return "Sorry, is sawaal ki pakki jaankari mere paas nahi hai. Kisi product ka naam batayein - jaise VyapaarX, QR Cashtoken, Payouts, HRMS ya Gift Card API - ya hamari team se baat karein: sales@budgetree.in";
+    return "Sorry, I don't have verified information on that. Try asking about a product - like VyapaarX, QR Cashtoken, Payouts, HRMS or the Gift Card API - or talk to our team at sales@budgetree.in.";
   }
-  const compare = /compare|difference|versus|\\bvs\\b|antar|farak|अंतर|फर्क/i.test(query);
-  const many = /all|everything|sab|sare|poora|detail|complete|end to end|explain|feature|steps|process|how|क्या|कैसे|पूरी|सब/i.test(query);
+  const compare = /compare|difference|versus|\bvs\b|antar|farak|अंतर|फर्क/i.test(query);
+  const rich = /all|everything|sab|sare|poora|detail|complete|explain|feature|samjhao|पूरी|सब|विस्तार/i.test(query);
   const selected = compare ? matches.slice(0, 2) : matches.slice(0, 1);
-  const intro = language === "hi" ? "Budgetree के उपलब्ध वेबसाइट डेटा के अनुसार:" :
-    language === "hinglish" ? "Budgetree ke website data ke hisaab se:" :
-    "Based on the available Budgetree website information:";
-  const blocks = selected.map((doc) => {
-    const isSteps = /how|steps|process|kaise|kese|कैसे|शुरू|onboarding/i.test(query);
-    const filtered = isSteps
-      ? doc.details.filter((d) => /step|start|setup|onboard|kyc|track|launch|dashboard|wallet|send|configure|implement|process/i.test(d))
-      : doc.details;
-    const details = (filtered.length ? filtered : doc.details).slice(0, many ? 9 : 5);
-    return doc.name + "\n" + doc.description + (details.length
-      ? "\n\n" + details.map((d, i) => (i + 1) + ". " + d).join("\n")
-      : "");
-  });
-  const ending = language === "hi" ? "ज़्यादा जानकारी के लिए नीचे दिए गए संबंधित पेज को खोलें।" :
-    language === "hinglish" ? "Full details ke liye neeche relevant page open kar sakte hain." :
-      "Open a linked page below for the full details.";
-  return intro + "\n\n" + blocks.join("\n\n") + "\n\n" + ending;
+  const blocks = selected.map((doc) => describe(doc, query, language, rich || compare));
+  const ending = language === "hi" ? "कुछ और पूछना हो तो बताइए, या [डेमो बुक करें](/demo)।" :
+    language === "hinglish" ? "Kuch aur poochna ho to batayein, ya [demo book karein](/demo)." :
+      "Anything else I can help with? You can also [book a demo](/demo).";
+  return blocks.join("\n\n") + "\n\n" + ending;
 }
 function safeLinks(matches: Document[]) {
   return matches.slice(0, 4).map((doc) => ({ title: doc.name, href: doc.href, category: "Website" }));

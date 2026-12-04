@@ -704,10 +704,10 @@ textarea.in::placeholder{color:var(--muted)}
   function renderWelcome() {
     var w = document.createElement("div");
     w.className = "welcome";
-    var chips = ["What are UPI Cash Tokens?", "Explain pricing plans", "Dealer loyalty program", "Diwali corporate gifting", "Book a demo"];
+    var chips = ["What is VyapaarX?", "QR Cashtoken kaise kaam karta hai?", "Launch my own reward store", "Build a fintech app", "Book a demo"];
     var priv = R.privacyUrl ? ' <a href="' + esc(R.privacyUrl) + '" target="_blank" rel="noopener">Privacy Policy</a>' : "";
     w.innerHTML = "<h3>Hi, I'm " + esc(R.name) + " 👋<br>Your <em>Budgetree</em> guide.</h3>" +
-      "<p>Ask me about rewards, loyalty, UPI payouts, gifting - or anything else. Choose English or Hindi for voice conversations.</p>" +
+      "<p>Ask me about loyalty, rewards, payouts, APIs, apps or gifting - in English, Hindi or Hinglish. Voice works too.</p>" +
       '<div class="chips">' + chips.map(function (c) { return '<button class="chip">' + esc(c) + "</button>"; }).join("") + "</div>" +
       (voiceSupported() ? '<button class="vcta"><span class="orb sm"></span><span><b>Talk to ' + esc(R.name) + '</b><small>Hands-free voice conversation</small></span></button>' : "") +
       '<div class="notice">Chats are saved to improve our service and processed by our AI provider. Please don\'t share passwords, OTPs or bank details.' + priv + "</div>";

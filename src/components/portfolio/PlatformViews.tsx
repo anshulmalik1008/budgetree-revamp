@@ -224,7 +224,7 @@ export function CategoryView({ slug }: { slug: string }) {
                       {o.tag && <span className="rounded-full bg-volt px-2.5 py-1 text-[10px] font-bold uppercase text-coal">{o.tag}</span>}
                     </div>
                     <h3 className="relative mt-6 font-display text-xl font-semibold text-fg">{o.name}</h3>
-                    {o.poweredBy && <p className="relative mt-1 text-[11px] font-semibold uppercase tracking-wider text-fg/40">Powered by {o.poweredBy}</p>}
+                    {o.poweredBy && o.poweredBy !== o.name && <p className="relative mt-1 text-[11px] font-semibold uppercase tracking-wider text-fg/40">Powered by {o.poweredBy}</p>}
                     <p className="relative mt-3 flex-1 text-sm leading-relaxed text-fg/60">{o.desc}</p>
                     <span className="relative mt-6 inline-flex items-center gap-1.5 text-sm font-bold" style={{ color: col(c.tone) }}>
                       Learn more <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -399,7 +399,7 @@ export function OfferingView({ category, slug }: { category: string; slug: strin
               <span className="inline-flex items-center gap-2 rounded-full border border-line/15 bg-raise px-3 py-1.5 text-xs font-semibold text-fg/75">
                 <o.icon className="h-3.5 w-3.5" style={{ color: col(tone) }} /> {o.name}
               </span>
-              {o.poweredBy && (
+              {o.poweredBy && o.poweredBy !== o.name && (
                 <span className="rounded-full px-3 py-1.5 text-xs font-semibold" style={{ background: col(tone, 0.12), color: col(tone) }}>
                   Powered by {o.poweredBy}
                 </span>
