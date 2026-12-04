@@ -23,6 +23,9 @@ const config: Config = {
         grape: v("--c-grape"), // lilac → deep violet
         honey: v("--c-honey"), // gold → deep amber
         azure: v("--c-azure"), // sky → deep blue
+        electric: v("--c-electric"), // Juspay-blend electric blue
+        cyan: v("--c-cyan"), // teal bridge between blue and volt
+        violet: v("--c-violet"), // violet accent
         /* ---- fixed: identical in both themes ---- */
         coal: v("--c-coal"), // near-black (text on volt, dark fills)
         paper: v("--c-paper"), // warm white (text on dark)

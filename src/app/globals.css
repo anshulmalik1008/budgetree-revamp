@@ -18,6 +18,10 @@
   --c-grape: 201 184 255;
   --c-honey: 255 194 75;
   --c-azure: 159 216 255;
+  /* Budgetree x Juspay blend: electric blue, teal, violet next to volt */
+  --c-electric: 110 155 255;
+  --c-cyan: 62 212 224;
+  --c-violet: 160 135 255;
   color-scheme: dark;
 }
 
@@ -37,6 +41,9 @@
   --c-grape: 109 79 196;
   --c-honey: 180 83 9;
   --c-azure: 3 105 161;
+  --c-electric: 37 99 235;
+  --c-cyan: 8 145 178;
+  --c-violet: 109 76 230;
   color-scheme: light;
 }
 
@@ -306,4 +313,54 @@ body.bt-loading #budgetree-assistant {
 }
 .bt-anchor-plain {
   scroll-margin-top: calc(var(--bt-head-full) + 24px);
+}
+
+/* ---------- Signature gradient (blue -> teal -> volt) ---------- */
+.bt-grad-text {
+  background-image: linear-gradient(95deg, rgb(var(--c-electric)) 0%, rgb(var(--c-cyan)) 45%, rgb(var(--c-acc)) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: bt-grad-pan 6s ease-in-out infinite alternate;
+}
+@keyframes bt-grad-pan {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+.bt-grad-border {
+  position: relative;
+  isolation: isolate;
+}
+.bt-grad-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(110deg, rgb(var(--c-electric) / 0.7), rgb(var(--c-cyan) / 0.5), rgb(var(--c-acc) / 0.7));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: -1;
+}
+/* Engine pulses travelling along circuit paths (pathLength=100) */
+@keyframes bt-pulse-out {
+  from { stroke-dashoffset: 118; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes bt-pulse-in {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: 118; }
+}
+.bt-pulse-out { stroke-dasharray: 18 100; animation: bt-pulse-out 2.8s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+.bt-pulse-in { stroke-dasharray: 18 100; animation: bt-pulse-in 2.8s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+@keyframes bt-spin { to { transform: rotate(360deg); } }
+@keyframes bt-ripple {
+  from { transform: scale(0.9); opacity: 0.55; }
+  to { transform: scale(1.9); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bt-grad-text, .bt-pulse-out, .bt-pulse-in { animation: none; }
 }

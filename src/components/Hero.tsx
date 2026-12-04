@@ -1,254 +1,32 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useMotionValue,
-  useSpring,
-  useTransform,
-} from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
-  BadgeCheck,
-  ShieldCheck,
-  BatteryMedium,
-  Bell,
-  Check,
+  ArrowUpRight,
+  Braces,
   Gift,
-  Home,
-  Loader2,
-  MoreHorizontal,
-  Play,
-  Receipt,
+  QrCode,
   Send,
-  Signal,
   Star,
   Trophy,
-  User,
   Wallet,
-  Wifi,
-  Zap,
+  Workflow,
 } from "lucide-react";
 import { CountUp, EASE, Magnetic } from "./ui";
 
-const WORDS = ["dealers.", "retailers.", "influencers.", "employees.", "customers."];
+/* ------------------------------------------------------------------
+   Homepage hero - Budgetree engine.
+   Left: headline (same words as before for SEO), CTAs, live numbers and
+   trust marks. Right: the "Budgetree engine" - a glowing core wired to six
+   product nodes, with value pulses running along circuit lines.
+   The engine is drawn on a fixed 560x560 canvas and scaled to fit, so it
+   looks identical on phones, tablets, laptops and TVs.
+------------------------------------------------------------------- */
 
-// Real portal screenshots supplied for the homepage phone preview.
-// Place these files in public/images/portals/ (included in the assets ZIP).
-const PORTAL_SCREENS = [
-  {
-    label: "SiriPay",
-    image: "/images/portals/siripay.webp",
-    color: "#F052AD",
-    kicker: "Digital gifting marketplace",
-    headline: "Gift cards, gold & experiences",
-    details: ["Popular brands", "Travel & offers"],
-    badge: "Gifting",
-  },
-  {
-    label: "Omnism",
-    image: "/images/portals/omnism.webp",
-    color: "#39CE95",
-    kicker: "Distributor loyalty platform",
-    headline: "Points, rewards & sales",
-    details: ["Points dashboard", "Retailer rewards"],
-    badge: "Loyalty",
-  },
-  {
-    label: "IntelliCore AI",
-    image: "/images/portals/intellicore.webp",
-    color: "#57A6FF",
-    kicker: "AI-powered assistance",
-    headline: "Smarter engagement with AI",
-    details: ["Ask Assistant", "Brand offers"],
-    badge: "AI",
-  },
-  {
-    label: "VyapaarX",
-    image: "/images/portals/vyapaarx.webp",
-    color: "#9670FF",
-    kicker: "Business rewards platform",
-    headline: "Track business. Earn more.",
-    details: ["Sales tracking", "Reward points"],
-    badge: "Rewards",
-  },
-  {
-    label: "Business Portal",
-    image: "/images/portals/business-portal.webp",
-    color: "#9D72FF",
-    kicker: "Role-based business access",
-    headline: "One portal. Multiple roles.",
-    details: ["Retailer & distributor", "Company admin"],
-    badge: "Business",
-  },
-];
+const WORDS = ["loyalty.", "rewards.", "payouts.", "gifting.", "travel APIs.", "business apps.", "fintech apps."];
 
-function PortalScreenCarousel() {
-  const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const selected = PORTAL_SCREENS[active];
-
-  useEffect(() => {
-    if (paused) return;
-    const timer = window.setInterval(() => {
-      setActive((current) => (current + 1) % PORTAL_SCREENS.length);
-    }, 4800);
-    return () => window.clearInterval(timer);
-  }, [paused]);
-
-  return (
-    <div
-      className="absolute inset-0 overflow-hidden bg-[#101415]"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
-      <AnimatePresence initial={false} mode="wait">
-        <motion.div
-          key={selected.image}
-          initial={{ opacity: 0, x: 48, filter: "blur(9px)", scale: 1.065 }}
-          animate={{ opacity: 1, x: 0, filter: "blur(0px)", scale: 1 }}
-          exit={{ opacity: 0, x: -46, filter: "blur(9px)", scale: 0.97 }}
-          transition={{ duration: 0.75, ease: "easeInOut" }}
-          className="absolute inset-0"
-        >
-          <img
-            src={selected.image}
-            alt={`${selected.label} portal screenshot`}
-            className="h-full w-full object-contain"
-          />
-        </motion.div>
-      </AnimatePresence>
-
-      {/* Top glass badge and iPhone island */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-16 bg-gradient-to-b from-black/35 to-transparent" />
-      <div className="pointer-events-none absolute left-1/2 top-3 z-30 h-6 w-24 -translate-x-1/2 rounded-full bg-black" />
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={`badge-${active}`}
-          initial={{ opacity: 0, y: -14, scale: 0.85 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ type: "spring", stiffness: 260, damping: 23 }}
-          className="pointer-events-none absolute right-3 top-11 z-20 flex items-center gap-1.5 rounded-full border border-white/30 bg-[#121B19]/80 px-3 py-1.5 text-[10px] font-extrabold text-white shadow-xl backdrop-blur-xl"
-        >
-          <motion.span
-            animate={{ scale: [1, 1.4, 1] }}
-            transition={{ duration: 1.4, repeat: Infinity }}
-            className="h-2 w-2 rounded-full"
-            style={{ background: selected.color }}
-          />
-          {selected.badge}
-        </motion.div>
-      </AnimatePresence>
-
-      {/* Dynamic portal details with staggered transitions */}
-      <div className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-[#070D0D] via-[#070D0D]/95 to-transparent px-4 pb-5 pt-16 text-white">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={`details-${active}`}
-            initial={{ opacity: 0, y: 24, filter: "blur(5px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            exit={{ opacity: 0, y: -18, filter: "blur(5px)" }}
-            transition={{ duration: 0.55, ease: "easeOut" }}
-          >
-            <div className="mb-1 flex items-center justify-between gap-2">
-              <span className="text-[10px] font-bold uppercase tracking-[0.14em]" style={{ color: selected.color }}>
-                {selected.kicker}
-              </span>
-              <span className="rounded-full border border-white/20 bg-white/10 px-2 py-1 text-[9px] font-semibold">
-                {active + 1} / {PORTAL_SCREENS.length}
-              </span>
-            </div>
-            <h3 className="font-display text-[18px] font-extrabold leading-snug">{selected.label}</h3>
-            <p className="mt-0.5 text-[11px] font-medium leading-snug text-white/85">
-              {selected.headline}
-            </p>
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              {selected.details.map((detail, index) => (
-                <motion.span
-                  key={detail}
-                  initial={{ opacity: 0, y: 10, scale: 0.9 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  transition={{ delay: 0.15 + index * 0.15, duration: 0.4 }}
-                  className="rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[9px] font-bold text-white/90 backdrop-blur-sm"
-                >
-                  {detail}
-                </motion.span>
-              ))}
-            </div>
-          </motion.div>
-        </AnimatePresence>
-
-        <div className="mt-3 flex items-center justify-between gap-2">
-          <button
-            type="button"
-            onClick={() => { setPaused(true); setActive((i) => (i + PORTAL_SCREENS.length - 1) % PORTAL_SCREENS.length); }}
-            aria-label="Previous portal screenshot"
-            className="grid h-7 w-7 place-items-center rounded-full bg-white/20 text-sm font-bold transition hover:bg-white/40"
-          >‹</button>
-          <div className="flex items-center gap-1.5">
-            {PORTAL_SCREENS.map((screen, i) => (
-              <button
-                key={screen.label}
-                type="button"
-                aria-label={`Show ${screen.label}`}
-                onClick={() => { setActive(i); setPaused(true); }}
-                className={`h-1.5 rounded-full transition-all duration-500 ${i === active ? "w-6 bg-volt" : "w-1.5 bg-white/50"}`}
-              />
-            ))}
-          </div>
-          <button
-            type="button"
-            onClick={() => { setPaused(true); setActive((i) => (i + 1) % PORTAL_SCREENS.length); }}
-            aria-label="Next portal screenshot"
-            className="grid h-7 w-7 place-items-center rounded-full bg-white/20 text-sm font-bold transition hover:bg-white/40"
-          >›</button>
-        </div>
-        {!paused && (
-          <motion.div
-            key={`progress-${active}`}
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: 4.8, ease: "linear" }}
-            className="mt-3 h-[2px] w-full origin-left rounded-full"
-            style={{ background: selected.color }}
-          />
-        )}
-      </div>
-    </div>
-  );
-}
-
-
-type FeedIcon = "payout" | "gift" | "points";
-type FeedItem = { id: number; icon: FeedIcon; title: string; sub: string };
-
-const POOL: Array<Omit<FeedItem, "id">> = [
-  { icon: "payout", title: "Payout sent · ₹5,000", sub: "Riya S. · UPI · just now" },
-  { icon: "gift", title: "Gift card redeemed", sub: "Amazon ₹2,000 · Arjun M." },
-  { icon: "points", title: "+2,400 pts earned", sub: "VyapaarX · Gold tier" },
-  { icon: "payout", title: "Bulk payout · 1,200 people", sub: "Diwali Gifting · done" },
-  { icon: "gift", title: "Reward delivered", sub: "Myntra ₹1,000 · via SMS" },
-  { icon: "points", title: "NPS reward claimed", sub: "Survey · ₹500 UPI cash" },
-];
-
-const FEED_ICONS: Record<FeedIcon, typeof Wallet> = {
-  payout: Wallet,
-  gift: Gift,
-  points: Star,
-};
-
-const STATS = [
-  { end: 10, suffix: "M+", label: "Rewards marketplace" },
-  { end: 500, decimals: 0, suffix: "+", label: "Gift card brands" },
-  { end: 24, prefix: "<", suffix: "h", label: "Campaign go-live" },
-  
-];
-
-const RING = 2 * Math.PI * 15;
-
-/* Isolated so its 2.3s interval re-renders only this tiny span, not the hero */
 function WordRotator() {
   const [word, setWord] = useState(0);
   useEffect(() => {
@@ -256,7 +34,7 @@ function WordRotator() {
     return () => clearInterval(t);
   }, []);
   return (
-    <span className="inline-block overflow-hidden pb-3 pr-3 align-bottom">
+    <span className="relative inline-block overflow-hidden pb-[0.12em] pr-2 align-bottom">
       <AnimatePresence mode="wait">
         <motion.span
           key={word}
@@ -264,7 +42,7 @@ function WordRotator() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: "-105%", opacity: 0 }}
           transition={{ duration: 0.5, ease: EASE }}
-          className="inline-block bg-gradient-to-r from-acc via-jade to-acc bg-clip-text text-transparent"
+          className="bt-grad-text inline-block whitespace-nowrap"
         >
           {WORDS[word]}
         </motion.span>
@@ -273,517 +51,433 @@ function WordRotator() {
   );
 }
 
-/* Isolated so the 2.8s feed tick re-renders only the feed, not the hero.
-   Listens for "bt-feed" so the "send ₹1,000" simulator can push items in. */
-function LiveFeed() {
-  const idRef = useRef(2);
-  const [items, setItems] = useState<FeedItem[]>([
-    { ...POOL[0], id: 0 },
-    { ...POOL[1], id: 1 },
-  ]);
+/* ---------------- Engine ---------------- */
 
+type Node = {
+  key: string;
+  label: string;
+  href: string;
+  icon: typeof Gift;
+  color: string; // css colour using theme vars
+  side: "l" | "r";
+  y: number; // centre y on the 560 canvas
+  events: string[];
+};
+
+const NODES: Node[] = [
+  { key: "loyalty", label: "Loyalty", href: "/platform/loyalty", icon: Trophy, color: "rgb(var(--c-acc))", side: "l", y: 92, events: ["+2,400 pts earned", "Gold tier unlocked", "Target achieved"] },
+  { key: "qr", label: "QR Cashtoken", href: "/platform/rewards/qr-cashtoken", icon: QrCode, color: "rgb(var(--c-jade))", side: "l", y: 280, events: ["₹50 cashback", "QR batch printed", "₹100 to UPI"] },
+  { key: "apis", label: "APIs", href: "/platform/apis", icon: Braces, color: "rgb(var(--c-cyan))", side: "l", y: 468, events: ["Flight booked", "PAN verified", "Gift card issued"] },
+  { key: "rewards", label: "Rewards", href: "/platform/rewards", icon: Gift, color: "rgb(var(--c-violet))", side: "r", y: 92, events: ["Amazon ₹2,000", "Store is live", "Myntra ₹1,000"] },
+  { key: "payouts", label: "Payouts", href: "/platform/payments/payouts", icon: Send, color: "rgb(var(--c-electric))", side: "r", y: 280, events: ["₹5,000 via UPI", "1,200 paid out", "IMPS settled"] },
+  { key: "software", label: "Business Apps", href: "/platform/sales-distribution", icon: Workflow, color: "rgb(var(--c-honey))", side: "r", y: 468, events: ["Order synced", "Beat plan set", "Stock updated"] },
+];
+
+type Variant = "wide" | "tall";
+type Placed = { n: Node; x: number; y: number; w: number; path: string };
+const NODE_H = 62;
+
+/* wide: core in the middle, three nodes each side (560 x 560) */
+const WIDE = { w: 560, h: 560, cx: 280, cy: 280, core: 128, nodeW: 168 };
+/* tall (phones): core on top, a trunk down the middle, nodes in two columns (360 x 500) */
+const TALL = { w: 360, h: 500, cx: 180, cy: 74, core: 104, nodeW: 158 };
+
+function layout(v: Variant): Placed[] {
+  const r = 14;
+  if (v === "wide") {
+    const { cx, cy, core, nodeW } = WIDE;
+    return NODES.map((n) => {
+      const dir = n.side === "l" ? -1 : 1;
+      const sx = cx + dir * (core / 2); // core edge
+      const ex = cx + dir * 84; // elbow column
+      const edgeX = n.side === "l" ? nodeW : WIDE.w - nodeW;
+      const vy = n.y < cy ? -1 : 1;
+      const path =
+        n.y === cy
+          ? `M${sx} ${cy} H${edgeX}`
+          : `M${sx} ${cy} H${ex - dir * r} Q${ex} ${cy} ${ex} ${cy + vy * r} V${n.y - vy * r} Q${ex} ${n.y} ${ex + dir * r} ${n.y} H${edgeX}`;
+      return { n, x: n.side === "l" ? 0 : WIDE.w - nodeW, y: n.y, w: nodeW, path };
+    });
+  }
+  const { cx, cy, core, nodeW } = TALL;
+  const rows = [196, 296, 396];
+  const count = { l: 0, r: 0 };
+  return NODES.map((n) => {
+    const y = rows[count[n.side]++];
+    const dir = n.side === "l" ? -1 : 1;
+    const edgeX = n.side === "l" ? nodeW : TALL.w - nodeW;
+    const path = `M${cx} ${cy + core / 2} V${y - r} Q${cx} ${y} ${cx + dir * r} ${y} H${edgeX}`;
+    return { n, x: n.side === "l" ? 0 : TALL.w - nodeW, y, w: nodeW, path };
+  });
+}
+
+function EngineCanvas({ variant }: { variant: Variant }) {
+  const G = variant === "wide" ? WIDE : TALL;
+  const placed = layout(variant);
+  const reduce = useReducedMotion();
+  const [tick, setTick] = useState(0);
   useEffect(() => {
-    let n = 2;
-    const t = setInterval(() => {
-      idRef.current += 1;
-      const id = idRef.current;
-      const p = POOL[n % POOL.length];
-      setItems((prev) => [...prev.slice(-1), { ...p, id }]);
-      n++;
-    }, 2800);
+    if (reduce) return;
+    const t = setInterval(() => setTick((v) => v + 1), 1400);
     return () => clearInterval(t);
-  }, []);
-
-  useEffect(() => {
-    const onPush = (e: Event) => {
-      const detail = (e as CustomEvent<Omit<FeedItem, "id">>).detail;
-      idRef.current += 1;
-      const id = idRef.current;
-      setItems((prev) => [...prev.slice(-1), { ...detail, id }]);
-    };
-    window.addEventListener("bt-feed", onPush);
-    return () => window.removeEventListener("bt-feed", onPush);
-  }, []);
+  }, [reduce]);
+  const lit = tick % NODES.length;
 
   return (
-    <div className="absolute -bottom-10 left-0 w-60 space-y-2 sm:left-2 sm:w-64">
-      <AnimatePresence mode="popLayout">
-        {items.map((item) => {
-          const Icon = FEED_ICONS[item.icon];
+    <div className="relative" style={{ width: G.w, height: G.h }}>
+      {/* circuit lines + pulses */}
+      <svg className="absolute inset-0" viewBox={`0 0 ${G.w} ${G.h}`} width={G.w} height={G.h} fill="none" aria-hidden>
+        <defs>
+          <linearGradient id="bt-pulse" x1="0" x2="1">
+            <stop offset="0" stopColor="rgb(var(--c-electric))" />
+            <stop offset="0.5" stopColor="rgb(var(--c-cyan))" />
+            <stop offset="1" stopColor="rgb(var(--c-acc))" />
+          </linearGradient>
+          <radialGradient id="bt-core-glow">
+            <stop offset="0" stopColor="rgb(var(--c-cyan))" stopOpacity="0.35" />
+            <stop offset="1" stopColor="rgb(var(--c-cyan))" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        {/* faint background circuit grid */}
+        {variant === "wide" &&
+          [140, 420].map((x) => <path key={`v${x}`} d={`M${x} 30 V530`} stroke="rgb(var(--c-line) / 0.05)" strokeDasharray="2 6" />)}
+        {variant === "wide" &&
+          [186, 374].map((y) => <path key={`h${y}`} d={`M30 ${y} H530`} stroke="rgb(var(--c-line) / 0.05)" strokeDasharray="2 6" />)}
+        <circle cx={G.cx} cy={G.cy} r={G.core * 1.3} fill="url(#bt-core-glow)" />
+        <circle cx={G.cx} cy={G.cy} r={G.core * 0.92} stroke="rgb(var(--c-line) / 0.08)" strokeDasharray="3 7" />
+
+        {placed.map(({ n, path: d }, i) => {
           return (
-            <motion.div
-              key={item.id}
-              layout
-              initial={{ opacity: 0, y: 18, scale: 0.94 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              transition={{ duration: 0.4, ease: EASE }}
-              className="flex items-center gap-2.5 rounded-xl border border-line/10 bg-raise/90 px-3 py-2.5 shadow-card"
-            >
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-acc/15 text-acc">
-                <Icon className="h-4 w-4" />
-              </span>
-              <div className="min-w-0">
-                <p className="truncate text-xs font-bold text-fg">{item.title}</p>
-                <p className="truncate text-[11px] text-fg/55">{item.sub}</p>
-              </div>
-            </motion.div>
+            <g key={n.key}>
+              <path d={d} stroke="rgb(var(--c-line) / 0.14)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              <path
+                d={d}
+                pathLength={100}
+                stroke="url(#bt-pulse)"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className={i % 2 ? "bt-pulse-in" : "bt-pulse-out"}
+                style={{ animationDelay: `${i * 0.47}s` }}
+              />
+            </g>
           );
         })}
+      </svg>
+
+      {/* core */}
+      <div className="absolute" style={{ width: G.core, height: G.core, left: G.cx - G.core / 2, top: G.cy - G.core / 2 }}>
+        <span className="absolute inset-0 rounded-full border border-cyan/40" style={{ animation: reduce ? undefined : "bt-ripple 2.8s ease-out infinite" }} />
+        <span className="absolute inset-0 rounded-full border border-electric/30" style={{ animation: reduce ? undefined : "bt-ripple 2.8s ease-out 1.4s infinite" }} />
+        <span
+          className="absolute -inset-[3px] rounded-full"
+          style={{
+            background: "conic-gradient(from 0deg, rgb(var(--c-electric)), rgb(var(--c-cyan)), rgb(var(--c-acc)), rgb(var(--c-violet)), rgb(var(--c-electric)))",
+            animation: reduce ? undefined : "bt-spin 6s linear infinite",
+          }}
+        />
+        <div className="absolute inset-[3px] grid place-items-center rounded-full bg-base shadow-[inset_0_0_40px_rgb(var(--c-cyan)/0.18)]">
+          <div className="grid place-items-center gap-1.5">
+            <span className="inline-flex rounded-lg bg-white px-2 py-1 shadow-md">
+              <img src="/images/budgetree-logo.png" alt="" className="h-[14px] w-auto" draggable={false} />
+            </span>
+            <span className="text-[9.5px] font-semibold uppercase tracking-[0.22em] text-fg/55">Engine</span>
+          </div>
+        </div>
+      </div>
+
+      {/* product nodes */}
+      {placed.map(({ n, x, y, w }, i) => {
+        const Icon = n.icon;
+        const on = lit === i;
+        return (
+          <motion.a
+            key={n.key}
+            href={n.href}
+            initial={{ opacity: 0, x: n.side === "l" ? -24 : 24 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, delay: 0.5 + i * 0.08, ease: EASE }}
+            className={`group absolute flex items-center rounded-2xl border bg-raise/85 ${variant === "tall" ? "gap-2 px-2" : "gap-2.5 px-2.5"} shadow-[0_12px_32px_-16px_rgba(0,0,0,0.45)] backdrop-blur-md transition-colors duration-500 hover:border-line/30`}
+            style={{
+              width: w,
+              height: NODE_H,
+              top: y - NODE_H / 2,
+              left: x,
+              borderColor: on ? n.color : "rgb(var(--c-line) / 0.1)",
+            }}
+          >
+            <span
+              className={`grid shrink-0 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110 ${variant === "tall" ? "h-8 w-8" : "h-9 w-9"}`}
+              style={{ background: `color-mix(in srgb, ${n.color} 18%, transparent)`, color: n.color }}
+            >
+              <Icon className="h-[18px] w-[18px]" />
+            </span>
+            <span className="min-w-0">
+              <span className={`block truncate font-semibold leading-tight text-fg ${variant === "tall" ? "text-[12px]" : "text-[13px]"}`}>{n.label}</span>
+              <span className="relative mt-0.5 block h-[15px] overflow-hidden">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={`${n.key}-${Math.floor((tick + i) / NODES.length)}`}
+                    initial={{ y: 12, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    exit={{ y: -12, opacity: 0 }}
+                    transition={{ duration: 0.35 }}
+                    className="block truncate text-[11px] leading-[15px] text-fg/55"
+                  >
+                    {n.events[Math.floor((tick + i) / NODES.length) % n.events.length]}
+                  </motion.span>
+                </AnimatePresence>
+              </span>
+            </span>
+            <AnimatePresence>
+              {on && (
+                <motion.span
+                  initial={{ scale: 0, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0, opacity: 0 }}
+                  className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full"
+                  style={{ background: n.color, boxShadow: `0 0 12px ${n.color}` }}
+                />
+              )}
+            </AnimatePresence>
+          </motion.a>
+        );
+      })}
+    </div>
+  );
+}
+
+/** Picks the wide or tall engine for the space available and scales it to fit */
+function Engine() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [box, setBox] = useState({ variant: "wide" as Variant, scale: 1 });
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => {
+      const width = el.clientWidth;
+      const variant: Variant = width < 500 ? "tall" : "wide";
+      const G = variant === "wide" ? WIDE : TALL;
+      setBox({ variant, scale: Math.min(variant === "tall" ? 1.15 : 1, width / G.w) });
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const G = box.variant === "wide" ? WIDE : TALL;
+  return (
+    <div ref={ref} className="relative mx-auto w-full max-w-[560px]" style={{ height: G.h * box.scale }}>
+      <div className="absolute top-0 origin-top" style={{ left: "50%", width: G.w, marginLeft: -G.w / 2, transform: `scale(${box.scale})` }}>
+        <EngineCanvas variant={box.variant} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- Live feed under the engine ---------------- */
+
+type FeedItem = { id: number; icon: typeof Wallet; title: string; sub: string };
+const POOL: Omit<FeedItem, "id">[] = [
+  { icon: Wallet, title: "Payout sent · ₹5,000", sub: "Riya S. · UPI · just now" },
+  { icon: Gift, title: "Gift card redeemed", sub: "Amazon ₹2,000 · Arjun M." },
+  { icon: Star, title: "+2,400 pts earned", sub: "VyapaarX · Gold tier" },
+  { icon: Wallet, title: "Bulk payout · 1,200 people", sub: "Festive incentives · done" },
+  { icon: QrCode, title: "QR cashback · ₹50", sub: "Retailer scan · Indore" },
+];
+
+function LiveFeed() {
+  const [n, setN] = useState(1);
+  const reduce = useReducedMotion();
+  useEffect(() => {
+    if (reduce) return;
+    const t = setInterval(() => setN((v) => v + 1), 2800);
+    return () => clearInterval(t);
+  }, [reduce]);
+  const item = { ...POOL[n % POOL.length], id: n };
+  const Icon = item.icon;
+  return (
+    <div className="pointer-events-none absolute -bottom-3 left-1/2 w-[min(300px,86%)] -translate-x-1/2 sm:-bottom-5">
+      <AnimatePresence mode="popLayout">
+        <motion.div
+          key={item.id}
+          initial={{ opacity: 0, y: 16, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: -10, scale: 0.96 }}
+          transition={{ duration: 0.45, ease: EASE }}
+          className="bt-grad-border flex items-center gap-3 rounded-2xl bg-raise/95 px-3.5 py-2.5 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.5)] backdrop-blur-md"
+        >
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-acc/15 text-acc">
+            <Icon className="h-4 w-4" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-[13px] font-semibold text-fg">{item.title}</span>
+            <span className="block truncate text-[11px] text-fg/55">{item.sub}</span>
+          </span>
+          <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-jade">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-jade" /> Live
+          </span>
+        </motion.div>
       </AnimatePresence>
     </div>
   );
 }
 
+/* ---------------- Trust marks ---------------- */
+
+const TRUST = [
+  { img: "/images/iso-27001-2022-badge.svg", title: "ISO/IEC 27001:2022", sub: "Certified" },
+  { img: "/images/recognition/dpiit.webp", title: "DPIIT", sub: "Recognised" },
+  { img: "/images/recognition/face-member.webp", title: "FACE", sub: "Member", round: true },
+  { img: "/images/recognition/outlook-award.webp", title: "Outlook Business", sub: "Award winner", round: true },
+];
+
+const STATS = [
+  { end: 250, suffix: "+", label: "Enterprises" },
+  { end: 10, suffix: "M+", label: "Rewards delivered" },
+  { end: 500, suffix: "+", label: "Gift card brands" },
+];
+
 export default function Hero() {
-  const [sim, setSim] = useState<"idle" | "sending" | "done">("idle");
-
-  function simulate() {
-    if (sim !== "idle") return;
-    setSim("sending");
-    window.setTimeout(() => {
-      setSim("done");
-      window.dispatchEvent(
-        new CustomEvent("bt-feed", {
-          detail: {
-            icon: "gift",
-            title: "You sent ₹1,000",
-            sub: "Test reward · delivered in 3s",
-          },
-        })
-      );
-      window.setTimeout(() => setSim("idle"), 2800);
-    }, 1500);
-  }
-
-  /* Mouse parallax + phone tilt */
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const sx = useSpring(mx, { stiffness: 55, damping: 18 });
-  const sy = useSpring(my, { stiffness: 55, damping: 18 });
-
-  const tiltX = useSpring(useTransform(sy, [-0.5, 0.5], [11, 1]), {
-    stiffness: 60,
-    damping: 18,
-  });
-  const tiltY = useSpring(useTransform(sx, [-0.5, 0.5], [-24, -8]), {
-    stiffness: 60,
-    damping: 18,
-  });
-
-  const nearX = useTransform(sx, [-0.5, 0.5], [22, -22]);
-  const nearY = useTransform(sy, [-0.5, 0.5], [16, -16]);
-  const farX = useTransform(sx, [-0.5, 0.5], [-14, 14]);
-  const farY = useTransform(sy, [-0.5, 0.5], [-10, 10]);
-
-  function onMouse(e: MouseEvent<HTMLElement>) {
-    const r = e.currentTarget.getBoundingClientRect();
-    mx.set((e.clientX - r.left) / r.width - 0.5);
-    my.set((e.clientY - r.top) / r.height - 0.5);
-  }
-
   return (
-    <section
-      id="top"
-      onMouseMove={onMouse}
-      className="noise relative overflow-hidden pb-20 pt-32 sm:pt-36 lg:pb-24 lg:pt-44"
-    >
-      {/* ISO badge: upper-right, immediately below navbar and aligned with Book Demo. */}
-      <div className="pointer-events-none absolute inset-x-0 top-[118px] z-30 mx-auto hidden max-w-7xl justify-end px-4 sm:top-[126px] sm:px-6 md:flex lg:top-[138px]">
-          {/* ISO certification badge below the hero CTAs. Keep claims aligned with verified certification. */}
-          <motion.div
-            initial={{ opacity: 0, x: -24, y: 12 }}
-            animate={{ opacity: 1, x: 0, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.86, ease: EASE }}
-            className="pointer-events-auto flex items-center justify-end"
-          >
-            <motion.div
-              whileHover={{ y: -4, scale: 1.035 }}
-              transition={{ type: "spring", stiffness: 240, damping: 18 }}
-              className="group relative inline-flex items-center gap-2 overflow-hidden rounded-2xl border border-acc/35 bg-raise/95 px-3 py-2 shadow-[0_0_25px_rgba(205,251,71,0.06)] backdrop-blur-md sm:gap-3 sm:px-4"
-            >
-              <div className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/[0.06] to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
-              <span className="relative grid h-11 w-[54px] shrink-0 place-items-center overflow-hidden rounded-lg border border-acc/20 bg-white p-0.5">
-                <img src="/images/iso-27001-2022-badge.svg" alt="ISO 27001:2022 artwork" className="h-full w-full object-contain" />
-              </span>
-              <span className="relative flex flex-col">
-                <span className="font-display text-sm font-extrabold uppercase tracking-[0.14em] text-fg">
-                  ISO 27001:2022
-                </span>
-                <span className="mt-0.5 text-[11px] font-medium text-fg/55">
-                  Quality &amp; security standard
-                </span>
-              </span>
-            </motion.div>
-          </motion.div>
+    <section id="top" className="relative overflow-hidden pb-24 pt-28 sm:pt-32 lg:pb-32 lg:pt-36">
+      {/* backdrop: circuit grid, aurora, horizon */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden>
+        <div
+          className="absolute inset-0 opacity-[0.55] [mask-image:radial-gradient(ellipse_75%_65%_at_60%_40%,black,transparent)]"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgb(var(--c-line) / 0.06) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--c-line) / 0.06) 1px, transparent 1px)",
+            backgroundSize: "56px 56px",
+          }}
+        />
+        <div className="absolute -right-40 -top-48 h-[620px] w-[620px] animate-blob rounded-full opacity-60 blur-3xl" style={{ background: "radial-gradient(circle, rgb(var(--c-electric) / 0.32), transparent 65%)" }} />
+        <div className="absolute -left-52 top-1/4 h-[520px] w-[520px] animate-blob rounded-full opacity-60 blur-3xl" style={{ background: "radial-gradient(circle, rgb(var(--c-acc) / 0.22), transparent 65%)", animationDelay: "-6s" }} />
+        <div className="absolute right-1/4 top-1/2 h-[420px] w-[420px] animate-blob rounded-full opacity-50 blur-3xl" style={{ background: "radial-gradient(circle, rgb(var(--c-violet) / 0.22), transparent 65%)", animationDelay: "-11s" }} />
+        {/* horizon arc */}
+        <div className="absolute -bottom-[78%] left-1/2 aspect-square w-[180%] -translate-x-1/2 rounded-full sm:-bottom-[110%] sm:w-[140%] lg:-bottom-[150%] lg:w-[120%]">
+          <div className="absolute inset-0 rounded-full border-t border-cyan/40 shadow-[0_-30px_120px_-20px_rgb(var(--c-electric)/0.55)]" />
+          <div className="absolute inset-0 rounded-full [mask-image:linear-gradient(to_bottom,black,transparent_12%)]" style={{ background: "linear-gradient(180deg, rgb(var(--c-electric) / 0.10), transparent 30%)" }} />
+        </div>
       </div>
 
-      {/* Backdrop */}
-      <div className="pointer-events-none absolute inset-0">
-        <div className="dot-grid absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_35%,black,transparent)]" />
-        <div className="absolute -right-40 -top-40 h-[560px] w-[560px] animate-blob rounded-full glow-volt" />
-        <div
-          className="absolute -left-48 top-1/3 h-[480px] w-[480px] animate-blob rounded-full glow-mint"
-          style={{ animationDelay: "-5s" }}
-        />
-        <div
-          className="absolute bottom-0 right-1/4 h-[380px] w-[380px] animate-blob rounded-full glow-lilac"
-          style={{ animationDelay: "-9s" }}
-        />
-      </div>
-
-      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.02fr_0.98fr] lg:gap-8">
-        {/* ---------- Left: copy ---------- */}
-        <div>
+      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.02fr_0.98fr] lg:gap-6">
+        {/* ---------- copy ---------- */}
+        <div className="text-center lg:text-left">
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: EASE }}
-            className="inline-flex items-center gap-2 rounded-full border border-acc/30 bg-acc/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-acc"
+            className="bt-grad-border inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-raise/60 px-3 py-1.5 text-[9.5px] font-semibold uppercase tracking-[0.1em] text-fg/80 backdrop-blur min-[400px]:text-[10.5px] sm:px-4 sm:text-xs sm:tracking-[0.18em]"
           >
             <span className="relative flex h-2 w-2">
-              <span className="absolute h-full w-full animate-pulse-ring rounded-full bg-volt" />
-              <span className="h-2 w-2 rounded-full bg-volt" />
+              <span className="absolute h-full w-full animate-pulse-ring rounded-full bg-cyan" />
+              <span className="h-2 w-2 rounded-full bg-cyan" />
             </span>
-            Loyalty · Rewards · Payments · Tech
+            Loyalty · Rewards · Payouts · APIs · Software
           </motion.div>
 
-          <h1 className="mt-6 font-display text-[clamp(2.5rem,5.4vw,4.5rem)] font-bold leading-[1.05] tracking-tight text-fg">
-            {["Grow", "every"].map((w, i) => (
-              <span key={w} className="inline-block overflow-hidden pb-1 pr-3">
-                <motion.span
-                  className="inline-block"
-                  initial={{ y: "112%" }}
-                  animate={{ y: 0 }}
-                  transition={{ duration: 0.85, delay: 0.12 + i * 0.09, ease: EASE }}
-                >
-                  {w}
-                </motion.span>
-              </span>
-            ))}
-            <br />
-            {["sale", "through"].map((w, i) => (
-              <span key={w} className="inline-block overflow-hidden pb-2 pr-3">
-                <motion.span
-                  className="inline-block"
-                  initial={{ y: "112%" }}
-                  animate={{ y: 0 }}
-                  transition={{ duration: 0.85, delay: 0.3 + i * 0.09, ease: EASE }}
-                >
-                  {w}
-                </motion.span>
-              </span>
-            ))}
-            <br />
-            <WordRotator />
+          <h1 className="mt-6 font-display text-[clamp(2.3rem,5.4vw,4.5rem)] font-bold leading-[1.05] tracking-[-0.025em] text-fg">
+            <span className="sr-only">
+              One platform for loyalty, rewards, payouts, gifting, APIs, business software and fintech apps for Indian businesses
+            </span>
+            <span aria-hidden>
+              {["One", "platform", "for"].map((w, i) => (
+                <span key={w} className="inline-block overflow-hidden pb-1 pr-[0.25em]">
+                  <motion.span className="inline-block" initial={{ y: "112%" }} animate={{ y: 0 }} transition={{ duration: 0.85, delay: 0.1 + i * 0.08, ease: EASE }}>
+                    {w}
+                  </motion.span>
+                </span>
+              ))}
+              <br />
+              <WordRotator />
+            </span>
           </h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.65, ease: EASE }}
-            className="mt-6 max-w-xl text-base leading-relaxed text-fg/70 sm:text-lg"
+            transition={{ duration: 0.7, delay: 0.55, ease: EASE }}
+            className="mx-auto mt-6 max-w-xl text-[15px] leading-relaxed text-fg/65 sm:text-lg lg:mx-0"
           >
-            Channel loyalty, reward stores, QR cashback, payouts, APIs and
-            custom fintech apps - one technology partner, trusted by 250+
-            enterprises since 2019.
+            Loyalty programs, reward stores, corporate gifting, payouts, bill payments, ready-built APIs, business software and custom fintech apps - everything Indian businesses need to engage and pay their dealers, retailers, employees and customers.
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.78, ease: EASE }}
-            className="mt-8 flex flex-wrap items-center gap-4"
+            transition={{ duration: 0.7, delay: 0.68, ease: EASE }}
+            className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start"
           >
             <Magnetic>
               <a
                 href="/demo"
-                className="group flex items-center gap-2.5 rounded-full bg-volt px-7 py-4 font-display text-base font-bold text-coal shadow-glow transition-colors hover:bg-paper"
+                className="group relative flex items-center gap-2.5 overflow-hidden rounded-full bg-volt px-7 py-4 font-display text-[15px] font-bold text-coal shadow-[0_10px_40px_-10px_rgba(205,251,71,0.6)] transition-transform hover:scale-[1.02]"
               >
-                Book Instant Demo
-                <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1.5" />
+                <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/50 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+                <span className="relative">Book Instant Demo</span>
+                <ArrowRight className="relative h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
               </a>
             </Magnetic>
             <Magnetic>
               <a
-                href="/#products"
-                className="group flex items-center gap-3 rounded-full border border-line/15 px-6 py-4 font-display text-base font-semibold text-fg transition hover:border-acc/60 hover:bg-line/5"
+                href="/platform"
+                className="bt-grad-border group flex items-center gap-2 rounded-full bg-raise/50 px-6 py-4 font-display text-[15px] font-semibold text-fg backdrop-blur transition hover:bg-raise"
               >
-                <span className="grid h-8 w-8 place-items-center rounded-full bg-line/10 transition group-hover:bg-volt group-hover:text-coal">
-                  <Play className="h-3.5 w-3.5 fill-current" />
-                </span>
-                See it in action
+                Explore products
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
             </Magnetic>
           </motion.div>
 
-          {/* Live simulator trigger */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
+          {/* live numbers */}
+          <motion.dl
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.9, ease: EASE }}
-            className="mt-5"
-          >
-            <button
-              onClick={simulate}
-              disabled={sim !== "idle"}
-              className="group inline-flex items-center gap-2.5 rounded-full border border-dashed border-acc/50 bg-acc/5 px-5 py-2.5 text-sm font-bold text-acc transition hover:bg-acc/15 disabled:cursor-default disabled:opacity-90"
-            >
-              {sim === "idle" && (
-                <>
-                  <Zap className="h-4 w-4 transition-transform group-hover:scale-125" />
-                  Try it live - send ₹1,000 to the phone
-                </>
-              )}
-              {sim === "sending" && (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  Sending to Riya Sharma…
-                </>
-              )}
-              {sim === "done" && (
-                <>
-                  <Check className="h-4 w-4" />
-                  Delivered in 3s - check the phone
-                </>
-              )}
-            </button>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 1.0, ease: EASE }}
-            className="mt-7 flex items-center gap-4"
-          >
-            <div className="flex -space-x-3">
-              {["AR", "PS", "NK", "JM", "+"].map((t, i) => (
-                <span
-                  key={i}
-                  className="grid h-10 w-10 place-items-center rounded-full border-2 border-base text-[11px] font-bold text-coal"
-                  style={{
-                    background: ["#CDFB47", "#8CF0B3", "#C9B8FF", "#FFC24B", "#F4F0E6"][i],
-                  }}
-                >
-                  {t}
-                </span>
-              ))}
-            </div>
-            <div>
-              <div className="flex gap-0.5 text-honey">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="h-3.5 w-3.5 fill-current" />
-                ))}
-              </div>
-              <p className="mt-1 text-sm text-fg/60">
-                Loved by <span className="font-semibold text-fg">250+ enterprises</span>
-              </p>
-            </div>
-          </motion.div>
-
-          {/* Stats */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.1, ease: EASE }}
-            className="mt-10 grid grid-cols-2 gap-6 border-t border-line/10 pt-7 sm:grid-cols-4"
+            transition={{ duration: 0.7, delay: 0.8, ease: EASE }}
+            className="mx-auto mt-10 grid max-w-md grid-cols-3 divide-x divide-line/10 lg:mx-0"
           >
             {STATS.map((s) => (
-              <div key={s.label}>
-                <p className="font-display text-2xl font-bold text-fg sm:text-3xl">
-                  <CountUp
-                    end={s.end}
-                    decimals={s.decimals ?? 0}
-                    prefix={s.prefix ?? ""}
-                    suffix={s.suffix}
-                  />
-                </p>
-                <p className="mt-1 text-xs leading-snug text-fg/55 sm:text-sm">
-                  {s.label}
-                </p>
+              <div key={s.label} className="px-3 first:pl-0 last:pr-0 sm:px-5">
+                <dt className="sr-only">{s.label}</dt>
+                <dd className="font-display text-2xl font-bold tracking-tight text-fg sm:text-3xl">
+                  <CountUp end={s.end} suffix={s.suffix} />
+                </dd>
+                <dd className="mt-1 text-[11px] leading-tight text-fg/50 sm:text-xs">{s.label}</dd>
               </div>
             ))}
-          </motion.div>
+          </motion.dl>
+
+          {/* trust marks */}
+          <motion.ul
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 1 }}
+            className="mt-9 flex flex-wrap items-center justify-center gap-2 lg:justify-start"
+          >
+            {TRUST.map((t) => (
+              <li key={t.title} className="flex items-center gap-2 rounded-full border border-line/10 bg-raise/50 py-1 pl-1 pr-3 backdrop-blur">
+                <span className={`grid h-7 shrink-0 place-items-center overflow-hidden bg-white ${t.round ? "w-7 rounded-full" : "w-10 rounded-full px-1"}`}>
+                  <img src={t.img} alt="" className="h-full w-full object-contain" draggable={false} />
+                </span>
+                <span className="text-[11px] leading-tight">
+                  <span className="block font-semibold text-fg/85">{t.title}</span>
+                  <span className="block text-fg/45">{t.sub}</span>
+                </span>
+              </li>
+            ))}
+          </motion.ul>
         </div>
 
-        {/* ---------- Right: rotated 3D phone scene ---------- */}
+        {/* ---------- engine ---------- */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.94, y: 30 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.5, ease: EASE }}
-          className="relative mx-auto w-full max-w-[540px]"
-          style={{ perspective: 1400 }}
+          initial={{ opacity: 0, scale: 0.94 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1, delay: 0.25, ease: EASE }}
+          className="relative mx-auto w-full max-w-[560px]"
         >
-          {/* Orbit rings */}
-          <div className="pointer-events-none absolute inset-0 grid place-items-center">
-            <div className="aspect-square w-[112%] animate-spin-slow rounded-full border border-dashed border-acc/30" />
-          </div>
-          <div className="pointer-events-none absolute inset-0 grid place-items-center">
-            <div className="aspect-square w-[86%] rounded-full glow-volt" />
-          </div>
-
-          {/* Idle bob wrapper */}
-          <motion.div
-            animate={{ y: [0, -12, 0], rotate: [0, 0.8, 0] }}
-            transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-            className="relative mx-auto w-fit"
-          >
-            {/* Mouse tilt */}
-            <motion.div
-              style={{ rotateX: tiltX, rotateY: tiltY, transformStyle: "preserve-3d" }}
-              className="relative w-[270px] rounded-[3rem] border border-line/20 bg-coal p-2.5 shadow-card sm:w-[300px]"
-            >
-              {/* Side buttons */}
-              <div className="absolute -left-[2px] top-28 h-10 w-[3px] rounded-full bg-line/30" />
-              <div className="absolute -left-[2px] top-40 h-14 w-[3px] rounded-full bg-line/30" />
-              <div className="absolute -right-[2px] top-32 h-16 w-[3px] rounded-full bg-line/30" />
-
-              {/* Real Budgetree portal screenshots rotate inside the existing 3D phone */}
-              <div className="relative aspect-[9/19] overflow-hidden rounded-[2.5rem] bg-[#0C1512]">
-                <PortalScreenCarousel />
-                <AnimatePresence>
-                  {sim !== "idle" && (
-                    <motion.div
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      className="absolute inset-0 z-40 grid place-items-center bg-coal/85 p-6"
-                    >
-                      {sim === "sending" ? (
-                        <div className="text-center">
-                          <Loader2 className="mx-auto h-10 w-10 animate-spin text-volt" />
-                          <p className="mt-4 text-sm font-bold text-paper">Sending demo reward…</p>
-                        </div>
-                      ) : (
-                        <div className="text-center">
-                          <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-volt shadow-glow">
-                            <Check className="h-8 w-8 text-coal" />
-                          </span>
-                          <p className="mt-4 font-display text-lg font-bold text-paper">Demo reward delivered!</p>
-                        </div>
-                      )}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            </motion.div>
-          </motion.div>
-
-          {/* Floating card A - reward delivered */}
-          <motion.div
-            style={{ x: nearX, y: nearY }}
-            className="absolute -right-2 -top-4 animate-float sm:right-0"
-          >
-            <div className="flex items-center gap-3 rounded-2xl border border-line/10 bg-raise/90 p-3.5 pr-5 shadow-card">
-              <span className="grid h-11 w-11 place-items-center rounded-xl bg-volt text-coal">
-                <Gift className="h-6 w-6" />
-              </span>
-              <div>
-                <p className="font-display text-sm font-bold text-fg">₹1,000 reward</p>
-                <p className="text-xs text-fg/55">Delivered · Amazon</p>
-              </div>
-              <span className="ml-1 flex items-center gap-1 rounded-full bg-jade/15 px-2 py-1 text-[10px] font-bold text-jade">
-                <BadgeCheck className="h-3 w-3" /> Claimed
-              </span>
-            </div>
-          </motion.div>
-
-          {/* Floating card B - UPI ring */}
-          <motion.div
-            style={{ x: farX, y: farY }}
-            className="absolute -left-2 top-2 hidden animate-float2 md:block lg:left-2"
-          >
-            <div className="flex items-center gap-3 rounded-2xl border border-line/10 bg-raise/90 p-3 pr-5 shadow-card">
-              <span className="relative grid h-12 w-12 place-items-center">
-                <svg viewBox="0 0 40 40" className="absolute inset-0 h-full w-full -rotate-90">
-                  <circle cx="20" cy="20" r="15" fill="none" strokeWidth="4" className="stroke-line/15" style={{ stroke: "rgb(var(--c-line) / 0.15)" }} />
-                  <motion.circle
-                    cx="20" cy="20" r="15" fill="none" stroke="#8CF0B3" strokeWidth="4" strokeLinecap="round"
-                    strokeDasharray={RING}
-                    initial={{ strokeDashoffset: RING }}
-                    animate={{ strokeDashoffset: 0 }}
-                    transition={{ duration: 1.6, delay: 1.2, ease: EASE }}
-                  />
-                </svg>
-                <Zap className="h-4 w-4 text-jade" />
-              </span>
-              <div>
-                <p className="font-display text-sm font-bold text-fg">UPI settled</p>
-                <p className="text-xs text-fg/55">₹5,000 · in 3s</p>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Floating card C - SPIF approval */}
-          <motion.div
-            style={{ x: farX, y: nearY }}
-            className="absolute -left-3 bottom-28 hidden animate-float sm:block lg:-left-8"
-          >
-            <div className="w-52 rounded-2xl border border-line/10 bg-raise/90 p-3.5 shadow-card">
-              <div className="flex items-center justify-between">
-                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-fg/45">
-                  SPIF · Q3
-                </p>
-                <div className="flex -space-x-1.5">
-                  {["#CDFB47", "#8CF0B3", "#C9B8FF"].map((c, i) => (
-                    <span key={i} className="h-5 w-5 rounded-full border border-raise" style={{ background: c }} />
-                  ))}
-                </div>
-              </div>
-              <p className="mt-1.5 font-display text-base font-bold text-fg">
-                ₹8,500 <span className="text-xs font-medium text-fg/50">× 12 partners</span>
-              </p>
-              <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-line/10">
-                <motion.div
-                  className="h-full rounded-full bg-gradient-to-r from-mint to-volt"
-                  initial={{ width: "8%" }}
-                  animate={{ width: "100%" }}
-                  transition={{ duration: 2.4, delay: 1.4, ease: EASE }}
-                />
-              </div>
-              <p className="mt-1.5 text-[11px] font-bold text-jade">Approved · disbursing…</p>
-            </div>
-          </motion.div>
-
-          {/* Floating card D - leaderboard */}
-          <motion.div
-            style={{ x: nearX, y: farY }}
-            className="absolute -bottom-2 right-0 animate-float2"
-          >
-            <div className="flex items-center gap-2.5 rounded-2xl border border-line/10 bg-raise/90 px-4 py-3 shadow-card">
-              <Trophy className="h-5 w-5 text-honey" />
-              <div className="leading-tight">
-                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-fg/45">
-                  Top redeemer
-                </p>
-                <p className="text-sm font-bold text-fg">Meera · 12.4k pts</p>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Live activity feed (self-contained component) */}
+          <Engine />
           <LiveFeed />
         </motion.div>
       </div>
-
-      {/* Scroll cue */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.8 }}
-        className="relative mx-auto mt-20 hidden w-fit flex-col items-center gap-2 md:flex"
-      >
-        <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-fg/40">
-          Scroll
-        </span>
-        <div className="h-10 w-px overflow-hidden bg-line/10">
-          <motion.div
-            className="h-4 w-px bg-volt"
-            animate={{ y: [-16, 40] }}
-            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-          />
-        </div>
-      </motion.div>
     </section>
   );
 }

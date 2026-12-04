@@ -23,7 +23,6 @@ import {
   Menu,
   Receipt,
   Search,
-  Sparkles,
   Wallet,
   X,
   Zap,
@@ -164,29 +163,6 @@ export default function Navbar() {
         transition={{ duration: 0.35, ease: EASE }}
         className="fixed inset-x-0 top-0 z-50"
       >
-        {/* Announcement bar */}
-        {/* CSS-only collapse: framer's height "auto" animation resets the
-            scroll position mid-animation, which cancels smooth scrolling */}
-        <div
-          className={cn(
-            "grid bg-volt text-coal transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-            scrolled ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr] opacity-100"
-          )}
-        >
-          <div className="min-h-0 overflow-hidden">
-          <a
-            href="/platform/rewards/reward-store"
-            className="mx-auto flex max-w-7xl items-center justify-center gap-2 px-4 py-1.5 text-center text-[11px] font-bold uppercase tracking-[0.18em] sm:text-xs"
-          >
-            <Sparkles className="h-3.5 w-3.5" />
-            <span className="truncate">
-              New · Launch your own reward store at zero setup cost
-            </span>
-            <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
-          </a>
-          </div>
-        </div>
-
         {/* Nav pill */}
         <div
           className={cn(
