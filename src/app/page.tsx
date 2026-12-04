@@ -1,8 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import { AnimatePresence } from "framer-motion";
-import Preloader from "@/components/Preloader";
+import { useEffect, useState } from "react";
 import Hero from "@/components/Hero";
 import LiveTicker from "@/components/LiveTicker";
 import { LogoMarquee, Strip } from "@/components/Marquee";
@@ -23,38 +21,17 @@ import {
 } from "@/components/portfolio/HomeSections";
 
 export default function Home() {
-  /* The page is always rendered (so search engines and slow devices get the
-     full content); the preloader only overlays it on the first visit of a
-     session. The hero remounts after the overlay so its intro still plays. */
-  const [loading, setLoading] = useState(false);
+  /* The site-wide loading screen (root layout) fires "bt:preloaded" when it
+     closes; the hero remounts then so its intro animation is seen. */
   const [heroKey, setHeroKey] = useState("ready");
-  const done = useCallback(() => {
-    setLoading(false);
-    setHeroKey("after-preload");
-  }, []);
-
   useEffect(() => {
-    try {
-      if (!sessionStorage.getItem("bt-seen")) {
-        sessionStorage.setItem("bt-seen", "1");
-        setLoading(true);
-      }
-    } catch {
-      /* storage blocked - skip preloader */
-    }
+    const on = () => setHeroKey("after-preload");
+    window.addEventListener("bt:preloaded", on);
+    return () => window.removeEventListener("bt:preloaded", on);
   }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = loading ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [loading]);
 
   return (
     <>
-      <AnimatePresence>{loading && <Preloader onDone={done} />}</AnimatePresence>
-
       <main>
         <Hero key={heroKey} />
         <LiveTicker />

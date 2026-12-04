@@ -5,6 +5,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { BackToTop, CursorGlow, ScrollProgress } from "@/components/Extras";
+import SitePreloader from "@/components/Preloader";
 
 /* One brand typeface everywhere: Poppins. The three CSS variables are kept
    so existing font-display / font-body / font-serifit classes all resolve to it. */
@@ -83,6 +84,7 @@ export default function RootLayout({
       <body
         className={poppins.variable}
       >
+        <SitePreloader />
         <ScrollProgress />
         <CursorGlow />
         <Navbar />

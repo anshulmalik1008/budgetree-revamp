@@ -255,3 +255,31 @@ html.light .demo-benefit-icon {
 body.bt-menu-open #budgetree-assistant {
   display: none !important;
 }
+
+/* Site loading screen */
+body.bt-loading #budgetree-assistant {
+  display: none !important;
+}
+@keyframes bt-pl-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.bt-pl-marquee {
+  animation: bt-pl-marquee 22s linear infinite;
+}
+/* If JavaScript never runs, never leave the loading screen covering the page */
+@keyframes bt-pl-fallback {
+  to {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+.bt-preloader {
+  animation: bt-pl-fallback 0.4s 9s forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bt-pl-marquee {
+    animation-duration: 60s;
+  }
+}
