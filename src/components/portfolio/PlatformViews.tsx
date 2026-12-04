@@ -234,7 +234,7 @@ export function CategoryView({ slug }: { slug: string }) {
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <Reveal>
             <h2 className="font-display text-3xl font-bold text-fg sm:text-4xl">
-              {c.offerings.length} ways to {c.job.toLowerCase()}
+              {c.offerings.length} ways to {c.job.charAt(0).toLowerCase() + c.job.slice(1)}
             </h2>
           </Reveal>
           <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
@@ -243,24 +243,31 @@ export function CategoryView({ slug }: { slug: string }) {
                 <Tilt max={5} className="h-full">
                   <a
                     href={offeringHref(c.slug, o.slug)}
-                    className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line/10 bg-raise p-7 transition hover:border-line/25"
+                    className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-line/10 bg-raise p-2 transition hover:border-line/25"
                   >
-                    <span
-                      className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full opacity-0 transition duration-500 group-hover:opacity-100"
-                      style={{ background: `radial-gradient(circle, ${col(c.tone, 0.25)} 0%, transparent 70%)` }}
-                    />
+                    {/* 3D scene of the product */}
+                    <div
+                      className="relative h-40 overflow-hidden rounded-[1.35rem]"
+                      style={{ background: `linear-gradient(160deg, ${col(c.tone, 0.18)}, ${col(c.tone, 0.04)} 70%)` }}
+                    >
+                      <div className="absolute left-1/2 top-1/2 h-[144px] w-[260px]" style={{ transform: "translate(-50%,-50%) scale(1.05)" }}>
+                        <Scene3D slug={o.slug} tone={c.tone} bare />
+                      </div>
+                    </div>
+                    <div className="flex flex-1 flex-col p-5 pt-6">
                     <div className="relative flex items-center justify-between">
-                      <span className="grid h-12 w-12 place-items-center rounded-2xl transition group-hover:scale-110" style={{ background: col(c.tone, 0.15), color: col(c.tone) }}>
+                      <span className="grid h-10 w-10 place-items-center rounded-xl transition group-hover:scale-110" style={{ background: col(c.tone, 0.15), color: col(c.tone) }}>
                         <o.icon className="h-5 w-5" />
                       </span>
                       {o.tag && <span className="rounded-full bg-volt px-2.5 py-1 text-[10px] font-bold uppercase text-coal">{o.tag}</span>}
                     </div>
-                    <h3 className="relative mt-6 font-display text-xl font-semibold text-fg">{o.name}</h3>
+                    <h3 className="relative mt-4 font-display text-xl font-semibold text-fg">{o.name}</h3>
                     {o.poweredBy && o.poweredBy !== o.name && <p className="relative mt-1 text-[11px] font-semibold uppercase tracking-wider text-fg/40">Powered by {o.poweredBy}</p>}
                     <p className="relative mt-3 flex-1 text-sm leading-relaxed text-fg/60">{o.desc}</p>
                     <span className="relative mt-6 inline-flex items-center gap-1.5 text-sm font-bold" style={{ color: col(c.tone) }}>
                       Learn more <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </span>
+                    </div>
                   </a>
                 </Tilt>
               </Reveal>
