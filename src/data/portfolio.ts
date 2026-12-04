@@ -380,7 +380,7 @@ export const CATEGORIES: Category[] = [
     tone: "grape",
     chips: ["Gift cards", "Merchandise", "Flights", "Hotels", "Gold & silver", "UPI cash"],
     useCases: [
-      { title: "Employee recognition", icon: Award, to: "rewardx" },
+      { title: "Prepaid reward cards", icon: CreditCard, to: "siripay-reward-card" },
       { title: "Instant cashback on purchase", icon: QrCode, to: "qr-cashtoken" },
       { title: "Referral bonuses", icon: Zap, to: "upi-rewards" },
       { title: "Points redemption in your app", icon: ShoppingBag, to: "reward-store" },
@@ -726,9 +726,9 @@ export const CATEGORIES: Category[] = [
     chips: ["REST", "Webhooks", "Sandbox", "SDKs", "Signed requests"],
     useCases: [
       { title: "Gift cards in your app", icon: Gift, to: "gift-card-api" },
-      { title: "Flights & hotels on points", icon: Plane, to: "travel-api" },
+      { title: "Travel bookings on points", icon: Plane, to: "travel-api" },
       { title: "Digital gold savings", icon: Coins, to: "gold-silver-api" },
-      { title: "KYC at onboarding", icon: Fingerprint, to: "verification-apis" },
+      { title: "KYC & bank account checks", icon: Fingerprint, to: "verification-apis" },
       { title: "BBPS bills & recharge", icon: Receipt, to: "bbps-api" },
       { title: "Merchandise catalogue", icon: Package, to: "merchandise-api" },
     ],
@@ -854,6 +854,7 @@ export const CATEGORIES: Category[] = [
       { title: "Leads & pipeline", icon: Contact, to: "crm" },
       { title: "Monthly sales targets", icon: Award, to: "target-management" },
       { title: "Trade schemes & offers", icon: Gift, to: "scheme-and-offers" },
+      { title: "Price lists by channel", icon: STags, to: "pricing-management" },
       { title: "Sales incentives", icon: Coins, to: "incentive-management" },
     ],
     offerings: [
@@ -956,7 +957,7 @@ export const CATEGORIES: Category[] = [
     chips: ["HRMS", "Payroll", "Recognition", "Incentives", "Benefits"],
     useCases: [
       { title: "Birthdays & anniversaries", icon: CalendarCheck, to: "hrms" },
-      { title: "Spot awards", icon: Award, to: "employee-rewards" },
+      { title: "Spot awards & recognition", icon: Award, to: "employee-rewards" },
       { title: "Salary disbursal", icon: PiggyBank, to: "payroll" },
       { title: "Attendance & leave", icon: Users, to: "hrms" },
     ],

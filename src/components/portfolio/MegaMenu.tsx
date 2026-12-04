@@ -305,7 +305,7 @@ function ProductsPanel({ onNavigate }: { onNavigate: () => void }) {
               />
             </div>
             <Divider />
-            <FooterRow icon={cat.icon} label={`All ${cat.name.toLowerCase()}`} href={`/platform/${cat.slug}`} onNavigate={onNavigate} />
+            <FooterRow icon={cat.icon} label={`View all in ${cat.name}`} href={`/platform/${cat.slug}`} onNavigate={onNavigate} />
           </motion.div>
         </AnimatePresence>
       </motion.div>
