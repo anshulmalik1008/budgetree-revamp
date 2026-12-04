@@ -179,7 +179,7 @@ export default function Navbar() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 6, scale: 0.98 }}
                     transition={{ duration: 0.2, ease: EASE }}
-                    className="absolute left-1/2 top-full -translate-x-1/2 pt-2"
+                    className="absolute inset-x-0 top-full flex justify-center pt-2"
                   >
                     <AnimatePresence mode="wait">
                       <motion.div key={drop} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }}>

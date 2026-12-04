@@ -1,8 +1,8 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useInView } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CATEGORIES, offeringHref } from "@/data/portfolio";
 import { EASE, Reveal, SectionTag, cn } from "../ui";
 import { col } from "../shared";
@@ -14,8 +14,30 @@ const CYCLE_MS = 9000;
    live panel with offerings + animated product mockup on the right. */
 export default function PortfolioTabs() {
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [hovering, setHovering] = useState(false);
+  const [desktop, setDesktop] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const railRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(sectionRef, { margin: "-30% 0px -30% 0px" });
   const cat = CATEGORIES[active];
+  // Auto-advance only on desktop, only while the section is on screen
+  const paused = hovering || !inView || !desktop;
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)");
+    const sync = () => setDesktop(mq.matches);
+    sync();
+    mq.addEventListener?.("change", sync);
+    return () => mq.removeEventListener?.("change", sync);
+  }, []);
+
+  // Keep the active tab centred in the horizontal rail on small screens
+  useEffect(() => {
+    const rail = railRef.current;
+    const btn = rail?.children[active] as HTMLElement | undefined;
+    if (!rail || !btn || rail.scrollWidth <= rail.clientWidth) return;
+    rail.scrollTo({ left: btn.offsetLeft - rail.clientWidth / 2 + btn.clientWidth / 2, behavior: "smooth" });
+  }, [active]);
 
   useEffect(() => {
     if (paused) return;
@@ -24,7 +46,7 @@ export default function PortfolioTabs() {
   }, [active, paused]);
 
   return (
-    <section id="products" className="relative overflow-hidden py-24 sm:py-32">
+    <section ref={sectionRef} id="products" className="relative overflow-hidden py-24 sm:py-32">
       <div className="pointer-events-none absolute inset-0 dot-grid opacity-40" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <SectionTag index="02" label="The complete portfolio" />
@@ -44,11 +66,11 @@ export default function PortfolioTabs() {
 
         <div
           className="mt-14 grid gap-6 lg:grid-cols-[300px_1fr]"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
+          onMouseEnter={() => setHovering(true)}
+          onMouseLeave={() => setHovering(false)}
         >
           {/* Tab rail */}
-          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0">
+          <div ref={railRef} className="-mx-4 flex gap-2 overflow-x-auto [scrollbar-width:none] px-4 pb-2 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0">
             {CATEGORIES.map((c, i) => {
               const on = i === active;
               return (

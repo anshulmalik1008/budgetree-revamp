@@ -69,6 +69,8 @@ export type Category = {
   slug: string;
   index: string;
   name: string;
+  /** compact label for tight spots (orbit chips) */
+  short: string;
   /** label used on the homepage tab: "Run channel loyalty" etc. */
   job: string;
   eyebrow: string;
@@ -105,6 +107,7 @@ export const CATEGORIES: Category[] = [
   /* ============================ 01 LOYALTY ============================ */
   {
     slug: "loyalty",
+    short: "Loyalty",
     index: "01",
     name: "Loyalty",
     job: "Run loyalty programs",
@@ -206,6 +209,7 @@ export const CATEGORIES: Category[] = [
   /* ============================ 02 REWARDS ============================ */
   {
     slug: "rewards",
+    short: "Rewards",
     index: "02",
     name: "Rewards",
     job: "Launch rewards",
@@ -313,6 +317,7 @@ export const CATEGORIES: Category[] = [
   /* ============================ 03 PAYMENTS ============================ */
   {
     slug: "payments",
+    short: "Payments",
     index: "03",
     name: "Payments",
     job: "Move money",
@@ -400,6 +405,7 @@ export const CATEGORIES: Category[] = [
   /* ============================ 04 APIs ============================ */
   {
     slug: "apis",
+    short: "APIs",
     index: "04",
     name: "APIs & Integrations",
     job: "Integrate APIs",
@@ -513,6 +519,7 @@ export const CATEGORIES: Category[] = [
   /* ============================ 05 DEVELOPMENT ============================ */
   {
     slug: "development",
+    short: "Custom Apps",
     index: "05",
     name: "Build with Us",
     job: "Launch your app",
@@ -578,6 +585,7 @@ export const CATEGORIES: Category[] = [
   /* ============================ 06 BUSINESS SOFTWARE ============================ */
   {
     slug: "business-software",
+    short: "Software",
     index: "06",
     name: "Business Software",
     job: "Run operations",
@@ -674,6 +682,7 @@ export const CATEGORIES: Category[] = [
   /* ============================ 07 HR ============================ */
   {
     slug: "hr",
+    short: "HRMS",
     index: "07",
     name: "HR & Employee Engagement",
     job: "Engage employees",
@@ -740,6 +749,7 @@ export const CATEGORIES: Category[] = [
   /* ============================ 08 GIFTING ============================ */
   {
     slug: "gifting",
+    short: "Gifting",
     index: "08",
     name: "Corporate Gifting",
     job: "Send gifts",

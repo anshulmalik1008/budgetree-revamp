@@ -91,7 +91,7 @@ export function PlatformOrbit() {
             <div className="absolute inset-[6%] rounded-full border border-dashed border-line/15" />
             <div className="absolute inset-[24%] rounded-full border border-line/10" />
             <Ring items={outer} radius={45} duration={70} />
-            <Ring items={inner} radius={27} duration={48} reverse />
+            <Ring items={inner} radius={29} duration={48} reverse />
           </div>
           <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
             <motion.div
@@ -143,7 +143,7 @@ function Ring({
                 <span className="grid h-6 w-6 place-items-center rounded-full" style={{ background: col(c.tone, 0.18), color: col(c.tone) }}>
                   <c.icon className="h-3.5 w-3.5" />
                 </span>
-                {c.name}
+                {c.short}
               </span>
             </motion.a>
           </div>
