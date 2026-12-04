@@ -441,7 +441,163 @@ function GiftingVisual() {
   );
 }
 
-export default function CategoryVisual({ slug }: { slug: string }) {
+
+/* ---------- offering-specific visuals ---------- */
+
+function QrVisual() {
+  const t = useTick(2600, 1000);
+  const amt = [50, 100, 25, 200, 75][t % 5];
+  const cells = Array.from({ length: 81 }, (_, i) => {
+    const r = Math.floor(i / 9), c = i % 9;
+    const finder = (r < 3 && c < 3) || (r < 3 && c > 5) || (r > 5 && c < 3);
+    return finder || ((i * 7 + 3) % 5 < 2);
+  });
+  return (
+    <div className="relative mx-auto grid max-w-[420px] grid-cols-[1fr_1.1fr] items-center gap-6">
+      <div className="relative rounded-3xl border border-line/15 bg-white p-4 shadow-card">
+        <div className="grid grid-cols-9 gap-[3px]">
+          {cells.map((on, i) => (
+            <span key={i} className={on ? "aspect-square rounded-[2px] bg-[#0B0F0E]" : "aspect-square"} />
+          ))}
+        </div>
+        <motion.span
+          className="absolute inset-x-3 h-0.5 rounded-full bg-[#7C5CFF] shadow-[0_0_12px_#7C5CFF]"
+          animate={{ top: ["12%", "88%", "12%"] }}
+          transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <p className="mt-3 text-center text-[10px] font-semibold uppercase tracking-widest text-[#0B0F0E]/60">Scan to earn</p>
+      </div>
+      <div className="space-y-3">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={t}
+            initial={{ opacity: 0, y: 16, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ type: "spring", stiffness: 240, damping: 20 }}
+            className="rounded-2xl border border-line/15 bg-raise p-4 shadow-card"
+          >
+            <p className="flex items-center gap-1.5 text-[11px] font-semibold text-jade">
+              <CheckCircle2 className="h-3.5 w-3.5" /> Credited via UPI
+            </p>
+            <p className="mt-1 text-2xl font-bold text-fg">₹{amt}</p>
+            <p className="text-[11px] text-fg/50">to retailer@upi · under 5s</p>
+          </motion.div>
+        </AnimatePresence>
+        <div className="rounded-2xl bg-sunken/70 p-3">
+          <p className="text-[10px] uppercase tracking-wider text-fg/45">Scans today</p>
+          <p className="text-lg font-semibold text-grape">
+            <AnimNum value={18420 + t * 37} />
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const BRANDS = ["Amazon", "Flipkart", "Myntra", "Zomato", "PVR", "Cleartrip"];
+
+function BulkOrderVisual() {
+  const t = useTick(1500, 1000);
+  const qty = 50 + (t % 8) * 25;
+  return (
+    <Frame title="Self-serve portal - new order">
+      <div className="p-4 sm:p-5">
+        <div className="grid grid-cols-3 gap-2">
+          {BRANDS.map((b, i) => (
+            <motion.div
+              key={b}
+              animate={{ borderColor: i === t % BRANDS.length ? col("grape", 0.7) : col("line", 0.1), y: i === t % BRANDS.length ? -3 : 0 }}
+              className="rounded-xl border bg-raise px-2 py-3 text-center text-xs font-semibold text-fg"
+            >
+              {b}
+            </motion.div>
+          ))}
+        </div>
+        <div className="mt-3 space-y-2 rounded-xl bg-sunken/60 p-3 text-xs">
+          <div className="flex justify-between text-fg/60"><span>Quantity</span><span className="font-semibold text-fg"><AnimNum value={qty} /></span></div>
+          <div className="flex justify-between text-fg/60"><span>Value per card</span><span className="font-semibold text-fg">₹1,000</span></div>
+          <div className="flex justify-between border-t border-line/10 pt-2 text-fg/60"><span>Total</span><span className="font-semibold text-grape"><AnimNum value={qty * 1000} prefix="₹" /></span></div>
+        </div>
+        <div className="mt-3 flex items-center justify-between rounded-xl bg-volt px-4 py-2.5 text-xs font-bold text-coal">
+          Pay &amp; send now <span>GST invoice included</span>
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
+function VerifyVisual() {
+  const t = useTick(900, 1000);
+  const checks = ["Aadhaar authentication", "PAN verified", "GST active", "Bank account (penny drop)", "Employee record"];
+  const done = t % (checks.length + 3);
+  return (
+    <Frame title="Verification APIs - onboarding check">
+      <div className="space-y-2 p-4 sm:p-5">
+        {checks.map((c, i) => (
+          <div key={c} className="flex items-center justify-between rounded-xl border border-line/10 bg-raise px-3 py-2.5">
+            <span className="text-sm text-fg">{c}</span>
+            {i < done ? (
+              <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} className="flex items-center gap-1 text-xs font-semibold text-jade">
+                <CheckCircle2 className="h-4 w-4" /> Verified
+              </motion.span>
+            ) : i === done ? (
+              <Loader2 className="h-4 w-4 animate-spin text-azure" />
+            ) : (
+              <span className="h-2 w-2 rounded-full bg-line/20" />
+            )}
+          </div>
+        ))}
+      </div>
+    </Frame>
+  );
+}
+
+function TravelVisual() {
+  const t = useTick(2200, 1000);
+  const routes = [["DEL", "BOM"], ["BLR", "GOI"], ["HYD", "DEL"], ["CCU", "BLR"]];
+  const [a, b] = routes[t % routes.length];
+  return (
+    <Frame title="Travel API - redeem points">
+      <div className="p-4 sm:p-5">
+        <AnimatePresence mode="wait">
+          <motion.div key={t} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="rounded-2xl bg-sunken/60 p-4">
+            <div className="flex items-center justify-between">
+              <span className="text-2xl font-bold text-fg">{a}</span>
+              <div className="relative mx-3 h-px flex-1 bg-line/20">
+                <motion.span className="absolute -top-2 text-azure" initial={{ left: "0%" }} animate={{ left: "90%" }} transition={{ duration: 1.8, ease: "easeInOut" }}>
+                  <Plane className="h-4 w-4" />
+                </motion.span>
+              </div>
+              <span className="text-2xl font-bold text-fg">{b}</span>
+            </div>
+            <div className="mt-3 flex justify-between text-xs text-fg/55">
+              <span>Non-stop · 2h 10m</span>
+              <span className="font-semibold text-azure">{(8400 + (t % 5) * 650).toLocaleString("en-IN")} pts</span>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+        <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
+          <div className="rounded-xl border border-line/10 bg-raise p-3"><p className="text-fg/50">Hotels</p><p className="font-semibold text-fg">Search · book · cancel</p></div>
+          <div className="rounded-xl border border-line/10 bg-raise p-3"><p className="text-fg/50">Payment</p><p className="font-semibold text-fg">Points + pay</p></div>
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
+export default function CategoryVisual({ slug, offering }: { slug: string; offering?: string }) {
+  switch (offering) {
+    case "qr-cashtoken":
+    case "retailer-loyalty":
+      return <QrVisual />;
+    case "self-serve-portal":
+      return <BulkOrderVisual />;
+    case "verification-apis":
+      return <VerifyVisual />;
+    case "travel-api":
+      return <TravelVisual />;
+  }
   switch (slug) {
     case "loyalty":
       return <LoyaltyVisual />;

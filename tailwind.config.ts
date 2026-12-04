@@ -41,9 +41,10 @@ const config: Config = {
         sand: "#E7DFCE",
       },
       fontFamily: {
-        display: ["var(--font-display)", "system-ui", "sans-serif"],
-        body: ["var(--font-body)", "system-ui", "sans-serif"],
-        serifit: ["var(--font-serif)", "Georgia", "serif"],
+        display: ["var(--font-poppins)", "system-ui", "sans-serif"],
+        body: ["var(--font-poppins)", "system-ui", "sans-serif"],
+        serifit: ["var(--font-poppins)", "system-ui", "sans-serif"],
+        sans: ["var(--font-poppins)", "system-ui", "sans-serif"],
       },
       keyframes: {
         marquee: {

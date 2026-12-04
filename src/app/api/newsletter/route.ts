@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-import { appendFile, mkdir } from "fs/promises";
-import path from "path";
+import { SAVE_FAILED_MESSAGE, saveSubmission } from "@/lib/submissions";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -16,13 +15,10 @@ export async function POST(req: Request) {
       );
     }
 
-    const dir = path.join(process.cwd(), "data");
-    await mkdir(dir, { recursive: true });
-    await appendFile(
-      path.join(dir, "newsletter.json"),
-      JSON.stringify({ ts: new Date().toISOString(), email: email.trim() }) +
-        "\n"
-    );
+    const saved = await saveSubmission("newsletter", { email: email.trim() });
+    if (!saved.ok) {
+      return NextResponse.json({ ok: false, error: SAVE_FAILED_MESSAGE }, { status: 503 });
+    }
 
     return NextResponse.json({ ok: true });
   } catch {

@@ -1,21 +1,19 @@
 import Script from "next/script";
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk, Instrument_Serif } from "next/font/google";
+import { Poppins } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { BackToTop, CursorGlow, ScrollProgress } from "@/components/Extras";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-body" });
-const grotesk = Space_Grotesk({
+/* One brand typeface everywhere: Poppins. The three CSS variables are kept
+   so existing font-display / font-body / font-serifit classes all resolve to it. */
+const poppins = Poppins({
   subsets: ["latin"],
-  variable: "--font-display",
-});
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
+  weight: ["300", "400", "500", "600", "700", "800"],
   style: ["normal", "italic"],
-  variable: "--font-serif",
+  display: "swap",
+  variable: "--font-poppins",
 });
 
 export const metadata: Metadata = {
@@ -83,7 +81,7 @@ export default function RootLayout({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_LD) }} />
       </head>
       <body
-        className={`${inter.variable} ${grotesk.variable} ${instrumentSerif.variable}`}
+        className={poppins.variable}
       >
         <ScrollProgress />
         <CursorGlow />

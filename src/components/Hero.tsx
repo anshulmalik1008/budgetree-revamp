@@ -32,7 +32,7 @@ import {
 } from "lucide-react";
 import { CountUp, EASE, Magnetic } from "./ui";
 
-const WORDS = ["Engagement.", "Loyalty.", "Payouts.", "Growth."];
+const WORDS = ["dealers.", "retailers.", "influencers.", "employees.", "customers."];
 
 // Real portal screenshots supplied for the homepage phone preview.
 // Place these files in public/images/portals/ (included in the assets ZIP).
@@ -256,7 +256,7 @@ function WordRotator() {
     return () => clearInterval(t);
   }, []);
   return (
-    <span className="inline-block overflow-hidden pb-2 pr-3">
+    <span className="inline-block overflow-hidden pb-3 pr-3 align-bottom">
       <AnimatePresence mode="wait">
         <motion.span
           key={word}
@@ -264,7 +264,7 @@ function WordRotator() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: "-105%", opacity: 0 }}
           transition={{ duration: 0.5, ease: EASE }}
-          className="inline-block font-serifit font-normal italic text-acc"
+          className="inline-block bg-gradient-to-r from-acc via-jade to-acc bg-clip-text text-transparent"
         >
           {WORDS[word]}
         </motion.span>
@@ -445,11 +445,11 @@ export default function Hero() {
               <span className="absolute h-full w-full animate-pulse-ring rounded-full bg-volt" />
               <span className="h-2 w-2 rounded-full bg-volt" />
             </span>
-            Enterprise Rewards Infrastructure
+            Loyalty · Rewards · Payments · Tech
           </motion.div>
 
-          <h1 className="mt-6 font-display text-[clamp(2.9rem,7.2vw,5.6rem)] font-bold leading-[0.96] tracking-tight text-fg">
-            {["Power", "modern"].map((w, i) => (
+          <h1 className="mt-6 font-display text-[clamp(2.5rem,5.4vw,4.5rem)] font-bold leading-[1.05] tracking-tight text-fg">
+            {["Grow", "every"].map((w, i) => (
               <span key={w} className="inline-block overflow-hidden pb-1 pr-3">
                 <motion.span
                   className="inline-block"
@@ -462,7 +462,7 @@ export default function Hero() {
               </span>
             ))}
             <br />
-            {["growth", "with"].map((w, i) => (
+            {["sale", "through"].map((w, i) => (
               <span key={w} className="inline-block overflow-hidden pb-2 pr-3">
                 <motion.span
                   className="inline-block"
@@ -484,8 +484,9 @@ export default function Hero() {
             transition={{ duration: 0.7, delay: 0.65, ease: EASE }}
             className="mt-6 max-w-xl text-base leading-relaxed text-fg/70 sm:text-lg"
           >
-            One platform for campaigns, incentives, UPI rewards, payouts and
-            ROI - launch in under 24 hours and watch engagement compound.
+            Channel loyalty, reward stores, QR cashback, payouts, APIs and
+            custom fintech apps - one technology partner, trusted by 250+
+            enterprises since 2019.
           </motion.p>
 
           <motion.div

@@ -1,13 +1,17 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, Building2, Check, ChevronRight, Landmark, Layers, LineChart, ShieldCheck, Zap } from "lucide-react";
+
+const FEATURE_ICONS = [Layers, Zap, ShieldCheck, LineChart];
 import { useRef } from "react";
 import { CATEGORIES, getCategory, getOffering, offeringHref } from "@/data/portfolio";
 import { EASE, Magnetic, Reveal, Tilt, cn } from "../ui";
 import { col } from "../shared";
 import { CtaBand } from "../PageBits";
 import CategoryVisual from "./CategoryVisual";
+import { CATEGORY_FAQS, INDUSTRY_LIST, PROGRAM_TYPES, getDetails } from "@/data/portfolioDetails";
+import { CapabilityCloud, FaqList, LeadForm, SectionHead, StatsRow, Stepper, SubNav, UseCaseCards } from "./PageKit";
 
 /* ---------------- shared bits ---------------- */
 
@@ -233,8 +237,56 @@ export function CategoryView({ slug }: { slug: string }) {
         </div>
       </section>
 
+      {c.slug === "loyalty" && (
+        <section className="border-y border-line/10 bg-raise/40 py-12">
+          <p className="text-center text-sm font-semibold text-fg/50">25 program types we run for brands</p>
+          <div className="mt-5">
+            <ProgramMarquee />
+          </div>
+        </section>
+      )}
+
+      <section className="py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <SectionHead eyebrow="How we launch" title="Designed with you, launched in days" tone={c.tone} />
+          <div className="mt-14">
+            <Stepper
+              tone={c.tone}
+              steps={[
+                { title: "Program design", desc: "Goals, offers by audience and region, and the right redemption model - signed off with you." },
+                { title: "Build & configure", desc: "Onboarding, branding, rules and integrations set up by our team." },
+                { title: "Quality checks", desc: "Security, data protocols and end-to-end testing before anything goes out." },
+                { title: "Launch & report", desc: "Go live with ongoing support, upgrades and regular reporting." },
+              ]}
+            />
+          </div>
+          <div className="mt-16">
+            <Reveal>
+              <p className="mb-4 text-sm font-semibold text-fg/50">Industries we serve</p>
+            </Reveal>
+            <CapabilityCloud items={INDUSTRY_LIST} tone={c.tone} />
+          </div>
+        </div>
+      </section>
+
+      {(CATEGORY_FAQS[c.slug] ?? []).length > 0 && (
+        <section className="py-16">
+          <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.6fr]">
+            <SectionHead eyebrow="FAQs" title="Questions, answered" desc="Anything else? Our team is a message away." tone={c.tone} />
+            <FaqList items={CATEGORY_FAQS[c.slug]} tone={c.tone} />
+          </div>
+        </section>
+      )}
+
+      <section className="pb-12 pt-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <Reveal>
+            <LeadForm product={c.name} tone={c.tone} />
+          </Reveal>
+        </div>
+      </section>
+
       <OtherCategories items={others} />
-      <CtaBand />
     </main>
   );
 }
@@ -270,17 +322,68 @@ function OtherCategories({ items }: { items: typeof CATEGORIES }) {
 
 /* ---------------- /platform/[category]/[slug] ---------------- */
 
+function TrustRow() {
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ delay: 0.8 }}
+      className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-fg/50"
+    >
+      {[
+        { icon: ShieldCheck, t: "ISO/IEC 27001:2022" },
+        { icon: Landmark, t: "FACE member" },
+        { icon: BadgeCheck, t: "DPIIT recognised" },
+        { icon: Building2, t: "250+ enterprises" },
+      ].map((b) => (
+        <span key={b.t} className="inline-flex items-center gap-1.5">
+          <b.icon className="h-3.5 w-3.5 text-jade" /> {b.t}
+        </span>
+      ))}
+    </motion.div>
+  );
+}
+
+function ProgramMarquee() {
+  const row = [...PROGRAM_TYPES, ...PROGRAM_TYPES];
+  return (
+    <div className="relative overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+      <div className="flex w-max animate-marquee-slow gap-3 hover:[animation-play-state:paused]">
+        {row.map((p, i) => (
+          <span key={i} className="whitespace-nowrap rounded-full border border-line/15 bg-raise px-4 py-2 text-sm font-medium text-fg/75">
+            {p}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function OfferingView({ category, slug }: { category: string; slug: string }) {
   const { category: c, offering: o } = getOffering(category, slug)!;
+  const d = getDetails(o.slug);
+  const faqs = CATEGORY_FAQS[c.slug] ?? [];
   const siblings = c.offerings.filter((x) => x.slug !== o.slug);
+  const tone = c.tone;
+
+  const nav = [
+    { id: "features", label: "Features" },
+    ...(d.useCases?.length ? [{ id: "use-cases", label: "Use cases" }] : []),
+    { id: "how-it-works", label: "How it works" },
+    ...(faqs.length ? [{ id: "faq", label: "FAQs" }] : []),
+    { id: "contact", label: "Talk to us" },
+  ];
 
   return (
-    <main className="relative overflow-hidden">
-      <section className="relative pb-16 pt-36">
+    <main className="relative">
+      {/* HERO */}
+      <section className="relative overflow-hidden pb-16 pt-32 sm:pt-36">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-[700px] dot-grid opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
-        <div
+        <motion.div
           className="pointer-events-none absolute -left-40 top-0 h-[560px] w-[560px] rounded-full"
-          style={{ background: `radial-gradient(circle, ${col(c.tone, 0.18)} 0%, transparent 70%)` }}
+          style={{ background: `radial-gradient(circle, ${col(tone, 0.18)} 0%, transparent 70%)` }}
+          animate={{ x: [0, 40, 0], y: [0, 30, 0] }}
+          transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
         />
         <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.1fr_1fr]">
           <div>
@@ -292,22 +395,18 @@ export function OfferingView({ category, slug }: { category: string; slug: strin
                 { label: o.name },
               ]}
             />
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="mt-6 flex flex-wrap items-center gap-2"
-            >
+            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-6 flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-2 rounded-full border border-line/15 bg-raise px-3 py-1.5 text-xs font-semibold text-fg/75">
-                <o.icon className="h-3.5 w-3.5" style={{ color: col(c.tone) }} /> {o.name}
+                <o.icon className="h-3.5 w-3.5" style={{ color: col(tone) }} /> {o.name}
               </span>
               {o.poweredBy && (
-                <span className="rounded-full px-3 py-1.5 text-xs font-semibold" style={{ background: col(c.tone, 0.12), color: col(c.tone) }}>
+                <span className="rounded-full px-3 py-1.5 text-xs font-semibold" style={{ background: col(tone, 0.12), color: col(tone) }}>
                   Powered by {o.poweredBy}
                 </span>
               )}
               {o.tag && <span className="rounded-full bg-volt px-3 py-1.5 text-xs font-bold text-coal">{o.tag}</span>}
             </motion.div>
-            <h1 className="mt-5 font-display text-4xl font-bold leading-[1.04] tracking-tight text-fg sm:text-6xl">
+            <h1 className="mt-5 text-4xl font-bold leading-[1.08] tracking-tight text-fg sm:text-[3.4rem]">
               <WordsIn text={o.headline} />
             </h1>
             <motion.p
@@ -319,31 +418,58 @@ export function OfferingView({ category, slug }: { category: string; slug: strin
               {o.desc}
             </motion.p>
             <HeroCtas />
+            <TrustRow />
           </div>
           <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3, duration: 0.8, ease: EASE }}>
-            <CategoryVisual slug={c.slug} />
+            <CategoryVisual slug={c.slug} offering={o.slug} />
           </motion.div>
         </div>
+        {d.stats && (
+          <div className="relative mx-auto mt-16 max-w-7xl px-4 sm:px-6">
+            <StatsRow stats={d.stats} tone={tone} />
+          </div>
+        )}
       </section>
 
-      {/* Features */}
-      <section className="py-16">
+      <SubNav items={nav} tone={tone} />
+
+      {/* FEATURES */}
+      <section id="features" className="scroll-mt-32 py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <Reveal>
-            <h2 className="max-w-2xl font-display text-3xl font-bold leading-tight text-fg sm:text-5xl">
-              What you get with <span className="font-serifit font-normal italic" style={{ color: col(c.tone) }}>{o.name}</span>
-            </h2>
-          </Reveal>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <SectionHead eyebrow="Features" title={`Everything ${o.name} does for you`} tone={tone} />
+          <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {o.features.map((f, i) => (
-              <Reveal key={f.title} delay={i * 0.07}>
-                <div className="group relative h-full overflow-hidden rounded-3xl border border-line/10 bg-raise p-6 transition hover:-translate-y-1 hover:border-line/25">
-                  <span className="font-display text-4xl font-bold text-stroke transition group-hover:text-fg/10">0{i + 1}</span>
-                  <h3 className="mt-4 font-display text-lg font-semibold text-fg">{f.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-fg/60">{f.desc}</p>
+              <Reveal key={f.title} delay={i * 0.07} className={cn(i === 0 && "md:col-span-2 lg:col-span-1 lg:row-span-2")}>
+                <div
+                  className={cn(
+                    "group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line/10 bg-raise p-7 transition duration-300 hover:-translate-y-1 hover:border-line/25 hover:shadow-card",
+                    i === 0 && "justify-end lg:min-h-[340px]"
+                  )}
+                >
+                  {i === 0 && (
+                    <>
+                      <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full" style={{ background: `radial-gradient(circle, ${col(tone, 0.25)}, transparent 70%)` }} />
+                      <motion.span
+                        className="pointer-events-none absolute right-6 top-6 opacity-[0.12]"
+                        style={{ color: col(tone) }}
+                        animate={{ rotate: [0, 8, -6, 0], y: [0, -8, 0] }}
+                        transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+                      >
+                        <o.icon className="h-40 w-40" strokeWidth={1.2} />
+                      </motion.span>
+                    </>
+                  )}
+                  <span className="relative grid h-11 w-11 place-items-center rounded-2xl transition duration-300 group-hover:scale-110 group-hover:rotate-6" style={{ background: col(tone, 0.14), color: col(tone) }}>
+                    {(() => {
+                      const I = FEATURE_ICONS[i % FEATURE_ICONS.length];
+                      return <I className="h-5 w-5" />;
+                    })()}
+                  </span>
+                  <h3 className={cn("relative mt-5 font-semibold text-fg", i === 0 ? "text-2xl" : "text-lg")}>{f.title}</h3>
+                  <p className={cn("relative mt-2 leading-relaxed text-fg/60", i === 0 ? "max-w-md text-base" : "text-sm")}>{f.desc}</p>
                   <motion.span
                     className="absolute bottom-0 left-0 h-1"
-                    style={{ background: col(c.tone) }}
+                    style={{ background: col(tone) }}
                     initial={{ width: 0 }}
                     whileInView={{ width: "100%" }}
                     viewport={{ once: true }}
@@ -352,99 +478,128 @@ export function OfferingView({ category, slug }: { category: string; slug: strin
                 </div>
               </Reveal>
             ))}
+            <Reveal delay={0.3}>
+              <a
+                href="#contact"
+                className="group relative flex h-full min-h-[180px] flex-col justify-between overflow-hidden rounded-3xl bg-coal p-7 text-paper transition duration-300 hover:-translate-y-1"
+              >
+                <span className="pointer-events-none absolute -bottom-16 -right-16 h-48 w-48 rounded-full glow-volt transition duration-500 group-hover:scale-150" />
+                <p className="relative text-lg font-semibold">See {o.name} on your own data</p>
+                <span className="relative inline-flex items-center gap-2 text-sm font-bold text-volt">
+                  Request a walkthrough <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </span>
+              </a>
+            </Reveal>
+          </div>
+          {d.capabilities && (
+            <div className="mt-12">
+              <Reveal>
+                <p className="mb-4 text-sm font-semibold text-fg/50">Capabilities included</p>
+              </Reveal>
+              <CapabilityCloud items={d.capabilities} tone={tone} />
+            </div>
+          )}
+        </div>
+      </section>
+
+      {c.slug === "loyalty" && (
+        <section className="border-y border-line/10 bg-raise/40 py-12">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <p className="text-center text-sm font-semibold text-fg/50">25 program types we run for brands</p>
+          </div>
+          <div className="mt-5">
+            <ProgramMarquee />
+          </div>
+        </section>
+      )}
+
+      {/* USE CASES */}
+      {d.useCases && d.useCases.length > 0 && (
+        <section id="use-cases" className="scroll-mt-32 py-20 sm:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <SectionHead eyebrow="Use cases" title="How businesses put it to work" tone={tone} />
+            <div className="mt-12">
+              <UseCaseCards items={d.useCases} tone={tone} />
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* HOW IT WORKS + BUILT FOR */}
+      <section id="how-it-works" className="scroll-mt-32 bg-raise/40 py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <SectionHead eyebrow="How it works" title="From first call to live in four steps" tone={tone} />
+          <div className="mt-14">
+            <Stepper steps={o.steps} tone={tone} />
+          </div>
+          <div className="mt-16 grid gap-6 rounded-3xl border border-line/10 bg-base/60 p-7 sm:p-10 lg:grid-cols-[260px_1fr] lg:items-center">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-fg/45">Built for</p>
+              <p className="mt-2 text-xl font-semibold text-fg">Teams that use {o.name}</p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {o.who.map((w, i) => (
+                <motion.span
+                  key={w}
+                  initial={{ opacity: 0, x: -10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.06 }}
+                  className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium"
+                  style={{ background: col(tone, 0.1), color: col(tone) }}
+                >
+                  <Check className="h-3.5 w-3.5" /> {w}
+                </motion.span>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* How it works + who it's for */}
-      <section className="py-16">
-        <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-[1.4fr_1fr]">
+      {/* FAQ */}
+      {faqs.length > 0 && (
+        <section id="faq" className="scroll-mt-32 py-20 sm:py-24">
+          <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.6fr]">
+            <SectionHead eyebrow="FAQs" title="Questions, answered" desc="Anything else? Our team is a message away." tone={tone} />
+            <FaqList items={faqs} tone={tone} />
+          </div>
+        </section>
+      )}
+
+      {/* CONTACT */}
+      <section id="contact" className="scroll-mt-32 pb-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <Reveal>
-            <div className="h-full rounded-[2rem] border border-line/10 bg-raise p-7 sm:p-10">
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-fg/45">How it works</p>
-              <ol className="relative mt-8 space-y-7">
-                <motion.span
-                  className="absolute left-[15px] top-2 w-px origin-top"
-                  style={{ background: col(c.tone, 0.5), height: "calc(100% - 1rem)" }}
-                  initial={{ scaleY: 0 }}
-                  whileInView={{ scaleY: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 1.4, ease: EASE }}
-                />
-                {o.steps.map((s, i) => (
-                  <motion.li
-                    key={s.title}
-                    initial={{ opacity: 0, x: -12 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.2 + i * 0.15 }}
-                    className="relative flex gap-5"
-                  >
-                    <span
-                      className="relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full text-xs font-bold text-coal"
-                      style={{ background: col(c.tone) }}
-                    >
-                      {i + 1}
-                    </span>
-                    <span>
-                      <span className="block font-semibold text-fg">{s.title}</span>
-                      <span className="mt-1 block text-sm text-fg/60">{s.desc}</span>
-                    </span>
-                  </motion.li>
-                ))}
-              </ol>
-            </div>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <div className="h-full rounded-[2rem] border border-line/10 bg-sunken/50 p-7 sm:p-10">
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-fg/45">Built for</p>
-              <ul className="mt-6 space-y-3">
-                {o.who.map((w, i) => (
-                  <motion.li
-                    key={w}
-                    initial={{ opacity: 0, y: 8 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.1 + i * 0.07 }}
-                    className="flex items-center gap-3 text-fg/80"
-                  >
-                    <span className="grid h-6 w-6 place-items-center rounded-full" style={{ background: col(c.tone, 0.18), color: col(c.tone) }}>
-                      <Check className="h-3.5 w-3.5" />
-                    </span>
-                    {w}
-                  </motion.li>
-                ))}
-              </ul>
-              <a href="/demo" className="group mt-10 inline-flex items-center gap-2 text-sm font-bold" style={{ color: col(c.tone) }}>
-                See it for your business <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </a>
-            </div>
+            <LeadForm product={o.name} tone={tone} />
           </Reveal>
         </div>
       </section>
 
-      {/* Siblings */}
+      {/* SIBLINGS */}
       {siblings.length > 0 && (
         <section className="py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="flex items-end justify-between gap-4">
               <Reveal>
-                <h2 className="font-display text-2xl font-bold text-fg sm:text-3xl">More in {c.name}</h2>
+                <h2 className="text-2xl font-bold text-fg sm:text-3xl">More in {c.name}</h2>
               </Reveal>
               <a href={`/platform/${c.slug}`} className="inline-flex items-center gap-1.5 text-sm font-semibold text-fg/65 hover:text-fg">
                 <ArrowLeft className="h-4 w-4" /> All {c.name}
               </a>
             </div>
             <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {siblings.map((s, i) => (
-                <Reveal key={s.slug} delay={i * 0.05}>
+              {siblings.map((sib, i) => (
+                <Reveal key={sib.slug} delay={i * 0.05}>
                   <a
-                    href={offeringHref(c.slug, s.slug)}
-                    className={cn("group flex h-full flex-col rounded-2xl border border-line/10 bg-raise p-5 transition hover:-translate-y-1 hover:border-line/25")}
+                    href={offeringHref(c.slug, sib.slug)}
+                    className="group flex h-full flex-col rounded-2xl border border-line/10 bg-raise p-5 transition hover:-translate-y-1 hover:border-line/25 hover:shadow-card"
                   >
-                    <s.icon className="h-5 w-5" style={{ color: col(c.tone) }} />
-                    <span className="mt-4 text-sm font-semibold text-fg">{s.name}</span>
-                    <span className="mt-1 text-xs text-fg/55">{s.short}</span>
+                    <span className="flex items-center justify-between">
+                      <sib.icon className="h-5 w-5" style={{ color: col(tone) }} />
+                      <ArrowUpRight className="h-4 w-4 text-fg/25 transition group-hover:rotate-45 group-hover:text-fg" />
+                    </span>
+                    <span className="mt-4 text-sm font-semibold text-fg">{sib.name}</span>
+                    <span className="mt-1 text-xs text-fg/55">{sib.short}</span>
                   </a>
                 </Reveal>
               ))}
@@ -454,7 +609,6 @@ export function OfferingView({ category, slug }: { category: string; slug: strin
       )}
 
       <OtherCategories items={CATEGORIES.filter((x) => x.slug !== c.slug)} />
-      <CtaBand />
     </main>
   );
 }

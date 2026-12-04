@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-import { appendFile, mkdir } from "fs/promises";
-import path from "path";
+import { SAVE_FAILED_MESSAGE, saveSubmission } from "@/lib/submissions";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -35,24 +34,20 @@ export async function POST(req: Request) {
       );
     }
 
-    const id = `BT-${Date.now().toString(36).toUpperCase().slice(-6)}`;
-    const dir = path.join(process.cwd(), "data");
-    await mkdir(dir, { recursive: true });
-    await appendFile(
-      path.join(dir, "leads.json"),
-      JSON.stringify({
-        id,
-        ts: new Date().toISOString(),
-        name: name.trim(),
-        email: email.trim(),
-        company: company.trim(),
-        size: typeof size === "string" ? size : "",
-        interests: Array.isArray(interests) ? interests : [],
-        date,
-        slot,
-        notes: typeof notes === "string" ? notes.trim() : "",
-      }) + "\n"
-    );
+    const saved = await saveSubmission("demo", {
+      name: name.trim(),
+      email: email.trim(),
+      company: company.trim(),
+      size: typeof size === "string" ? size : "",
+      interests: Array.isArray(interests) ? interests : [],
+      date,
+      slot,
+      notes: typeof notes === "string" ? notes.trim() : "",
+    });
+    if (!saved.ok) {
+      return NextResponse.json({ ok: false, error: SAVE_FAILED_MESSAGE }, { status: 503 });
+    }
+    const id = saved.id;
 
     return NextResponse.json({ ok: true, id });
   } catch {

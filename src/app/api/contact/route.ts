@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-import { appendFile, mkdir } from "fs/promises";
-import path from "path";
+import { SAVE_FAILED_MESSAGE, saveSubmission } from "@/lib/submissions";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -16,6 +15,7 @@ export async function POST(req: Request) {
       users,
       solution,
       message,
+      company,
     } = body as Record<string, unknown>;
 
     if (!name || typeof name !== "string" || name.trim().length < 2) {
@@ -37,24 +37,22 @@ export async function POST(req: Request) {
       );
     }
 
-    const id = `CT-${Date.now().toString(36).toUpperCase().slice(-6)}`;
-    const dir = path.join(process.cwd(), "data");
-    await mkdir(dir, { recursive: true });
-    await appendFile(
-      path.join(dir, "contacts.json"),
-      JSON.stringify({
-        id,
-        ts: new Date().toISOString(),
-        name: name.trim(),
-        email: email.trim(),
-        region: typeof region === "string" ? region : "",
-        country: typeof country === "string" ? country : "",
-        phone: typeof phone === "string" ? phone : "",
-        users: typeof users === "string" ? users : "",
-        solution: typeof solution === "string" ? solution : "",
-        message: message.trim(),
-      }) + "\n"
-    );
+    const saved = await saveSubmission("contact", {
+      name: name.trim(),
+      email: email.trim(),
+      region: typeof region === "string" ? region : "",
+      country: typeof country === "string" ? country : "",
+      phone: typeof phone === "string" ? phone : "",
+      company: typeof company === "string" ? company : "",
+      users: typeof users === "string" ? users : "",
+      solution: typeof solution === "string" ? solution : "",
+      message: message.trim(),
+      page: req.headers.get("referer") || "",
+    });
+    if (!saved.ok) {
+      return NextResponse.json({ ok: false, error: SAVE_FAILED_MESSAGE }, { status: 503 });
+    }
+    const id = saved.id;
 
     return NextResponse.json({ ok: true, id });
   } catch {

@@ -83,3 +83,14 @@ export function MiniStat({ label, children, tone = "acc" }: { label: string; chi
     </div>
   );
 }
+
+/** Fixed bright brand fill per tone - used behind dark (coal) text so it
+    stays readable in both light and dark themes. */
+const BRIGHT: Record<string, string> = {
+  acc: "#CDFB47",
+  jade: "#8CF0B3",
+  grape: "#C9B8FF",
+  honey: "#FFC24B",
+  azure: "#9FD8FF",
+};
+export const bright = (tone: string) => BRIGHT[tone] ?? BRIGHT.acc;
