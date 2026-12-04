@@ -214,7 +214,7 @@ export default function AboutPage() {
       </section>
 
       {/* Story / grounded milestones. */}
-      <section id="journey" className="scroll-mt-28 border-y border-line/10 bg-raise/50 py-24 sm:py-28">
+      <section id="journey" className="bt-anchor-plain border-y border-line/10 bg-raise/50 py-24 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionTag index="01" label="The journey" />
           <div className="mt-5 flex flex-wrap items-end justify-between gap-6">
@@ -293,7 +293,7 @@ export default function AboutPage() {
       </section>
 
       {/* Solutions */}
-      <section id="ecosystem" className="scroll-mt-28 border-y border-line/10 bg-raise/40 py-24 sm:py-28">
+      <section id="ecosystem" className="bt-anchor-plain border-y border-line/10 bg-raise/40 py-24 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionTag index="03" label="What we build" />
           <div className="mt-5 flex flex-wrap items-end justify-between gap-5">

@@ -484,7 +484,7 @@ export function OfferingView({ category, slug }: { category: string; slug: strin
       <SubNav items={nav} tone={tone} />
 
       {/* OVERVIEW - at a glance */}
-      <section id="overview" className="scroll-mt-32 py-20 sm:py-24">
+      <section id="overview" className="bt-anchor py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHead eyebrow="At a glance" title={`${o.name} in one look`} desc={o.short + "."} tone={tone} />
           <div className="mt-12 grid gap-5 lg:grid-cols-[1.05fr_1fr]">
@@ -552,7 +552,7 @@ export function OfferingView({ category, slug }: { category: string; slug: strin
       </section>
 
       {/* SCREENS */}
-      <section id="screens" className="scroll-mt-32 bg-raise/40 py-20 sm:py-24">
+      <section id="screens" className="bt-anchor bg-raise/40 py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHead eyebrow="Product screens" title={`See ${o.name} in action`} desc="The screens your team and your users work with every day." tone={tone} />
           <div className="mt-12">
@@ -562,7 +562,7 @@ export function OfferingView({ category, slug }: { category: string; slug: strin
       </section>
 
       {/* FEATURES */}
-      <section id="features" className="scroll-mt-32 py-20 sm:py-24">
+      <section id="features" className="bt-anchor py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHead eyebrow="Features" title={`Everything ${o.name} does for you`} tone={tone} />
           <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -643,7 +643,7 @@ export function OfferingView({ category, slug }: { category: string; slug: strin
 
       {/* USE CASES */}
       {d.useCases && d.useCases.length > 0 && (
-        <section id="use-cases" className="scroll-mt-32 py-20 sm:py-24">
+        <section id="use-cases" className="bt-anchor py-20 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <SectionHead eyebrow="Use cases" title="How businesses put it to work" tone={tone} />
             <div className="mt-12">
@@ -654,7 +654,7 @@ export function OfferingView({ category, slug }: { category: string; slug: strin
       )}
 
       {/* HOW IT WORKS + BUILT FOR */}
-      <section id="how-it-works" className="scroll-mt-32 bg-raise/40 py-20 sm:py-24">
+      <section id="how-it-works" className="bt-anchor bg-raise/40 py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHead eyebrow="How it works" title="From first call to live in four steps" tone={tone} />
           <div className="mt-14">
@@ -665,7 +665,7 @@ export function OfferingView({ category, slug }: { category: string; slug: strin
 
       {/* FAQ */}
       {faqs.length > 0 && (
-        <section id="faq" className="scroll-mt-32 py-20 sm:py-24">
+        <section id="faq" className="bt-anchor py-20 sm:py-24">
           <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.6fr]">
             <SectionHead eyebrow="FAQs" title="Questions, answered" desc="Anything else? Our team is a message away." tone={tone} />
             <FaqList items={faqs} tone={tone} />
@@ -674,7 +674,7 @@ export function OfferingView({ category, slug }: { category: string; slug: strin
       )}
 
       {/* CONTACT */}
-      <section id="contact" className="scroll-mt-32 pb-20">
+      <section id="contact" className="bt-anchor pb-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <Reveal>
             <LeadForm product={o.name} tone={tone} />

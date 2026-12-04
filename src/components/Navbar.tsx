@@ -120,6 +120,29 @@ export default function Navbar() {
   }, [open]);
   const { scrollY } = useScroll();
 
+  /* Publish the visible header height as --bt-head (0 when the header slides
+     away) so sticky bars below it - product tabs, sidebars - always sit
+     right under the header with no gap, on every screen size. */
+  const headerRef = useRef<HTMLElement | null>(null);
+  const [headH, setHeadH] = useState(0);
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    // getBoundingClientRect is in zoomed pixels; big screens zoom the page
+    // (globals.css), so convert back to CSS pixels for the CSS variable.
+    const ro = new ResizeObserver(() => {
+      const zoom = parseFloat(getComputedStyle(document.documentElement).zoom || "1") || 1;
+      setHeadH(Math.round(el.getBoundingClientRect().height / zoom));
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  useEffect(() => {
+    const root = document.documentElement.style;
+    root.setProperty("--bt-head", `${hidden ? 0 : headH}px`);
+    if (headH) root.setProperty("--bt-head-full", `${headH}px`);
+  }, [hidden, headH]);
+
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0;
     setScrolled(y > 30);
@@ -136,16 +159,21 @@ export default function Navbar() {
   return (
     <>
       <motion.header
+        ref={headerRef}
         animate={{ y: hidden ? "-110%" : "0%" }}
         transition={{ duration: 0.35, ease: EASE }}
         className="fixed inset-x-0 top-0 z-50"
       >
         {/* Announcement bar */}
-        <motion.div
-          animate={{ height: scrolled ? 0 : "auto", opacity: scrolled ? 0 : 1 }}
-          transition={{ duration: 0.3, ease: EASE }}
-          className="overflow-hidden bg-volt text-coal"
+        {/* CSS-only collapse: framer's height "auto" animation resets the
+            scroll position mid-animation, which cancels smooth scrolling */}
+        <div
+          className={cn(
+            "grid bg-volt text-coal transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+            scrolled ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr] opacity-100"
+          )}
         >
+          <div className="min-h-0 overflow-hidden">
           <a
             href="/platform/rewards/reward-store"
             className="mx-auto flex max-w-7xl items-center justify-center gap-2 px-4 py-1.5 text-center text-[11px] font-bold uppercase tracking-[0.18em] sm:text-xs"
@@ -156,7 +184,8 @@ export default function Navbar() {
             </span>
             <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
           </a>
-        </motion.div>
+          </div>
+        </div>
 
         {/* Nav pill */}
         <div

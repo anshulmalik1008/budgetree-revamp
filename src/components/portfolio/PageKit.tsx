@@ -28,12 +28,29 @@ export function SubNav({ items, tone }: { items: Array<{ id: string; label: stri
   }, [items]);
 
   return (
-    <div className="sticky top-[68px] z-30 border-y border-line/10 bg-base/85 backdrop-blur-xl">
+    <div className="bt-sticky-head sticky z-30 border-y border-line/10 bg-base/95 shadow-[0_8px_24px_-18px_rgba(0,0,0,0.35)] backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-4 [scrollbar-width:none] sm:px-6">
         {items.map((i) => (
           <a
             key={i.id}
             href={`#${i.id}`}
+            onClick={(e) => {
+              const el = document.getElementById(i.id);
+              if (!el) return;
+              e.preventDefault();
+              const bar = (e.currentTarget.closest(".bt-sticky-head") as HTMLElement | null)?.offsetHeight ?? 52;
+              const css = getComputedStyle(document.documentElement);
+              const zoom = parseFloat(css.zoom || "1") || 1;
+              const head = parseFloat(css.getPropertyValue("--bt-head-full")) || 72;
+              // rect and scrollY share units; bar/header sizes are CSS px, so
+              // scale them by the page zoom used on large screens
+              const y = el.getBoundingClientRect().top + window.scrollY;
+              // Scrolling down hides the header, scrolling up brings it back
+              const offset = ((y > window.scrollY ? 0 : head) + bar + 8) * zoom;
+              window.scrollTo({ top: Math.max(0, y - offset), behavior: "smooth" });
+              history.replaceState(null, "", `#${i.id}`);
+              setActive(i.id);
+            }}
             className={cn(
               "relative shrink-0 px-3 py-3.5 text-sm font-medium transition",
               active === i.id ? "text-fg" : "text-fg/50 hover:text-fg/80"

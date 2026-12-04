@@ -51,7 +51,7 @@ export default function LegalPage() {
 
           <div className="mt-8 grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
             {/* Sticky intro */}
-            <div className="lg:sticky lg:top-28 lg:self-start">
+            <div className="lg:sticky bt-sticky-side lg:self-start">
               <motion.span
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}

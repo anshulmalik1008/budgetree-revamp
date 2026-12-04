@@ -114,7 +114,7 @@ export default function BlogPostPage() {
 
           {/* Editorial body and a useful table of contents from the original article. */}
           <div className="mx-auto mt-12 grid max-w-5xl items-start gap-10 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-14">
-            <aside className="rounded-2xl border border-line/15 bg-raise/80 p-5 lg:sticky lg:top-28">
+            <aside className="rounded-2xl border border-line/15 bg-raise/80 p-5 lg:sticky bt-sticky-side">
               <p className="text-xs font-bold uppercase tracking-[0.17em] text-acc">In this article</p>
               <nav aria-label="Article sections" className="mt-4 space-y-3">
                 <a href="#article-start" className="block text-sm leading-snug text-fg/75 transition hover:text-acc">Overview</a>
@@ -131,9 +131,9 @@ export default function BlogPostPage() {
                 </a>
               </div>
             </aside>
-            <div id="article-start" className="min-w-0 space-y-9 scroll-mt-28">
+            <div id="article-start" className="min-w-0 space-y-9 bt-anchor-plain">
               {post.content.map((block, i) => (
-                <section key={i} id={`section-${i}`} className="scroll-mt-28">
+                <section key={i} id={`section-${i}`} className="bt-anchor-plain">
                   {block.h && (
                     <h2 className="mb-4 font-display text-2xl font-bold leading-tight tracking-tight text-fg sm:text-3xl">
                       {block.h}

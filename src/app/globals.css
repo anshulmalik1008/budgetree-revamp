@@ -283,3 +283,27 @@ body.bt-loading #budgetree-assistant {
     animation-duration: 60s;
   }
 }
+
+/* Sticky bars follow the header: --bt-head is the visible header height
+   (set by the Navbar, 0 while the header is hidden on scroll down) */
+:root {
+  --bt-head: 72px;
+  --bt-head-full: 72px;
+}
+.bt-sticky-head {
+  top: var(--bt-head);
+  transition: top 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (min-width: 1024px) {
+  .bt-sticky-side {
+    top: calc(var(--bt-head) + 24px);
+    transition: top 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+/* Anchor jumps land below the header and the product tab bar */
+.bt-anchor {
+  scroll-margin-top: calc(var(--bt-head-full) + 56px);
+}
+.bt-anchor-plain {
+  scroll-margin-top: calc(var(--bt-head-full) + 24px);
+}

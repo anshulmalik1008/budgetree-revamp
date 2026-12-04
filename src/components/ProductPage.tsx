@@ -265,9 +265,9 @@ export default function ProductPage({ product }: { product: Product }) {
       </section>
 
       {/* ─────────── HOW IT WORKS ─────────── */}
-      <section id="how" className="relative scroll-mt-24 border-t border-line/10 bg-raise/40 py-24">
+      <section id="how" className="relative bt-anchor-plain border-t border-line/10 bg-raise/40 py-24">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr]">
-          <div className="lg:sticky lg:top-32 lg:self-start">
+          <div className="lg:sticky bt-sticky-side lg:self-start">
             <Reveal>
               <p className="text-xs font-semibold uppercase tracking-[0.22em]" style={{ color: A }}>
                 How it works
