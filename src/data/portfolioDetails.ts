@@ -1,3 +1,5 @@
+import { products as SUITE } from "./suiteProducts";
+
 /* ------------------------------------------------------------------
    Rich per-product content for /platform pages.
    Facts come from Budgetree's own product pages (budgetree.in) and the
@@ -12,6 +14,7 @@ export type OfferingDetails = {
   stats?: Stat[];
   useCases?: UseCase[];
   capabilities?: string[];
+  /** product-specific FAQs; falls back to the category FAQs */
   faqs?: Faq[];
 };
 
@@ -269,6 +272,41 @@ export const DETAILS: Record<string, OfferingDetails> = {
       { title: "Survey rewards", desc: "Micro-rewards for NPS, reviews and feedback.", tag: "Engagement" },
     ],
   },
+  rewardx: {
+    stats: [
+      { value: "500+", label: "Gift card brands" },
+      { value: "1-tap", label: "Spot awards for managers" },
+      { value: "0", label: "Sign-ups needed to claim" },
+    ],
+    capabilities: ["Reward points", "Reward codes", "Reward links", "UPI cash", "HRMS sync", "Branded templates", "TDS-ready reports", "Live dashboard"],
+    useCases: [
+      { title: "Spot awards", desc: "Managers recognise great work the same day, in one click.", tag: "HR" },
+      { title: "Milestones", desc: "Birthdays, anniversaries and onboarding gifts sent automatically.", tag: "HR" },
+      { title: "Sales contests", desc: "Instant prizes for top performers in any campaign.", tag: "Sales" },
+      { title: "Customer delight", desc: "Thank customers for reviews, referrals and renewals.", tag: "Marketing" },
+    ],
+  },
+  loyaltyx: {
+    capabilities: ["Tiered programs", "Coalition points", "Paid memberships", "Web, Android & iOS SDKs", "Webhooks", "White-label", "Cohort dashboards"],
+    useCases: [
+      { title: "Bank & card rewards", desc: "Points on spends with redemption tuned per customer.", tag: "BFSI" },
+      { title: "Retail membership", desc: "Tiers and perks that bring shoppers back.", tag: "Retail" },
+      { title: "Paid loyalty", desc: "Premium memberships with exclusive benefits.", tag: "Subscription" },
+    ],
+  },
+  "upi-rewards": {
+    stats: [
+      { value: "Seconds", label: "Cash to bank" },
+      { value: "₹0", label: "App cost for recipients" },
+      { value: "24x7", label: "Including holidays" },
+    ],
+    capabilities: ["Claim links", "SMS & WhatsApp delivery", "QR at events", "Per-link limits & expiry", "TDS handling", "Audit trails", "Auto reconciliation"],
+    useCases: [
+      { title: "Customer cashback", desc: "Instant UPI cashback on purchases and repeat buys.", tag: "Retail & D2C" },
+      { title: "Referral bonuses", desc: "Real-time payouts when a referred friend signs up.", tag: "Growth" },
+      { title: "Event & survey rewards", desc: "Cash for attendance, NPS and feedback.", tag: "Engagement" },
+    ],
+  },
   "siripay-reward-card": {
     capabilities: ["Load from bank", "500+ brands", "Discounted gift cards", "Digital card"],
   },
@@ -335,5 +373,16 @@ export const DETAILS: Record<string, OfferingDetails> = {
     capabilities: ["API development", "System integration", "Legacy modernisation", "Data migration", "Workflow automation", "Cloud & DevOps", "SaaS platforms"],
   },
 };
+
+/* Management Suite details from the suite data (in.budgetree.in) */
+const fmt = (x: { value: number; prefix?: string; suffix?: string; decimals?: number }) =>
+  (x.prefix ?? "") + x.value.toFixed(x.decimals ?? 0) + (x.suffix ?? "");
+for (const p of SUITE) {
+  DETAILS[p.slug] = {
+    stats: p.stats.slice(0, 3).map((x) => ({ value: fmt(x), label: x.label })),
+    capabilities: [...p.features.slice(4).map((f) => f.title), ...p.benefits],
+    faqs: p.faqs,
+  };
+}
 
 export const getDetails = (slug: string): OfferingDetails => DETAILS[slug] ?? {};

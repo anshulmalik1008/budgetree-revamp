@@ -17,23 +17,23 @@ type Document = { name: string; aliases: string[]; description: string; details:
 /* Old product names map onto the new portfolio offerings. Their curated notes
    are folded into the matching offering so answers stay rich. */
 const LEGACY: Record<string, { into: string; aliases: string[] }> = {
-  rewardx: { into: "reward-store", aliases: ["rewardx", "reward x", "rewardsx", "reward points", "reward codes", "reward links", "reward api", "reward marketplace"] },
-  loyaltyx: { into: "channel-loyalty", aliases: ["loyaltyx", "loyalty x", "dealer one", "dealerone", "omnism"] },
-  upi: { into: "qr-cashtoken", aliases: ["upi rewards", "upi reward", "cash token", "cashtoken", "cash tokens", "upi cashback", "digital qr", "qr cash", "qr code cashback"] },
+  rewardx: { into: "rewardx", aliases: ["rewardx", "reward x", "rewardsx", "reward points", "reward codes", "reward links", "spot award"] },
+  loyaltyx: { into: "loyaltyx", aliases: ["loyaltyx", "loyalty x", "ai loyalty"] },
+  upi: { into: "upi-rewards", aliases: ["upi rewards", "upi reward", "cash tokens", "upi cash token", "claim link"] },
   payouts: { into: "payouts", aliases: ["payout api", "bulk payout", "connected banking"] },
   bills: { into: "bill-payments", aliases: ["bbps", "bharat connect", "bill pay"] },
 };
 const legacyFor = (slug: string) => Object.entries(LEGACY).filter(([, v]) => v.into === slug);
 
 const EXTRA_ALIASES: Record<string, string[]> = {
-  "channel-loyalty": ["vyapaarx", "vyapaar x", "channel loyalty", "distributor loyalty", "sfa", "sales force automation", "चैनल लॉयल्टी", "व्यापारएक्स"],
+  "channel-loyalty": ["dealer one", "dealerone", "vyapaarx", "vyapaar x", "channel loyalty", "distributor loyalty", "sfa", "sales force automation", "चैनल लॉयल्टी", "व्यापारएक्स"],
   "dealer-loyalty": ["dealer loyalty", "dealer program", "dealer scheme", "डीलर लॉयल्टी", "डीलर"],
   "retailer-loyalty": ["retailer loyalty", "retail loyalty", "shopkeeper", "रिटेलर"],
   "influencer-loyalty": ["influencer loyalty", "painter", "plumber", "electrician", "mechanic", "contractor", "architect", "mason", "इन्फ्लुएंसर"],
   "customer-loyalty": ["customer loyalty", "consumer loyalty", "end customer", "कस्टमर लॉयल्टी"],
   "reward-store": ["reward store", "redemption portal", "redemption", "zero cost", "sdk", "white label store", "रिवॉर्ड स्टोर"],
   "self-serve-portal": ["self serve", "self-serve", "bulk gift cards", "b2b portal", "buy gift cards"],
-  "qr-cashtoken": ["qr cashtoken", "qr", "scan", "bag tag"],
+  "qr-cashtoken": ["qr cashtoken", "cashtoken", "cash token", "qr", "scan", "bag tag", "digital qr", "qr cash", "upi cashback"],
   "siripay-reward-card": ["siripay reward card", "reward card", "onecard", "one card", "reward+ card"],
   "card-issuance": ["card issuance", "prepaid card", "ppi", "closed loop card"],
   "payment-gateway": ["payment gateway", "pg", "collect payments", "payin", "pay in"],
@@ -47,10 +47,17 @@ const EXTRA_ALIASES: Record<string, string[]> = {
   "fintech-app": ["fintech app", "fintech apps", "payment app", "paytm like app", "super app", "app development", "फिनटेक ऐप"],
   "custom-app": ["mobile app", "custom app", "apps", "web app", "android", "ios", "ऐप"],
   "custom-software": ["custom software", "software development", "software", "development", "सॉफ्टवेयर"],
-  fsa: ["fsa", "field sales", "field force", "beat plan", "salesman app"],
+  fsa: ["fsa", "field sales assistant", "salesman app"],
+  "sales-force-automation": ["sfa", "sales force automation", "field force", "beat plan", "beat planning"],
+  "warehouse-management": ["wms", "warehouse", "godown"],
+  "product-information-management": ["pim", "product data", "catalogue data"],
+  "target-management": ["targets", "target"],
+  "scheme-and-offers": ["schemes", "scheme", "offers", "promotions"],
+  "pricing-management": ["pricing", "price list", "discount"],
+  "incentive-management": ["incentive", "incentives", "commission"],
   crm: ["crm", "lead management", "सीआरएम"],
   erp: ["erp", "ईआरपी"],
-  "inventory-management": ["inventory", "stock", "warehouse"],
+  "inventory-management": ["inventory", "stock"],
   "order-management": ["order management", "oms", "orders"],
   hrms: ["hrms", "hr software", "employee engagement", "engage", "attendance", "leave", "एचआरएमएस"],
   "employee-rewards": ["employee rewards", "recognition", "spot award", "कर्मचारी"],

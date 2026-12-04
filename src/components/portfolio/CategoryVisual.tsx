@@ -610,6 +610,7 @@ export default function CategoryVisual({ slug, offering }: { slug: string; offer
     case "development":
       return <DevelopmentVisual />;
     case "business-software":
+    case "management-suite":
       return <BusinessVisual />;
     case "hr":
       return <HrVisual />;

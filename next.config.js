@@ -21,17 +21,19 @@ const nextConfig = {
         permanent: true,
       },
       // Old budgetree.in product pages -> new product homes
-      { source: "/product-loyaltyx", destination: "/platform/loyalty", permanent: true },
-      { source: "/product-reward", destination: "/platform/rewards", permanent: true },
-      { source: "/product-upireward", destination: "/platform/rewards/qr-cashtoken", permanent: true },
+      { source: "/product-loyaltyx", destination: "/platform/loyalty/loyaltyx", permanent: true },
+      { source: "/product-reward", destination: "/platform/rewards/rewardx", permanent: true },
+      { source: "/product-upireward", destination: "/platform/rewards/upi-rewards", permanent: true },
       { source: "/product-payout", destination: "/platform/payments/payouts", permanent: true },
       { source: "/product-bill-payment", destination: "/platform/payments/bill-payments", permanent: true },
       // Revamp-era product URLs -> new product homes
-      { source: "/products/loyaltyx", destination: "/platform/loyalty", permanent: true },
-      { source: "/products/rewardx", destination: "/platform/rewards", permanent: true },
-      { source: "/products/upi-rewards", destination: "/platform/rewards/qr-cashtoken", permanent: true },
+      { source: "/products/loyaltyx", destination: "/platform/loyalty/loyaltyx", permanent: true },
+      { source: "/products/rewardx", destination: "/platform/rewards/rewardx", permanent: true },
+      { source: "/products/upi-rewards", destination: "/platform/rewards/upi-rewards", permanent: true },
       { source: "/products/payouts", destination: "/platform/payments/payouts", permanent: true },
       { source: "/products/bill-payments", destination: "/platform/payments/bill-payments", permanent: true },
+      // Inventory and order management moved into the Management Suite
+      { source: "/platform/business-software/:slug(inventory-management|order-management)", destination: "/platform/management-suite/:slug", permanent: true },
       // Services and legal live on their old short URLs
       { source: `/services/:slug(${SERVICE_SLUGS})`, destination: "/:slug", permanent: true },
       { source: "/legal/privacy-policy", destination: "/privacypolicy", permanent: true },

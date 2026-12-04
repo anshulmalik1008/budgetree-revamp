@@ -93,7 +93,7 @@ export function PlatformIndex() {
           transition={{ delay: 0.5, duration: 0.6 }}
           className="mt-6 max-w-2xl text-lg text-fg/65"
         >
-          Loyalty, rewards, payments, APIs, custom apps, business software, HR and gifting. Eight product lines from one team, built to work alone or together.
+          Loyalty, rewards, payments, APIs, custom apps, business software, HR and gifting. Nine product lines from one team, built to work alone or together.
         </motion.p>
 
         <div className="mt-16 space-y-6">
@@ -362,7 +362,7 @@ function ProgramMarquee() {
 export function OfferingView({ category, slug }: { category: string; slug: string }) {
   const { category: c, offering: o } = getOffering(category, slug)!;
   const d = getDetails(o.slug);
-  const faqs = CATEGORY_FAQS[c.slug] ?? [];
+  const faqs = d.faqs?.length ? d.faqs : CATEGORY_FAQS[c.slug] ?? [];
   const siblings = c.offerings.filter((x) => x.slug !== o.slug);
   const tone = c.tone;
 
