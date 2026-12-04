@@ -147,6 +147,25 @@ const GIFT_FAQ: Faq[] = [
   },
 ];
 
+const SOFTWARE_FAQ: Faq[] = [
+  {
+    q: "Does it connect with our loyalty programs and payouts?",
+    a: "Yes. Targets, schemes and incentives feed straight into channel loyalty, and rewards or commissions can be paid through Payouts.",
+  },
+  {
+    q: "Will it work with our existing ERP or DMS?",
+    a: "Yes. Modules sync through APIs, so stock, orders and invoices stay consistent across systems.",
+  },
+  {
+    q: "Do field apps work offline?",
+    a: "Yes. Visits and orders are captured offline and sync automatically once the device is back online.",
+  },
+  {
+    q: "Can modules be customised to our process?",
+    a: "Yes. Our in-house team configures workflows, approvals and reports to the way your teams already work.",
+  },
+];
+
 export const CATEGORY_FAQS: Record<string, Faq[]> = {
   loyalty: LOYALTY_FAQ,
   rewards: [
@@ -176,7 +195,8 @@ export const CATEGORY_FAQS: Record<string, Faq[]> = {
   ],
   apis: API_FAQ,
   development: BUILD_FAQ,
-  "business-software": BUILD_FAQ,
+  "sales-distribution": SOFTWARE_FAQ,
+  "supply-chain": SOFTWARE_FAQ,
   hr: HR_FAQ,
   gifting: GIFT_FAQ,
 };

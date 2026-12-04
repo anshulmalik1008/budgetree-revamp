@@ -43,7 +43,7 @@ const CAPABILITIES = [
   { icon: Zap, label: "Instant incentives", title: "QR Cashtoken", detail: "Instant cashback through a QR, paid from your own bank account - RBI compliant.", href: "/platform/rewards/qr-cashtoken", number: "03" },
   { icon: Wallet, label: "Business payments", title: "Payouts", detail: "Business disbursements, incentives, vendor payments and operational reconciliation.", href: "/platform/payments/payouts", number: "04" },
   { icon: CreditCard, label: "Digital marketplace", title: "SiriPay", detail: "Gift cards and gifting experiences across leading consumer categories.", href: "https://siripay.co/", number: "05" },
-  { icon: Layers3, label: "Enterprise operations", title: "Management Suite", detail: "Connected workflows for sales, inventory, orders, pricing, targets and incentives.", href: "/#management-suite", number: "06" },
+  { icon: Layers3, label: "Enterprise operations", title: "Management Suite", detail: "Connected workflows for sales, inventory, orders, pricing, targets and incentives.", href: "/platform/sales-distribution", number: "06" },
 ];
 
 const PLATFORMS = [

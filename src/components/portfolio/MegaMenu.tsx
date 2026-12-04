@@ -34,6 +34,7 @@ import { useState } from "react";
 import { CATEGORIES, offeringHref } from "@/data/portfolio";
 import { EASE, cn } from "../ui";
 import { col } from "../shared";
+import Scene3D from "./Scene3D";
 
 export type MenuKey = "products" | "solutions" | "developers" | "company";
 
@@ -143,31 +144,9 @@ function Preview({ catSlug, slug, onNavigate }: { catSlug: string; slug: string;
       >
         {/* mini visual */}
         <div
-          className="relative h-36 overflow-hidden rounded-2xl border border-line/10"
-          style={{ background: `linear-gradient(135deg, ${col(cat.tone, 0.22)}, ${col(cat.tone, 0.04)})` }}
+          className="relative h-40 overflow-hidden rounded-2xl border border-line/10 bg-[#F7F6F1]"
         >
-          <div className="absolute inset-0 dot-grid opacity-40" />
-          {/* centred with a flex wrapper - framer's transform would override translate classes */}
-          <div className="absolute inset-0 grid place-items-center">
-            {[0, 1, 2].map((k) => (
-              <motion.span
-                key={k}
-                className="absolute rounded-full border"
-                style={{ borderColor: col(cat.tone, 0.35), width: 70 + k * 46, height: 70 + k * 46 }}
-                animate={{ scale: [1, 1.08, 1], opacity: [0.7, 0.3, 0.7] }}
-                transition={{ duration: 3, delay: k * 0.4, repeat: Infinity }}
-              />
-            ))}
-            <motion.span
-              className="relative grid h-16 w-16 place-items-center rounded-2xl bg-raise shadow-card"
-              style={{ color: col(cat.tone) }}
-              initial={{ scale: 0.6, rotate: -10 }}
-              animate={{ scale: 1, rotate: 0 }}
-              transition={{ type: "spring", stiffness: 260, damping: 16 }}
-            >
-              <o.icon className="h-7 w-7" />
-            </motion.span>
-          </div>
+          <Scene3D slug={o.slug} tone={cat.tone} />
           {o.poweredBy && o.poweredBy !== o.name && (
             <span className="absolute bottom-2 left-2 rounded-full bg-raise/90 px-2 py-0.5 text-[10px] font-semibold text-fg/70">
               {o.poweredBy}
@@ -222,34 +201,37 @@ function ProductsPanel({ onNavigate }: { onNavigate: () => void }) {
 
   return (
     <Panel className="grid w-[min(1220px,96vw)] grid-cols-[230px_1fr_300px]">
-      {/* left rail */}
+      {/* left rail, grouped like Juspay's "For merchants" */}
       <div className="border-r border-line/10 bg-sunken/30 p-2.5">
-        <SectionLabel>Product lines</SectionLabel>
         {CATEGORIES.map((c, i) => (
-          <a
-            key={c.slug}
-            href={`/platform/${c.slug}`}
-            onMouseEnter={() => pickCat(i)}
-            onFocus={() => pickCat(i)}
-            onClick={onNavigate}
-            className={cn(
-              "relative flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold transition",
-              i === hover ? "text-fg" : "text-fg/60 hover:text-fg"
+          <div key={c.slug}>
+            {(i === 0 || CATEGORIES[i - 1].group !== c.group) && (
+              <p className={cn("px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-fg/40", i > 0 && "mt-3")}>{c.group}</p>
             )}
-          >
-            {i === hover && (
-              <motion.span
-                layoutId="mega-hl"
-                className="absolute inset-0 rounded-xl bg-raise shadow-sm ring-1 ring-line/10"
-                transition={{ type: "spring", stiffness: 420, damping: 34 }}
-              />
-            )}
-            <span className="relative grid h-8 w-8 place-items-center rounded-lg" style={{ background: col(c.tone, 0.15), color: col(c.tone) }}>
-              <c.icon className="h-4 w-4" />
-            </span>
-            <span className="relative flex-1 leading-tight">{c.name}</span>
-            {i === hover && <ArrowRight className="relative h-3.5 w-3.5 text-fg/50" />}
-          </a>
+            <a
+              href={`/platform/${c.slug}`}
+              onMouseEnter={() => pickCat(i)}
+              onFocus={() => pickCat(i)}
+              onClick={onNavigate}
+              className={cn(
+                "relative flex items-center gap-3 rounded-xl px-3 py-1.5 text-sm font-semibold transition",
+                i === hover ? "text-fg" : "text-fg/60 hover:text-fg"
+              )}
+            >
+              {i === hover && (
+                <motion.span
+                  layoutId="mega-hl"
+                  className="absolute inset-0 rounded-xl bg-raise shadow-sm ring-1 ring-line/10"
+                  transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                />
+              )}
+              <span className="relative grid h-7 w-7 place-items-center rounded-lg" style={{ background: col(c.tone, 0.15), color: col(c.tone) }}>
+                <c.icon className="h-3.5 w-3.5" />
+              </span>
+              <span className="relative flex-1 whitespace-nowrap leading-tight">{c.name}</span>
+              {i === hover && <ArrowRight className="relative h-3.5 w-3.5 text-fg/50" />}
+            </a>
+          </div>
         ))}
       </div>
 

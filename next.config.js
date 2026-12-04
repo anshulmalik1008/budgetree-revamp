@@ -32,8 +32,14 @@ const nextConfig = {
       { source: "/products/upi-rewards", destination: "/platform/rewards/upi-rewards", permanent: true },
       { source: "/products/payouts", destination: "/platform/payments/payouts", permanent: true },
       { source: "/products/bill-payments", destination: "/platform/payments/bill-payments", permanent: true },
-      // Inventory and order management moved into the Management Suite
-      { source: "/platform/business-software/:slug(inventory-management|order-management)", destination: "/platform/management-suite/:slug", permanent: true },
+      // Product lines regrouped (Dec 2026): Business Software + Management Suite
+      // became Sales & Distribution and Supply Chain & ERP
+      { source: "/platform/business-software", destination: "/platform/sales-distribution", permanent: true },
+      { source: "/platform/business-software/:slug(fsa|crm)", destination: "/platform/sales-distribution/:slug", permanent: true },
+      { source: "/platform/business-software/:slug(erp|inventory-management|order-management)", destination: "/platform/supply-chain/:slug", permanent: true },
+      { source: "/platform/management-suite", destination: "/platform/supply-chain", permanent: true },
+      { source: "/platform/management-suite/:slug(sales-force-automation|target-management|scheme-and-offers|pricing-management|incentive-management)", destination: "/platform/sales-distribution/:slug", permanent: true },
+      { source: "/platform/management-suite/:slug(warehouse-management|order-management|inventory-management|product-information-management)", destination: "/platform/supply-chain/:slug", permanent: true },
       // Services and legal live on their old short URLs
       { source: `/services/:slug(${SERVICE_SLUGS})`, destination: "/:slug", permanent: true },
       { source: "/legal/privacy-policy", destination: "/privacypolicy", permanent: true },
