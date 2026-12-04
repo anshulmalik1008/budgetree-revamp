@@ -23,6 +23,8 @@ const PARTNERS: Brand[] = [
 
 const CLIENTS: Brand[] = [
   { name: "JSW Paints", logo: L("jswpaints.svg") },
+  { name: "Mahindra", logo: L("mahindra.png"), size: "h-16 max-w-[200px]" },
+  { name: "Cyclotron", logo: L("cyclotron.png"), size: "h-12 max-w-[210px]" },
   { name: "Cipla", logo: L("cipla.svg") },
   { name: "Astral Pipes", logo: L("astral.png") },
   { name: "Red FM", logo: L("redfm.png") },
@@ -34,6 +36,7 @@ const CLIENTS: Brand[] = [
   { name: "SKCO Paints", logo: L("skco.png") },
   { name: "Kaavya", logo: L("kaavya.png") },
   { name: "GroundTruth", logo: L("groundtruth.svg") },
+  { name: "Omnism", logo: L("omnism.jpg"), label: true, size: "h-12 rounded-xl" },
 ];
 
 function PartnerLogo({ brand }: { brand: Brand }) {
