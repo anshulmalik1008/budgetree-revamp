@@ -142,7 +142,7 @@ export default function Calculator() {
           <Reveal delay={0.05}>
             <h2 className="font-display text-4xl font-bold leading-[1.02] tracking-tight text-fg sm:text-5xl lg:text-6xl">
               Drag the sliders.{" "}
-              <span className="font-serifit font-normal italic text-acc">
+              <span className="bt-grad-text">
                 See the payoff.
               </span>
             </h2>

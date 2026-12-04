@@ -15,7 +15,7 @@ export function CtaBand() {
           <div className="relative">
             <h2 className="mx-auto max-w-3xl font-display text-4xl font-bold leading-[1.0] tracking-tight text-fg sm:text-5xl">
               Ready to turn rewards into{" "}
-              <span className="font-serifit font-normal italic text-acc">
+              <span className="bt-grad-text">
                 revenue?
               </span>
             </h2>

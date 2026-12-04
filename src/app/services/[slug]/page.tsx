@@ -191,7 +191,7 @@ export default function ServicePage() {
           <Reveal delay={0.05}>
             <h2 className="mt-5 max-w-xl font-display text-4xl font-bold tracking-tight text-fg sm:text-5xl">
               Live in four{" "}
-              <span className="font-serifit font-normal italic text-acc">simple steps.</span>
+              <span className="bt-grad-text">simple steps.</span>
             </h2>
           </Reveal>
           <div className="relative mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -234,7 +234,7 @@ export default function ServicePage() {
           <Reveal>
             <h2 className="font-display text-3xl font-bold text-fg sm:text-4xl">
               More from{" "}
-              <span className="font-serifit font-normal italic text-acc">Budgetree.</span>
+              <span className="bt-grad-text">Budgetree.</span>
             </h2>
           </Reveal>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

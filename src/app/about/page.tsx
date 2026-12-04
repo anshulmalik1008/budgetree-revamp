@@ -160,7 +160,7 @@ export default function AboutPage() {
             <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, ease: EASE }}
               className="mt-7 max-w-3xl font-display text-[clamp(3.15rem,6.1vw,6.4rem)] font-bold leading-[0.99] tracking-[-0.055em] text-fg">
-              Seven years of <span className="font-serifit font-normal italic tracking-normal text-acc">building what matters.</span>
+              Seven years of <span className="bt-grad-text">building what matters.</span>
             </motion.h1>
             <motion.p initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.16, duration: 0.65 }}
               className="mt-7 max-w-xl text-base leading-[1.85] text-fg/70 sm:text-lg">
@@ -219,7 +219,7 @@ export default function AboutPage() {
           <SectionTag index="01" label="The journey" />
           <div className="mt-5 flex flex-wrap items-end justify-between gap-6">
             <h2 className="max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-tight text-fg sm:text-5xl">
-              Every chapter built <span className="font-serifit font-normal italic text-acc">on the last.</span>
+              Every chapter built <span className="bt-grad-text">on the last.</span>
             </h2>
             <p className="max-w-sm text-sm leading-relaxed text-fg/65">A look at the milestones that shaped the platform we are building today.</p>
           </div>
@@ -265,7 +265,7 @@ export default function AboutPage() {
           <div>
             <SectionTag index="02" label="The idea behind Budgetree" />
             <Reveal><h2 className="mt-6 max-w-2xl font-display text-4xl font-bold leading-[1.08] tracking-tight text-fg sm:text-5xl">
-              The reward should be simple. <span className="font-serifit font-normal italic text-acc">The technology behind it doesn't have to be.</span>
+              The reward should be simple. <span className="bt-grad-text">The technology behind it doesn't have to be.</span>
             </h2></Reveal>
             <Reveal delay={0.1}><p className="mt-7 max-w-2xl text-base leading-[1.95] text-fg/70">
               We saw how much time businesses spent coordinating incentive campaigns, gift-card vendors,
@@ -297,7 +297,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionTag index="03" label="What we build" />
           <div className="mt-5 flex flex-wrap items-end justify-between gap-5">
-            <h2 className="max-w-2xl font-display text-4xl font-bold leading-tight text-fg sm:text-5xl">One ecosystem. <span className="font-serifit font-normal italic text-acc">Many ways to grow.</span></h2>
+            <h2 className="max-w-2xl font-display text-4xl font-bold leading-tight text-fg sm:text-5xl">One ecosystem. <span className="bt-grad-text">Many ways to grow.</span></h2>
             <p className="max-w-xs text-sm leading-relaxed text-fg/60">Explore the products that connect business engagement with reward delivery.</p>
           </div>
           <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -323,7 +323,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionTag index="04" label="Inside the platform" />
           <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
-            <h2 className="max-w-3xl font-display text-4xl font-bold leading-tight text-fg sm:text-5xl">A closer look at <span className="font-serifit font-normal italic text-acc">what we actually build.</span></h2>
+            <h2 className="max-w-3xl font-display text-4xl font-bold leading-tight text-fg sm:text-5xl">A closer look at <span className="bt-grad-text">what we actually build.</span></h2>
             <p className="max-w-xs text-sm leading-[1.85] text-fg/65">Product interface previews from the Budgetree ecosystem - not generic stock photography.</p>
           </div>
           <div className="mt-10"><PortalShowcase /></div>
@@ -337,7 +337,7 @@ export default function AboutPage() {
           <div className="mt-6 grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
             <div>
               <h2 className="max-w-lg font-display text-4xl font-bold leading-[1.08] text-fg sm:text-5xl">
-                From the reward <span className="font-serifit font-normal italic text-acc">to the entire workflow.</span>
+                From the reward <span className="bt-grad-text">to the entire workflow.</span>
               </h2>
               <p className="mt-5 max-w-md text-base leading-[1.85] text-fg/70">
                 Loyalty doesn't operate in isolation. Dealer activity, sales, distribution,
@@ -369,7 +369,7 @@ export default function AboutPage() {
             <div className="pointer-events-none absolute -right-28 top-0 h-96 w-96 glow-volt" />
             <div className="relative grid items-center gap-8 lg:grid-cols-[1fr_auto]">
               <div><span className="text-[11px] font-bold uppercase tracking-[0.2em] text-acc">The next chapter</span>
-                <h2 className="mt-4 max-w-3xl font-display text-4xl font-bold leading-[1.1] text-fg sm:text-5xl">Seven years completed. <span className="font-serifit font-normal italic text-acc">Still just getting started.</span></h2>
+                <h2 className="mt-4 max-w-3xl font-display text-4xl font-bold leading-[1.1] text-fg sm:text-5xl">Seven years completed. <span className="bt-grad-text">Still just getting started.</span></h2>
                 <p className="mt-6 max-w-2xl text-base leading-[1.85] text-fg/70">What matters most is not a milestone on a calendar. It's the relationships we've built and the trust placed in our team. Our next chapter is about better technology, connected enterprise products and more useful experiences for the businesses we serve.</p>
               </div>
               <a href="/contact" className="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-volt px-7 py-4 font-display text-sm font-bold text-coal">Build with us <ArrowRight className="h-4 w-4" /></a>
@@ -383,7 +383,7 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr]">
           <div>
             <SectionTag index="06" label="Good to know" />
-            <h2 className="mt-5 max-w-md font-display text-4xl font-bold leading-tight text-fg sm:text-5xl">Questions about <span className="font-serifit font-normal italic text-acc">our journey.</span></h2>
+            <h2 className="mt-5 max-w-md font-display text-4xl font-bold leading-tight text-fg sm:text-5xl">Questions about <span className="bt-grad-text">our journey.</span></h2>
             <p className="mt-5 max-w-sm text-sm leading-[1.9] text-fg/65">A few answers about Budgetree and the work we do today.</p>
           </div>
           <div className="space-y-3">

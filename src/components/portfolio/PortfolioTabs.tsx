@@ -54,7 +54,7 @@ export default function PortfolioTabs() {
           <Reveal>
             <h2 className="max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-tight text-fg sm:text-6xl">
               One partner for loyalty, rewards, payments{" "}
-              <span className="font-serifit font-normal italic text-acc">and the tech behind them.</span>
+              <span className="bt-grad-text">and the tech behind them.</span>
             </h2>
           </Reveal>
           <Reveal delay={0.1}>

@@ -305,7 +305,7 @@ export default function ProductStack() {
           <Reveal delay={0.05}>
             <h2 className="font-display text-4xl font-bold leading-[1.02] tracking-tight text-fg sm:text-5xl lg:text-6xl">
               One complete stack for{" "}
-              <span className="font-serifit font-normal italic text-acc">
+              <span className="bt-grad-text">
                 all things rewards.
               </span>
             </h2>

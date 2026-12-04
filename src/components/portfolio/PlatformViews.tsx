@@ -113,7 +113,7 @@ export function PlatformIndex() {
         <Crumbs items={[{ label: "Home", href: "/" }, { label: "Products" }]} />
         <h1 className="mt-6 max-w-4xl font-display text-5xl font-bold leading-[1.02] tracking-tight text-fg sm:text-7xl">
           <WordsIn text="Everything your business needs to" />
-          <WordsIn text="reward, pay and grow." className="font-serifit font-normal italic text-acc" />
+          <WordsIn text="reward, pay and grow." className="bt-grad-text" />
         </h1>
         <motion.p
           initial={{ opacity: 0, y: 16 }}

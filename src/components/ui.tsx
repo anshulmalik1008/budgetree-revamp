@@ -47,7 +47,7 @@ export function Reveal({
 
 /* Numbered eyebrow like "01 - Why teams switch" */
 export function SectionTag({
-  index,
+  index: _index,
   label,
   dark = false,
 }: {
@@ -57,20 +57,10 @@ export function SectionTag({
 }) {
   return (
     <Reveal>
-      <div
-        className={cn(
-          "flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.24em] sm:text-xs",
-          dark ? "text-contrastfg/60" : "text-fg/60"
-        )}
-      >
-        <span
-          className={cn("font-display text-sm", dark ? "text-contrastfg" : "text-acc")}
-        >
-          {index}
-        </span>
-        <span className={cn("h-px w-10", dark ? "bg-contrastfg/30" : "bg-acc/50")} />
-        <span>{label}</span>
-      </div>
+      <span className={cn("bt-pill", dark && "!border-[#2563eb]/20 !bg-[#2563eb]/[0.08] !text-[#2563eb]")}>
+        <span className="h-1.5 w-1.5 rounded-full bg-current" />
+        {label}
+      </span>
     </Reveal>
   );
 }

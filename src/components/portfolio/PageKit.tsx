@@ -76,12 +76,16 @@ export function SectionHead({ eyebrow, title, desc, tone, center }: { eyebrow: s
   return (
     <div className={cn("max-w-3xl", center && "mx-auto text-center")}>
       <Reveal>
-        <p className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: col(tone) }}>
+        <span
+          className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] sm:text-[11px]"
+          style={{ color: col(tone), background: col(tone, 0.1), borderColor: col(tone, 0.25) }}
+        >
+          <span className="h-1.5 w-1.5 rounded-full bg-current" />
           {eyebrow}
-        </p>
+        </span>
       </Reveal>
       <Reveal delay={0.05}>
-        <h2 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-fg sm:text-[2.6rem]">{title}</h2>
+        <h2 className="mt-4 text-3xl font-bold leading-[1.1] tracking-[-0.02em] text-fg sm:text-[2.7rem]">{title}</h2>
       </Reveal>
       {desc && (
         <Reveal delay={0.1}>

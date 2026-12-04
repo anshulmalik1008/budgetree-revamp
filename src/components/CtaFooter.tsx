@@ -11,6 +11,12 @@ export default function CtaFooter() {
         <div className="noise relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] border border-line/10 bg-gradient-to-b from-sunken to-raise px-6 py-20 text-center sm:px-12 sm:py-28">
           <div className="dot-grid pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,black,transparent)]" />
           <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-[560px] -translate-x-1/2 -translate-y-1/2 rounded-full glow-volt" />
+          {/* horizon glow */}
+          <div className="pointer-events-none absolute left-1/2 top-[calc(100%-120px)] aspect-square w-[260%] -translate-x-1/2 rounded-full border-t-2 border-electric/60 shadow-[0_-40px_140px_-10px_rgb(var(--c-electric)/0.55)] sm:top-[calc(100%-150px)] sm:w-[170%] lg:w-[130%]" />
+          <div
+            className="pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_40%,black,transparent)]"
+            style={{ backgroundImage: "linear-gradient(rgb(var(--c-line) / 0.05) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--c-line) / 0.05) 1px, transparent 1px)", backgroundSize: "48px 48px" }}
+          />
 
           {/* Floating chips */}
           <motion.div
@@ -31,12 +37,12 @@ export default function CtaFooter() {
           </motion.div>
 
           <div className="relative">
-            <span className="inline-flex items-center gap-2 rounded-full border border-acc/30 bg-acc/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-acc">
+            <span className="bt-pill">
               <BadgeCheck className="h-4 w-4" /> Join 250+ enterprises
             </span>
             <h2 className="mx-auto mt-6 max-w-3xl font-display text-4xl font-bold leading-[1.0] tracking-tight text-fg sm:text-6xl">
               Launch your first campaign in{" "}
-              <span className="font-serifit font-normal italic text-acc">
+              <span className="bt-grad-text">
                 under 24 hours.
               </span>
             </h2>

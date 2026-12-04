@@ -38,7 +38,7 @@ export default function LaunchSteps() {
           <Reveal delay={0.05}>
             <h2 className="max-w-xl font-display text-4xl font-bold leading-[1.02] tracking-tight text-fg sm:text-5xl lg:text-6xl">
               Live before{" "}
-              <span className="font-serifit font-normal italic text-acc">
+              <span className="bt-grad-text">
                 lunch tomorrow.
               </span>
             </h2>

@@ -22,7 +22,7 @@ export default function NewsPage() {
             className="mt-5 max-w-3xl font-display text-5xl font-bold leading-[0.98] tracking-tight text-fg sm:text-6xl"
           >
             Press{" "}
-            <span className="font-serifit font-normal italic text-acc">
+            <span className="bt-grad-text">
               Releases.
             </span>
           </motion.h1>

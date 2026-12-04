@@ -68,7 +68,7 @@ export default function Testimonials() {
           <Reveal delay={0.05}>
             <h2 className="mt-5 font-display text-4xl font-bold leading-[1.02] tracking-tight sm:text-5xl">
               What teams say{" "}
-              <span className="font-serifit font-normal italic">
+              <span className="bt-grad-text">
                 after switching.
               </span>
             </h2>

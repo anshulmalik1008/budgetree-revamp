@@ -33,7 +33,7 @@ export default function BlogPage() {
             className="mt-5 max-w-3xl font-display text-5xl font-bold leading-[0.98] tracking-tight text-fg sm:text-6xl"
           >
             Ideas that{" "}
-            <span className="font-serifit font-normal italic text-acc">
+            <span className="bt-grad-text">
               move business forward.
             </span>
           </motion.h1>

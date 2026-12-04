@@ -50,8 +50,8 @@ function WebsitePreview() {
 function GiftCardMarquee() {
   return (
     <div className="relative overflow-hidden">
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[#D8FF6B]/95 to-transparent sm:w-24" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-[#B9F4C6]/95 to-transparent sm:w-24" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[#C6F7A0]/95 to-transparent sm:w-24" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-[#9ED6F0]/95 to-transparent sm:w-24" />
       <div className="sip-image-track flex w-max gap-5 py-4">
         {[...VOUCHERS, ...VOUCHERS].map((voucher, index) => {
           const Icon = voucher.icon;
@@ -99,7 +99,7 @@ export default function SiriPay() {
         @media (prefers-reduced-motion: reduce) { .sip-image-track { animation: none; } }
       `}</style>
       <Reveal>
-        <div className="noise relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-volt via-[#D8FF6B] to-mint py-11 text-coal sm:py-16">
+        <div className="noise relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-[linear-gradient(135deg,#CDFB47_0%,#B8F5A0_38%,#8FE8D8_72%,#A9C4FF_100%)] py-11 text-coal sm:py-16">
           <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-white/30 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 right-10 h-72 w-72 rounded-full bg-white/25 blur-3xl" />
           <div className="relative z-10 grid items-center gap-12 px-7 sm:px-12 lg:grid-cols-[1fr_1fr] lg:gap-10 lg:px-14">

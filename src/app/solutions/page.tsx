@@ -54,7 +54,7 @@ export default function SolutionsPage() {
             className="mt-5 max-w-3xl font-display text-5xl font-bold leading-[0.98] tracking-tight text-fg sm:text-6xl"
           >
             Driving business impact across{" "}
-            <span className="font-serifit font-normal italic text-acc">
+            <span className="bt-grad-text">
               every industry.
             </span>
           </motion.h1>
@@ -220,7 +220,7 @@ export default function SolutionsPage() {
           <Reveal className="text-center">
             <h2 className="font-display text-3xl font-bold text-fg sm:text-4xl">
               What our customers{" "}
-              <span className="font-serifit font-normal italic text-acc">say.</span>
+              <span className="bt-grad-text">say.</span>
             </h2>
           </Reveal>
           <div className="mt-10 grid gap-5 md:grid-cols-2">

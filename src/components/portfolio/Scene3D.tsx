@@ -925,12 +925,12 @@ const BY_SLUG: Record<string, SceneFn> = {
   "vehicle-rewards": (c) => <ScenePodium c={c} />,
 };
 
-export default function Scene3D({ slug, tone }: { slug: string; tone: string }) {
+export default function Scene3D({ slug, tone, bare = false }: { slug: string; tone: string; bare?: boolean }) {
   const c = bright(tone);
   const scene = BY_SLUG[slug] ?? ((x: string) => <SceneGift c={x} />);
   return (
     <div className="pointer-events-none absolute inset-0">
-      <div className="absolute inset-0" style={{ background: `radial-gradient(120% 90% at 50% 0%, ${c}55, ${c}10 60%, transparent)` }} />
+      {!bare && <div className="absolute inset-0" style={{ background: `radial-gradient(120% 90% at 50% 0%, ${c}55, ${c}10 60%, transparent)` }} />}
       {scene(c)}
     </div>
   );

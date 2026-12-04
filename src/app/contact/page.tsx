@@ -101,7 +101,7 @@ export default function ContactPage() {
                 className="mt-5 font-display text-5xl font-bold leading-[0.98] tracking-tight text-fg sm:text-6xl"
               >
                 Fly high with{" "}
-                <span className="font-serifit font-normal italic text-acc">
+                <span className="bt-grad-text">
                   Budgetree.
                 </span>
               </motion.h1>

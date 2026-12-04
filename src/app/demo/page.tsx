@@ -201,7 +201,7 @@ export default function DemoPage() {
                 </div>
                 <h1 className="mt-8 font-display text-4xl font-bold text-fg sm:text-5xl">
                   You&apos;re booked,{" "}
-                  <span className="font-serifit font-normal italic text-acc">
+                  <span className="bt-grad-text">
                     {name.split(" ")[0]}!
                   </span>
                 </h1>
@@ -265,7 +265,7 @@ export default function DemoPage() {
                   <Reveal delay={0.05}>
                     <h1 className="mt-5 font-display text-4xl font-bold leading-[1.0] tracking-tight text-fg sm:text-6xl">
                       See it running on{" "}
-                      <span className="font-serifit font-normal italic text-acc">
+                      <span className="bt-grad-text">
                         your data.
                       </span>
                     </h1>

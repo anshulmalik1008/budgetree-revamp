@@ -170,7 +170,7 @@ export default function BlogPostPage() {
             <Reveal>
               <h2 className="font-display text-3xl font-bold text-fg sm:text-4xl">
                 Keep{" "}
-                <span className="font-serifit font-normal italic text-acc">reading.</span>
+                <span className="bt-grad-text">reading.</span>
               </h2>
             </Reveal>
             <Reveal delay={0.08}>

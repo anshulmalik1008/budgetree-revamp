@@ -92,7 +92,7 @@ export default function ProductPage() {
               >
                 {product.tagline.split(".")[0]}.
                 <br />
-                <span className="font-serifit font-normal italic text-acc">
+                <span className="bt-grad-text">
                   {product.tagline.split(".").slice(1).join(".").trim()}
                 </span>
               </motion.h1>
@@ -240,7 +240,7 @@ export default function ProductPage() {
           <Reveal delay={0.05}>
             <h2 className="mt-5 max-w-xl font-display text-4xl font-bold tracking-tight text-fg sm:text-5xl">
               Live in four{" "}
-              <span className="font-serifit font-normal italic text-acc">
+              <span className="bt-grad-text">
                 simple steps.
               </span>
             </h2>

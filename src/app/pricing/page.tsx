@@ -106,7 +106,7 @@ export default function PricingPage() {
             className="mx-auto mt-5 max-w-3xl font-display text-5xl font-bold leading-[0.98] tracking-tight text-fg sm:text-6xl"
           >
             Simple pricing that{" "}
-            <span className="font-serifit font-normal italic text-acc">
+            <span className="bt-grad-text">
               scales with you.
             </span>
           </motion.h1>
@@ -309,7 +309,7 @@ export default function PricingPage() {
           <Reveal className="text-center">
             <h2 className="font-display text-3xl font-bold text-fg sm:text-4xl">
               Compare plans{" "}
-              <span className="font-serifit font-normal italic text-acc">
+              <span className="bt-grad-text">
                 in detail.
               </span>
             </h2>

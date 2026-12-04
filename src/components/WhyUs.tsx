@@ -107,7 +107,7 @@ export default function WhyUs() {
           <Reveal delay={0.05}>
             <h2 className="max-w-2xl font-display text-4xl font-bold leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl">
               One platform,{" "}
-              <span className="font-serifit font-normal italic">
+              <span className="bt-grad-text">
                 every reward motion.
               </span>
             </h2>

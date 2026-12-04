@@ -3,13 +3,13 @@
 @tailwind utilities;
 
 :root {
-  --c-base: 7 12 10;
-  --c-raise: 12 21 18;
-  --c-sunken: 20 35 27;
+  --c-base: 7 10 13;
+  --c-raise: 13 18 23;
+  --c-sunken: 18 27 32;
   --c-fg: 244 240 230;
   --c-line: 255 255 255;
-  --c-contrast: 244 240 230;
-  --c-contrastfg: 7 12 10;
+  --c-contrast: 246 248 250;
+  --c-contrastfg: 9 13 17;
   --c-lift: 255 255 255;
   --c-coal: 11 15 14;
   --c-paper: 244 240 230;
@@ -26,14 +26,14 @@
 }
 
 .light {
-  --c-base: 246 243 235;
+  --c-base: 248 250 251;
   --c-raise: 255 255 255;
-  --c-sunken: 233 228 211;
+  --c-sunken: 236 241 244;
   --c-fg: 11 15 14;
   --c-line: 11 15 14;
   --c-contrast: 255 255 255;
   --c-contrastfg: 11 15 14;
-  --c-lift: 238 234 220;
+  --c-lift: 241 245 248;
   --c-coal: 11 15 14;
   --c-paper: 244 240 230;
   --c-acc: 74 124 12;
@@ -363,4 +363,36 @@ body.bt-loading #budgetree-assistant {
 }
 @media (prefers-reduced-motion: reduce) {
   .bt-grad-text, .bt-pulse-out, .bt-pulse-in { animation: none; }
+}
+
+/* Gradient accent words sitting on the light contrast band in dark theme */
+:root:not(.light) .bg-contrast .bt-grad-text {
+  background-image: linear-gradient(95deg, #2563eb 0%, #0891b2 50%, #4a7c0c 100%);
+}
+/* Juspay-style pill label */
+.bt-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgb(var(--c-electric));
+  background: rgb(var(--c-electric) / 0.1);
+  border: 1px solid rgb(var(--c-electric) / 0.22);
+}
+@media (min-width: 640px) {
+  .bt-pill { font-size: 11px; }
+}
+.bg-contrast .bt-pill {
+  color: #2563eb;
+  background: rgb(37 99 235 / 0.08);
+  border-color: rgb(37 99 235 / 0.2);
+}
+/* Always-dark cards keep the bright gradient in both themes */
+.bt-on-dark .bt-grad-text {
+  background-image: linear-gradient(95deg, #6e9bff 0%, #3ed4e0 45%, #cdfb47 100%);
 }

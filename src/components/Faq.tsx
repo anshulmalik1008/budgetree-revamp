@@ -43,7 +43,7 @@ export default function Faq() {
           <Reveal delay={0.05}>
             <h2 className="mt-5 font-display text-4xl font-bold leading-[1.02] tracking-tight text-fg sm:text-5xl">
               Questions?{" "}
-              <span className="font-serifit font-normal italic text-acc">
+              <span className="bt-grad-text">
                 Answered.
               </span>
             </h2>
