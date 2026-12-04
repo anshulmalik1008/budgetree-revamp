@@ -10,7 +10,12 @@ import {
   Gift,
   Loader2,
   Package,
+  BedDouble,
+  BusFront,
+  Palmtree,
   Plane,
+  Ticket,
+  TrainFront,
   Receipt,
   ShoppingBag,
   Smartphone,
@@ -553,34 +558,87 @@ function VerifyVisual() {
   );
 }
 
-function TravelVisual() {
+export type TravelMode = "flight" | "bus" | "train" | "hotel" | "holiday" | "experience";
+const TRAVEL: Record<TravelMode, { title: string; icon: typeof Plane; items: [string, string, string, number][]; tiles: [string, string][] }> = {
+  flight: { title: "Flights API", icon: Plane, items: [["DEL", "BOM", "Non-stop · 2h 10m", 4890], ["BLR", "GOI", "Non-stop · 1h 15m", 3240], ["HYD", "DXB", "Non-stop · 3h 55m", 14650]], tiles: [["Ticketing", "PNR in seconds"], ["Payment", "Points + pay"]] },
+  bus: { title: "Bus API", icon: BusFront, items: [["Delhi", "Jaipur", "AC Sleeper · 5h 30m", 899], ["Pune", "Goa", "Volvo AC · 9h 40m", 1250], ["Bengaluru", "Chennai", "AC Seater · 6h", 720]], tiles: [["Seats", "Live layouts"], ["Ticket", "Instant m-ticket"]] },
+  train: { title: "Train API", icon: TrainFront, items: [["NDLS", "BCT", "3A · 15h 50m", 2870], ["SBC", "MAS", "CC · 5h", 1035], ["HWH", "NDLS", "2A · 17h 10m", 4210]], tiles: [["PNR", "Status in real time"], ["Running", "Live location"]] },
+  hotel: { title: "Hotels API", icon: BedDouble, items: [["Goa", "2 nights", "Deluxe room · breakfast", 6400], ["Jaipur", "1 night", "Heritage suite", 5200], ["Munnar", "3 nights", "Valley-view room", 9300]], tiles: [["Rooms", "Live rates"], ["Voucher", "Instant confirmation"]] },
+  holiday: { title: "Holiday Packages API", icon: Palmtree, items: [["Kerala", "4N / 5D", "Stay + transfers + sightseeing", 18900], ["Bali", "5N / 6D", "Villa + flights + tours", 54900], ["Kashmir", "5N / 6D", "Houseboat + Gulmarg", 26500]], tiles: [["Itinerary", "Day-wise plan"], ["Payment", "Points + pay"]] },
+  experience: { title: "Experiences API", icon: Ticket, items: [["Scuba", "Goa", "Sat 10:00 · 2 guests", 3500], ["Food walk", "Delhi", "Sun 18:00 · 2 guests", 1400], ["Paragliding", "Bir", "Fri 09:00 · 1 guest", 2800]], tiles: [["Slots", "Live availability"], ["Ticket", "Instant e-ticket"]] },
+};
+const TRAVEL_ALL: TravelMode[] = ["flight", "bus", "train", "hotel", "holiday", "experience"];
+
+export const TRAVEL_MODE_BY_SLUG: Record<string, TravelMode | "all"> = {
+  "travel-api": "all",
+  "flights-api": "flight",
+  "bus-api": "bus",
+  "train-api": "train",
+  "hotels-api": "hotel",
+  "holiday-packages-api": "holiday",
+  "experiences-api": "experience",
+};
+
+export function TravelVisual({ mode }: { mode?: TravelMode }) {
   const t = useTick(2200, 1000);
-  const routes = [["DEL", "BOM"], ["BLR", "GOI"], ["HYD", "DEL"], ["CCU", "BLR"]];
-  const [a, b] = routes[t % routes.length];
+  const m: TravelMode = mode ?? TRAVEL_ALL[t % TRAVEL_ALL.length];
+  const d = TRAVEL[m];
+  const [a, b, meta, price] = d.items[(mode ? t : Math.floor(t / TRAVEL_ALL.length)) % d.items.length];
+  const Icon = d.icon;
+  const route = m === "flight" || m === "bus" || m === "train";
   return (
-    <Frame title="Travel API - redeem points">
+    <Frame title={mode ? `${d.title} - live booking` : "Travel API - six APIs, one stack"}>
       <div className="p-4 sm:p-5">
+        {!mode && (
+          <div className="mb-3 flex flex-wrap gap-1.5">
+            {TRAVEL_ALL.map((k) => {
+              const I = TRAVEL[k].icon;
+              return (
+                <span key={k} className={`grid h-7 w-7 place-items-center rounded-lg border transition ${k === m ? "border-azure/60 bg-azure/15 text-azure" : "border-line/10 text-fg/45"}`}>
+                  <I className="h-3.5 w-3.5" />
+                </span>
+              );
+            })}
+          </div>
+        )}
         <AnimatePresence mode="wait">
-          <motion.div key={t} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="rounded-2xl bg-sunken/60 p-4">
-            <div className="flex items-center justify-between">
-              <span className="text-2xl font-bold text-fg">{a}</span>
-              <div className="relative mx-3 h-px flex-1 bg-line/20">
-                <motion.span className="absolute -top-2 text-azure" initial={{ left: "0%" }} animate={{ left: "90%" }} transition={{ duration: 1.8, ease: "easeInOut" }}>
-                  <Plane className="h-4 w-4" />
-                </motion.span>
+          <motion.div key={`${m}-${t}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="rounded-2xl bg-sunken/60 p-4">
+            {route ? (
+              <div className="flex items-center justify-between gap-2">
+                <span className="truncate text-xl font-bold text-fg sm:text-2xl">{a}</span>
+                <div className="relative mx-2 h-px min-w-[40px] flex-1 bg-line/20">
+                  <motion.span className="absolute -top-2 text-azure" initial={{ left: "0%" }} animate={{ left: "88%" }} transition={{ duration: 1.8, ease: "easeInOut" }}>
+                    <Icon className="h-4 w-4" />
+                  </motion.span>
+                </div>
+                <span className="truncate text-xl font-bold text-fg sm:text-2xl">{b}</span>
               </div>
-              <span className="text-2xl font-bold text-fg">{b}</span>
-            </div>
-            <div className="mt-3 flex justify-between text-xs text-fg/55">
-              <span>Non-stop · 2h 10m</span>
-              <span className="font-semibold text-azure">{(8400 + (t % 5) * 650).toLocaleString("en-IN")} pts</span>
+            ) : (
+              <div className="flex items-center gap-3">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-azure/15 text-azure">
+                  <Icon className="h-5 w-5" />
+                </span>
+                <div className="min-w-0">
+                  <p className="truncate text-lg font-bold text-fg">{a}</p>
+                  <p className="text-xs text-fg/55">{b}</p>
+                </div>
+              </div>
+            )}
+            <div className="mt-3 flex items-center justify-between gap-2 text-xs text-fg/55">
+              <span className="truncate">{meta}</span>
+              <span className="shrink-0 font-semibold text-azure">₹{price.toLocaleString("en-IN")}</span>
             </div>
           </motion.div>
         </AnimatePresence>
         <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
-          <div className="rounded-xl border border-line/10 bg-raise p-3"><p className="text-fg/50">Hotels</p><p className="font-semibold text-fg">Search · book · cancel</p></div>
-          <div className="rounded-xl border border-line/10 bg-raise p-3"><p className="text-fg/50">Payment</p><p className="font-semibold text-fg">Points + pay</p></div>
+          {d.tiles.map(([k, v]) => (
+            <div key={k} className="rounded-xl border border-line/10 bg-raise p-3">
+              <p className="text-fg/50">{k}</p>
+              <p className="font-semibold text-fg">{v}</p>
+            </div>
+          ))}
         </div>
+        <p className="mt-2 text-right text-[10px] text-fg/35">Sample data</p>
       </div>
     </Frame>
   );
@@ -597,6 +655,18 @@ export default function CategoryVisual({ slug, offering }: { slug: string; offer
       return <VerifyVisual />;
     case "travel-api":
       return <TravelVisual />;
+    case "flights-api":
+      return <TravelVisual mode="flight" />;
+    case "bus-api":
+      return <TravelVisual mode="bus" />;
+    case "train-api":
+      return <TravelVisual mode="train" />;
+    case "hotels-api":
+      return <TravelVisual mode="hotel" />;
+    case "holiday-packages-api":
+      return <TravelVisual mode="holiday" />;
+    case "experiences-api":
+      return <TravelVisual mode="experience" />;
   }
   switch (slug) {
     case "loyalty":

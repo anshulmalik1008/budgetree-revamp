@@ -17,6 +17,7 @@ import type { Category, Offering } from "@/data/portfolio";
 import type { OfferingDetails } from "@/data/portfolioDetails";
 import { cn } from "../ui";
 import { bright, col } from "../shared";
+import { TRAVEL_MODE_BY_SLUG, TravelVisual } from "./CategoryVisual";
 
 /* ------------------------------------------------------------------
    Product screen mockups for /platform pages.
@@ -180,6 +181,12 @@ const PRESETS: Record<string, CatPreset> = {
 const API_ENDPOINT: Record<string, [string, string, string]> = {
   "gift-card-api": ["POST /v1/giftcards/orders", '{ "brand": "AMAZON", "amount": 1000 }', '{ "status": "DELIVERED", "code": "XXXX-XXXX" }'],
   "travel-api": ["GET /v1/travel/search", '{ "mode": "FLIGHT|BUS|TRAIN|HOTEL|HOLIDAY|EXPERIENCE", "from": "DEL", "to": "BOM" }', '{ "results": 42, "cheapest": 4890 }'],
+  "flights-api": ["GET /v1/flights/search", '{ "from": "DEL", "to": "BOM", "date": "2026-12-20", "adults": 1 }', '{ "results": 38, "cheapest": 4890 }'],
+  "bus-api": ["GET /v1/bus/search", '{ "from": "Delhi", "to": "Jaipur", "date": "2026-12-20" }', '{ "results": 64, "seats_left": 212 }'],
+  "train-api": ["GET /v1/trains/pnr/XXXX812345", '{}', '{ "status": "CNF", "coach": "B2", "berth": 34 }'],
+  "hotels-api": ["GET /v1/hotels/search", '{ "city": "Goa", "checkin": "2026-12-20", "nights": 2 }', '{ "results": 120, "from": 3200 }'],
+  "holiday-packages-api": ["GET /v1/holidays/packages", '{ "destination": "Kerala", "nights": 4 }', '{ "packages": 18, "from_per_person": 18900 }'],
+  "experiences-api": ["POST /v1/experiences/bookings", '{ "experience": "exp_2041", "slot": "10:00", "guests": 2 }', '{ "status": "CONFIRMED", "ticket": "XXXX" }'],
   "gold-silver-api": ["POST /v1/gold/buy", '{ "amount": 500, "metal": "GOLD" }', '{ "grams": 0.0762, "rate": 6561 }'],
   "merchandise-api": ["POST /v1/merch/orders", '{ "sku": "BOAT-AIRDOPES-141", "qty": 1 }', '{ "status": "SHIPPED", "awb": "XXXX" }'],
   "bbps-api": ["POST /v1/bills/fetch", '{ "biller": "TATA_POWER", "ca": "XXXX1290" }', '{ "due": 1840, "due_date": "2026-12-12" }'],
@@ -482,7 +489,7 @@ function FlowScreen({ c, o }: { c: Category; o: Offering }) {
 
 export type ScreenDef = { key: string; label: string; caption: string; icon?: LucideIcon; render: () => React.ReactNode };
 
-const API_LIKE = new Set(["gift-card-api", "travel-api", "gold-silver-api", "merchandise-api", "bbps-api", "verification-apis"]);
+const API_LIKE = new Set(["gift-card-api", "travel-api", "flights-api", "bus-api", "train-api", "hotels-api", "holiday-packages-api", "experiences-api", "gold-silver-api", "merchandise-api", "bbps-api", "verification-apis"]);
 const STORE_LIKE = new Set(["reward-store", "self-serve-portal", "gift-card-api", "merchandise-api", "corporate-gifting", "festive-gifting", "supergift", "siripay-reward-card", "rewardx", "customer-loyalty", "loyaltyx"]);
 const SDK_LIKE = new Set(["reward-store", "upi-rewards", "qr-cashtoken", "payouts"]);
 
@@ -490,6 +497,20 @@ export function screensFor(c: Category, o: Offering, d: OfferingDetails): Screen
   const p = PRESETS[c.slug] ?? PRESETS.rewards;
   const out: ScreenDef[] = [];
   const who = p.device === "field" ? "Field app" : p.device === "member" ? "Member app" : "Mobile view";
+
+  const travel = TRAVEL_MODE_BY_SLUG[o.slug];
+  if (travel) {
+    out.push({
+      key: "booking",
+      label: "Booking flow",
+      caption: "What your users see - search, compare and book in a few taps.",
+      render: () => (
+        <div className="mx-auto w-full max-w-[520px]">
+          <TravelVisual mode={travel === "all" ? undefined : travel} />
+        </div>
+      ),
+    });
+  }
 
   if (API_LIKE.has(o.slug)) {
     out.push({ key: "api", label: "API console", caption: "Signed requests, clear responses and webhooks for every state change.", render: () => <ApiScreen c={c} o={o} /> });

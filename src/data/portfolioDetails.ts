@@ -385,6 +385,79 @@ export const DETAILS: Record<string, OfferingDetails> = {
       { title: "Corporate travel desk", desc: "Book and manage employee travel from one place.", tag: "Enterprise" },
     ],
   },
+  "flights-api": {
+    capabilities: ["One-way", "Round-trip", "Multi-city", "Domestic", "International", "Fare rules", "Baggage info", "Seat & meal add-ons", "PNR & e-ticket", "Cancellations", "Auto refunds", "Points + pay", "Booking webhooks"],
+    useCases: [
+      { title: "Redeem points on flights", desc: "Members book any flight and pay fully or partly with points.", tag: "Loyalty" },
+      { title: "Flights in your super-app", desc: "Add flight booking next to bills, recharge and transfers.", tag: "Fintech" },
+      { title: "Corporate travel desk", desc: "Book and track employee flights from one dashboard.", tag: "Enterprise" },
+    ],
+    faqs: [
+      { q: "Does the Flights API cover international flights?", a: "Yes. It supports domestic and international flights - one-way, round-trip and multi-city - with fare rules and baggage details before booking." },
+      { q: "How do cancellations and refunds work?", a: "Your app calls the cancel endpoint; the airline's cancellation rules are applied and the refund is processed automatically, with a webhook for every status change." },
+      { q: "Can users pay with reward points?", a: "Users can pay with money, reward points or a mix of both - you choose what to enable." },
+    ],
+  },
+  "bus-api": {
+    capabilities: ["Intercity routes", "Operator search", "AC / non-AC", "Sleeper & seater", "Live seat layouts", "Boarding & drop points", "Instant m-ticket", "Cancellations", "Points + pay", "Booking webhooks"],
+    useCases: [
+      { title: "Bus tickets in a payments app", desc: "Give users intercity bus booking alongside bills and recharge.", tag: "Fintech" },
+      { title: "Assisted booking at retailers", desc: "Let your retailer or agent network book bus tickets for walk-in customers.", tag: "Distribution" },
+      { title: "Redeem points on bus travel", desc: "Turn loyalty points into everyday travel.", tag: "Loyalty" },
+    ],
+    faqs: [
+      { q: "Do users see the real seat layout?", a: "Yes. The API returns the live sleeper or seater layout with booked seats and per-seat prices, so users pick exactly the seat they want." },
+      { q: "Can my retailers book tickets for customers?", a: "Yes. The Bus API works in assisted-commerce apps, so retailers or agents can book on behalf of walk-in customers." },
+    ],
+  },
+  "train-api": {
+    capabilities: ["Trains between stations", "Class-wise availability", "Quota-wise fares", "Booking flow", "PNR status", "Waitlist status", "Live running status", "Cancellations", "Booking webhooks"],
+    useCases: [
+      { title: "Train travel in your app", desc: "Search, availability and PNR status for your users in one place.", tag: "Fintech" },
+      { title: "Assisted booking at retailers", desc: "Offer train bookings through your retailer or agent network.", tag: "Distribution" },
+      { title: "Journey alerts", desc: "PNR and running-status updates that bring users back to your app.", tag: "Engagement" },
+    ],
+    faqs: [
+      { q: "What train information does the API provide?", a: "Trains between stations, seat availability by class and quota, fares, PNR and waitlist status, and live running status." },
+      { q: "Can we show PNR status without a booking?", a: "Yes. PNR status and running status work as standalone lookups, which many apps use to drive daily engagement." },
+    ],
+  },
+  "hotels-api": {
+    capabilities: ["City & area search", "Room types", "Meal plans", "Live rates", "Photos & amenities", "Ratings", "Policies", "Instant vouchers", "Cancellations", "Points + pay", "Booking webhooks"],
+    useCases: [
+      { title: "Redeem points on stays", desc: "Members book hotels with points, money or both.", tag: "Loyalty" },
+      { title: "Hotel rewards for top performers", desc: "Reward dealers, retailers or employees with stays.", tag: "Incentives" },
+      { title: "Business stays", desc: "Book employee hotel stays from your travel desk.", tag: "Enterprise" },
+    ],
+    faqs: [
+      { q: "Does the Hotels API include photos and amenities?", a: "Yes. Each hotel comes with photos, amenities, ratings, room types, meal plans and policies, so you can build a complete booking page." },
+      { q: "Can users pay with reward points?", a: "Users can pay with money, reward points or a mix of both - you choose what to enable." },
+    ],
+  },
+  "holiday-packages-api": {
+    capabilities: ["Domestic packages", "International packages", "Theme & budget filters", "Day-wise itineraries", "Stays", "Transfers", "Sightseeing", "Meals", "Per-person pricing", "Points + pay", "Booking support"],
+    useCases: [
+      { title: "Incentive trips", desc: "Holiday packages for dealers, retailers and sales teams who hit targets.", tag: "Sales" },
+      { title: "Premium loyalty rewards", desc: "Let members redeem points on a complete holiday.", tag: "Loyalty" },
+      { title: "Employee holidays", desc: "Holidays as long-service and performance rewards.", tag: "HR" },
+    ],
+    faqs: [
+      { q: "What is included in a holiday package?", a: "Packages bundle stays, transfers, sightseeing and meals, with a day-wise itinerary and per-person pricing. Inclusions are shown clearly for each package." },
+      { q: "Can we run incentive trips for our channel partners?", a: "Yes. Holiday packages work as rewards for dealer, retailer and sales contests, and can be paid with points, money or both." },
+    ],
+  },
+  "experiences-api": {
+    capabilities: ["Tours", "Attractions", "Adventure", "Wellness", "Food walks", "Date & slot selection", "Guest count", "Live pricing", "Instant e-tickets", "Gifting", "Booking webhooks"],
+    useCases: [
+      { title: "Experiences as rewards", desc: "Offer memorable experiences instead of just vouchers.", tag: "Loyalty" },
+      { title: "Employee recognition", desc: "Reward teams with activities and outings.", tag: "HR" },
+      { title: "Trip add-ons", desc: "Sell activities alongside flights, hotels and holidays.", tag: "Travel" },
+    ],
+    faqs: [
+      { q: "What kinds of experiences are available?", a: "Tours, attractions, adventure activities, wellness and food experiences across cities, each with date and slot selection." },
+      { q: "Can experiences be gifted?", a: "Yes. Experiences can be booked directly or used as premium rewards and gifts in your rewards catalogue." },
+    ],
+  },
   "gold-silver-api": { capabilities: ["Live rates", "Buy", "Sell", "Gift", "Points to gold"] },
   "merchandise-api": { capabilities: ["Kitchenware", "Home", "Electronics", "Tech", "Two-wheelers", "Four-wheelers", "Order webhooks"] },
   "bbps-api": { capabilities: ["Bill fetch", "Bill pay", "Recharge", "DTH", "FASTag", "Auto refunds"] },

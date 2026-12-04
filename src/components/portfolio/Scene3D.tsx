@@ -4,6 +4,14 @@ import { motion } from "framer-motion";
 import type { CSSProperties, ReactNode } from "react";
 import {
   BadgeCheck,
+  BedDouble,
+  BusFront,
+  KeyRound,
+  MapPin,
+  Palmtree,
+  Sun,
+  Ticket,
+  TrainFront,
   Building2,
   CalendarHeart,
   Check,
@@ -690,6 +698,168 @@ function SceneShield({ c }: { c: string }) {
 
 /* ======================= MAPPING ======================= */
 
+
+/* ---------- Travel: bus, train, hotel, holiday, experiences ---------- */
+
+/** A coach rolling along a road, seat booked */
+function SceneBus({ c }: { c: string }) {
+  const windows = (
+    <div className="absolute inset-x-[6px] top-[5px] flex gap-[4px]">
+      {[0, 1, 2, 3, 4, 5].map((k) => (
+        <span key={k} className="h-[13px] flex-1 rounded-[2px] bg-[#cfe9ff]/90" />
+      ))}
+    </div>
+  );
+  return (
+    <>
+      <Stage tilt={-20} yaw={-28} orbit={false}>
+        <Floor color={c} size={240} />
+        {/* road */}
+        <div style={{ position: "absolute", width: 260, height: 54, left: -130, top: -27, transform: "rotateX(90deg)", background: "#2b3530", borderRadius: 6 }}>
+          <div className="absolute inset-x-2 top-1/2 h-[2px] -translate-y-1/2" style={{ background: "repeating-linear-gradient(90deg,#f4f0e6 0 12px,transparent 12px 22px)" }} />
+        </div>
+        <motion.div style={{ position: "absolute", ...P3 }} animate={{ x: [-70, 60] }} transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut", repeatType: "reverse" }}>
+          <Box w={112} h={36} d={34} color={c} style={{ transform: "translate3d(0,-31px,0)" }}>
+            {windows}
+            <span className="absolute bottom-[4px] left-[6px] h-[3px] w-[30px] rounded bg-white/70" />
+          </Box>
+          {[-36, 36].map((x) => (
+            <Box key={x} w={14} h={14} d={36} color="#1a1f1d" style={{ transform: `translate3d(${x}px,-7px,0)` }} />
+          ))}
+        </motion.div>
+      </Stage>
+      <motion.div className="absolute left-3 top-3" initial={{ opacity: 0, y: -6 }} animate={{ opacity: [0, 1, 1, 0], y: [-6, 0, 0, -6] }} transition={{ duration: 3.6, repeat: Infinity, times: [0, 0.15, 0.85, 1] }}>
+        <span className="flex items-center gap-1.5 rounded-lg bg-white px-2 py-1 text-[10px] font-bold text-[#0B0F0E] shadow-lg">
+          <BusFront className="h-3.5 w-3.5" /> Seat 14A booked
+        </span>
+      </motion.div>
+    </>
+  );
+}
+
+/** Three coaches on a track, PNR confirmed */
+function SceneTrain({ c }: { c: string }) {
+  return (
+    <>
+      <Stage tilt={-20} yaw={-34} orbit={false}>
+        <Floor color={c} size={250} />
+        {/* track with sleepers */}
+        <div style={{ position: "absolute", width: 270, height: 40, left: -135, top: -20, transform: "rotateX(90deg)", background: "repeating-linear-gradient(90deg,#6b5a48 0 6px,transparent 6px 16px)" }}>
+          <span className="absolute inset-x-0 top-[9px] h-[3px] bg-[#9aa3a0]" />
+          <span className="absolute inset-x-0 bottom-[9px] h-[3px] bg-[#9aa3a0]" />
+        </div>
+        <motion.div style={{ position: "absolute", ...P3 }} animate={{ x: [-90, 90] }} transition={{ duration: 4.2, repeat: Infinity, ease: "linear" }}>
+          {[0, 1, 2].map((k) => (
+            <Box key={k} w={58} h={30} d={28} color={k === 0 ? shade(c, 0.8) : c} style={{ transform: `translate3d(${-k * 62}px,-19px,0)` }}>
+              <div className="absolute inset-x-[5px] top-[6px] flex gap-[3px]">
+                {[0, 1, 2, 3].map((w) => (
+                  <span key={w} className="h-[9px] flex-1 rounded-[2px] bg-[#cfe9ff]/90" />
+                ))}
+              </div>
+              <span className="absolute inset-x-0 bottom-[6px] h-[3px] bg-white/60" />
+            </Box>
+          ))}
+        </motion.div>
+      </Stage>
+      <motion.div className="absolute left-3 top-3" animate={{ scale: [0.9, 1, 1, 0.9], opacity: [0, 1, 1, 0] }} transition={{ duration: 4.2, repeat: Infinity, times: [0, 0.12, 0.88, 1] }}>
+        <span className="flex items-center gap-1.5 rounded-lg bg-white px-2 py-1 text-[10px] font-bold text-[#0B0F0E] shadow-lg">
+          <TrainFront className="h-3.5 w-3.5" /> PNR confirmed
+          <Check className="h-3 w-3 text-[#16a34a]" />
+        </span>
+      </motion.div>
+    </>
+  );
+}
+
+/** Hotel tower with rooms lighting up, a key card floating in */
+function SceneHotel({ c }: { c: string }) {
+  return (
+    <>
+      <Stage tilt={-18} yaw={-30}>
+        <Floor color={c} size={220} />
+        <Box w={70} h={104} d={52} color={c} style={{ transform: "translate3d(0,-52px,0)" }}>
+          <div className="absolute inset-[7px] grid grid-cols-3 gap-[5px]">
+            {Array.from({ length: 15 }).map((_, k) => (
+              <motion.span
+                key={k}
+                className="rounded-[2px]"
+                animate={{ background: ["rgba(15,25,22,0.55)", "#FFE08A", "#FFE08A", "rgba(15,25,22,0.55)"] }}
+                transition={{ duration: 3.2, repeat: Infinity, delay: ((k * 7) % 15) * 0.18, times: [0, 0.15, 0.7, 1] }}
+              />
+            ))}
+          </div>
+        </Box>
+        <Box w={46} h={40} d={40} color={shade(c, 0.78)} style={{ transform: "translate3d(62px,-20px,6px)" }} />
+        <Box w={30} h={6} d={20} color="#f4f0e6" style={{ transform: "translate3d(0,-3px,34px)" }} />
+      </Stage>
+      <motion.div className="absolute bottom-4 right-4" animate={{ y: [0, -6, 0], rotate: [-8, 4, -8] }} transition={{ duration: 3, repeat: Infinity }}>
+        <span className="flex h-9 w-14 flex-col justify-between rounded-md bg-white p-1 shadow-xl">
+          <KeyRound className="h-3.5 w-3.5 text-[#0B0F0E]" />
+          <span className="text-[8px] font-bold leading-none text-[#0B0F0E]">ROOM 507</span>
+        </span>
+      </motion.div>
+      <span className="absolute left-3 top-3 flex items-center gap-1 rounded-lg bg-white px-2 py-1 text-[10px] font-bold text-[#0B0F0E] shadow-lg">
+        <BedDouble className="h-3.5 w-3.5" /> 2 nights
+      </span>
+    </>
+  );
+}
+
+/** Suitcase, sun and a palm - a ready holiday package */
+function SceneHoliday({ c }: { c: string }) {
+  return (
+    <>
+      <motion.div className="absolute right-6 top-11 grid h-11 w-11 place-items-center rounded-full" style={{ background: "radial-gradient(circle,#FFE08A,#FFC24B)" }} animate={{ scale: [1, 1.08, 1] }} transition={{ duration: 3, repeat: Infinity }}>
+        <Sun className="h-6 w-6 text-[#b45309]" />
+      </motion.div>
+      <Stage tilt={-18} yaw={-26}>
+        <Floor color={c} size={220} />
+        {/* suitcase */}
+        <Box w={64} h={78} d={30} color={c} style={{ transform: "translate3d(-14px,-39px,0)" }}>
+          <span className="absolute inset-x-[10px] top-[18px] h-[3px] rounded bg-white/60" />
+          <span className="absolute inset-x-[10px] bottom-[18px] h-[3px] rounded bg-white/60" />
+        </Box>
+        <Box w={26} h={8} d={8} color="#2b3530" style={{ transform: "translate3d(-14px,-83px,0)" }} />
+        <Box w={30} h={30} d={22} color={shade(c, 0.72)} style={{ transform: "translate3d(42px,-15px,10px)" }} />
+      </Stage>
+      <motion.div className="absolute left-5 top-5" animate={{ rotate: [-4, 4, -4] }} transition={{ duration: 3.4, repeat: Infinity }} style={{ transformOrigin: "bottom center" }}>
+        <span className="grid h-10 w-10 place-items-center rounded-full bg-white shadow-xl">
+          <Palmtree className="h-5 w-5 text-[#15803d]" />
+        </span>
+      </motion.div>
+      <span className="absolute bottom-3 right-3 rounded-lg bg-white px-2 py-1 text-[10px] font-bold text-[#0B0F0E] shadow-lg">4N / 5D · Goa</span>
+    </>
+  );
+}
+
+/** Two tickets fanning out, a booked pin */
+function SceneExperience({ c }: { c: string }) {
+  const ticket = (label: string, tint: string) => (
+    <div className="relative flex h-[62px] w-[132px] overflow-hidden rounded-xl bg-white shadow-2xl">
+      <div className="grid w-10 place-items-center" style={{ background: tint }}>
+        <Ticket className="h-5 w-5 text-[#0B0F0E]" />
+      </div>
+      <div className="flex flex-1 flex-col justify-center border-l-2 border-dashed border-[#0B0F0E]/15 px-2">
+        <span className="text-[10px] font-bold leading-tight text-[#0B0F0E]">{label}</span>
+        <span className="mt-0.5 text-[8.5px] text-[#0B0F0E]/55">Sat · 2 guests</span>
+      </div>
+    </div>
+  );
+  return (
+    <div className="absolute inset-0 grid place-items-center" style={{ perspective: 700 }}>
+      <motion.div className="absolute" style={P3} animate={{ rotate: [-12, -7, -12], x: [-52, -44, -52], y: [-12, -16, -12], rotateY: [-10, 10, -10] }} transition={{ duration: 4, repeat: Infinity }}>
+        {ticket("Scuba diving", shade(c, 1.1))}
+      </motion.div>
+      <motion.div className="absolute" style={P3} animate={{ rotate: [7, 11, 7], x: [46, 52, 46], y: [16, 12, 16], rotateY: [10, -10, 10] }} transition={{ duration: 4, repeat: Infinity }}>
+        {ticket("City food walk", "#FFC24B")}
+      </motion.div>
+      <motion.span className="absolute left-3 top-3 flex items-center gap-1 rounded-lg bg-white px-2 py-1 text-[10px] font-bold text-[#0B0F0E] shadow-lg" animate={{ y: [0, -4, 0] }} transition={{ duration: 2.4, repeat: Infinity }}>
+        <MapPin className="h-3.5 w-3.5 text-[#e11d48]" /> Booked
+      </motion.span>
+    </div>
+  );
+}
+
 type SceneFn = (c: string) => ReactNode;
 
 const BY_SLUG: Record<string, SceneFn> = {
@@ -716,6 +886,12 @@ const BY_SLUG: Record<string, SceneFn> = {
   // apis
   "gift-card-api": (c) => <SceneGift c={c} cards />,
   "travel-api": (c) => <ScenePlane c={c} />,
+  "flights-api": (c) => <ScenePlane c={c} />,
+  "bus-api": (c) => <SceneBus c={c} />,
+  "train-api": (c) => <SceneTrain c={c} />,
+  "hotels-api": (c) => <SceneHotel c={c} />,
+  "holiday-packages-api": (c) => <SceneHoliday c={c} />,
+  "experiences-api": (c) => <SceneExperience c={c} />,
   "gold-silver-api": () => <SceneGold />,
   "merchandise-api": (c) => <SceneBoxes c={c} />,
   "bbps-api": (c) => <SceneCode c={c} />,
