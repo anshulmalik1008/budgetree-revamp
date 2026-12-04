@@ -10,6 +10,7 @@ type Brand = { name: string; logo: string; label?: boolean; size?: string };
 const L = (f: string) => `/images/logos/${f}`;
 
 const PARTNERS: Brand[] = [
+  { name: "Lifestyle", logo: L("lifestyle.svg"), size: "h-12 max-w-[200px]" },
   { name: "Pine Labs", logo: L("pinelabs.png") },
   { name: "IDFC FIRST Bank", logo: L("idfc.svg") },
   { name: "DBS Bank", logo: L("dbs.svg") },
