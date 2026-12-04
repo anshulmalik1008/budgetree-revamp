@@ -126,6 +126,8 @@ export type Category = {
   icon: LucideIcon;
   tone: Tone;
   chips: string[];
+  /** Hubble-style "Use cases" shown in the menu, each linking to the best-fit product */
+  useCases: Array<{ title: string; icon: LucideIcon; to: string }>;
   offerings: Offering[];
 };
 
@@ -242,6 +244,14 @@ export const CATEGORIES: Category[] = [
     icon: HeartHandshake,
     tone: "acc",
     chips: ["Dealers", "Retailers", "Influencers", "Customers", "Schemes", "Points"],
+    useCases: [
+      { title: "Dealer & distributor schemes", icon: Handshake, to: "dealer-loyalty" },
+      { title: "Scan-and-earn for retailers", icon: QrCode, to: "retailer-loyalty" },
+      { title: "Contractor & mechanic rewards", icon: Megaphone, to: "influencer-loyalty" },
+      { title: "Customer points & tiers", icon: Crown, to: "customer-loyalty" },
+      { title: "New product launch push", icon: Rocket, to: "channel-loyalty" },
+      { title: "AI-picked rewards", icon: Sparkles, to: "loyaltyx" },
+    ],
     offerings: [
       {
         slug: "channel-loyalty",
@@ -365,6 +375,14 @@ export const CATEGORIES: Category[] = [
     icon: Gift,
     tone: "grape",
     chips: ["Gift cards", "Merchandise", "Flights", "Hotels", "Gold & silver", "UPI cash"],
+    useCases: [
+      { title: "Employee recognition", icon: Award, to: "rewardx" },
+      { title: "Instant cashback on purchase", icon: QrCode, to: "qr-cashtoken" },
+      { title: "Referral bonuses", icon: Zap, to: "upi-rewards" },
+      { title: "Points redemption in your app", icon: ShoppingBag, to: "reward-store" },
+      { title: "Buy gift cards in bulk", icon: Building2, to: "self-serve-portal" },
+      { title: "Contests & giveaways", icon: Gift, to: "rewardx" },
+    ],
     offerings: [
       {
         slug: "reward-store",
@@ -516,6 +534,14 @@ export const CATEGORIES: Category[] = [
     icon: Wallet,
     tone: "jade",
     chips: ["Payouts", "UPI", "IMPS / NEFT", "Payment gateway", "BBPS", "Recharge"],
+    useCases: [
+      { title: "Vendor & partner payouts", icon: Banknote, to: "payouts" },
+      { title: "Salary & incentives", icon: Wallet, to: "payouts" },
+      { title: "Cashback disbursal", icon: Coins, to: "payouts" },
+      { title: "Collect payments online", icon: Landmark, to: "payment-gateway" },
+      { title: "Bills inside your app", icon: Receipt, to: "bill-payments" },
+      { title: "Mobile & DTH recharge", icon: Smartphone, to: "recharge" },
+    ],
     offerings: [
       {
         slug: "payouts",
@@ -604,6 +630,14 @@ export const CATEGORIES: Category[] = [
     icon: Braces,
     tone: "azure",
     chips: ["REST", "Webhooks", "Sandbox", "SDKs", "Signed requests"],
+    useCases: [
+      { title: "Gift cards in your app", icon: Gift, to: "gift-card-api" },
+      { title: "Flights & hotels on points", icon: Plane, to: "travel-api" },
+      { title: "Digital gold savings", icon: Coins, to: "gold-silver-api" },
+      { title: "KYC at onboarding", icon: Fingerprint, to: "verification-apis" },
+      { title: "BBPS bills & recharge", icon: Receipt, to: "bbps-api" },
+      { title: "Merchandise catalogue", icon: Package, to: "merchandise-api" },
+    ],
     offerings: [
       {
         slug: "gift-card-api",
@@ -718,6 +752,12 @@ export const CATEGORIES: Category[] = [
     icon: Rocket,
     tone: "honey",
     chips: ["Fintech apps", "Super-apps", "Web portals", "Hosting in India", "VAPT"],
+    useCases: [
+      { title: "Launch a payments app", icon: Smartphone, to: "fintech-app" },
+      { title: "Retailer assisted-commerce app", icon: Store, to: "fintech-app" },
+      { title: "Customer & partner apps", icon: AppWindow, to: "custom-app" },
+      { title: "Internal tools & automation", icon: Code2, to: "custom-software" },
+    ],
     offerings: [
       {
         slug: "fintech-app",
@@ -784,6 +824,11 @@ export const CATEGORIES: Category[] = [
     icon: Factory,
     tone: "acc",
     chips: ["FSA", "CRM", "ERP", "Custom modules"],
+    useCases: [
+      { title: "Track your field team", icon: Users, to: "fsa" },
+      { title: "Leads & pipeline", icon: Contact, to: "crm" },
+      { title: "Purchase to finance in one system", icon: Briefcase, to: "erp" },
+    ],
     offerings: [
       {
         slug: "fsa",
@@ -849,6 +894,14 @@ export const CATEGORIES: Category[] = [
     icon: Boxes,
     tone: "azure",
     chips: ["WMS", "SFA", "OMS", "PIM", "Inventory", "Targets", "Schemes", "Pricing", "Incentives"],
+    useCases: [
+      { title: "Run your warehouse", icon: Boxes, to: "warehouse-management" },
+      { title: "Beat planning & visits", icon: Users, to: "sales-force-automation" },
+      { title: "Orders to delivery", icon: ClipboardList, to: "order-management" },
+      { title: "Clean product catalogue", icon: Layers, to: "product-information-management" },
+      { title: "Monthly sales targets", icon: Award, to: "target-management" },
+      { title: "Trade schemes & offers", icon: Gift, to: "scheme-and-offers" },
+    ],
     offerings: SUITE_OFFERINGS,
   },
 
@@ -865,6 +918,12 @@ export const CATEGORIES: Category[] = [
     icon: Users,
     tone: "grape",
     chips: ["HRMS", "Payroll", "Recognition", "Incentives", "Benefits"],
+    useCases: [
+      { title: "Birthdays & anniversaries", icon: CalendarCheck, to: "hrms" },
+      { title: "Spot awards", icon: Award, to: "employee-rewards" },
+      { title: "Salary disbursal", icon: PiggyBank, to: "payroll" },
+      { title: "Attendance & leave", icon: Users, to: "hrms" },
+    ],
     offerings: [
       {
         slug: "hrms",
@@ -932,6 +991,13 @@ export const CATEGORIES: Category[] = [
     icon: Sparkles,
     tone: "honey",
     chips: ["Diwali", "New Year", "Onboarding kits", "Client gifts", "SuperGift"],
+    useCases: [
+      { title: "Diwali & festive gifting", icon: Sparkles, to: "festive-gifting" },
+      { title: "Client gifts", icon: Gift, to: "corporate-gifting" },
+      { title: "Dealer & channel bumper prizes", icon: Bike, to: "vehicle-rewards" },
+      { title: "Let them choose the brand", icon: CreditCard, to: "supergift" },
+      { title: "Onboarding kits", icon: Package, to: "corporate-gifting" },
+    ],
     offerings: [
       {
         slug: "corporate-gifting",
