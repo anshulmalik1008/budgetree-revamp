@@ -46,7 +46,8 @@ function PartnerLogo({ brand }: { brand: Brand }) {
       <img
         src={brand.logo}
         alt={brand.name}
-        loading="lazy"
+        loading="eager"
+        decoding="async"
         className={cn("block w-auto object-contain", brand.size ?? (brand.label ? "h-12" : "h-14 max-w-[200px]"))}
       />
       {brand.label && <span className="text-lg font-semibold text-[#3c4043]">{brand.name}</span>}
@@ -56,7 +57,7 @@ function PartnerLogo({ brand }: { brand: Brand }) {
 
 function MoreTile() {
   return (
-    <div className="flex h-[112px] w-[220px] shrink-0 items-center justify-center rounded-[22px] border border-dashed border-[#C9CFD4] bg-white/70 text-base font-semibold text-[#5a6470] sm:h-[128px]">
+    <div className="flex h-[112px] w-[220px] shrink-0 items-center justify-center rounded-[22px] border border-dashed border-[#AEB6BD] bg-white text-[15px] font-semibold text-[#3d4650] sm:h-[128px]">
       + many more
     </div>
   );

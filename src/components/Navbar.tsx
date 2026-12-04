@@ -114,6 +114,11 @@ export default function Navbar() {
     closeTimer.current = window.setTimeout(() => setDropState(null), 1000);
   };
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
+  // Tara's floating button sits bottom-right; hide it while the full-screen menu is open
+  useEffect(() => {
+    document.body.classList.toggle("bt-menu-open", open);
+    return () => document.body.classList.remove("bt-menu-open");
+  }, [open]);
   const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (y) => {
@@ -277,27 +282,6 @@ export default function Navbar() {
           >
             <div className="pointer-events-none absolute -right-24 top-1/3 h-72 w-72 rounded-full glow-volt" />
             <div className="mt-auto space-y-1">
-              {[
-                { label: "Home", href: "/" },
-                { label: "Solutions", href: "/solutions" },
-                { label: "Developers", href: "/developers/docs" },
-                { label: "About", href: "/about" },
-                { label: "Pricing", href: "/pricing" },
-                { label: "Contact", href: "/contact" },
-              ].map((l, i) => (
-                <motion.a
-                  key={l.label}
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  initial={{ opacity: 0, y: 26 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.06 * i, duration: 0.45, ease: EASE }}
-                  className="group flex items-center justify-between border-b border-line/10 py-4"
-                >
-                  <span className="font-display text-3xl font-bold text-fg">{l.label}</span>
-                  <ArrowUpRight className="h-6 w-6 text-acc" />
-                </motion.a>
-              ))}
               <button
                 type="button"
                 onClick={() => setMobileProductsOpen((v) => !v)}
@@ -332,6 +316,27 @@ export default function Navbar() {
                   </motion.div>
                 )}
               </AnimatePresence>
+              {[
+                { label: "Home", href: "/" },
+                { label: "Solutions", href: "/solutions" },
+                { label: "Developers", href: "/developers/docs" },
+                { label: "About", href: "/about" },
+                { label: "Pricing", href: "/pricing" },
+                { label: "Contact", href: "/contact" },
+              ].map((l, i) => (
+                <motion.a
+                  key={l.label}
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  initial={{ opacity: 0, y: 26 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.06 * i, duration: 0.45, ease: EASE }}
+                  className="group flex items-center justify-between border-b border-line/10 py-4"
+                >
+                  <span className="font-display text-3xl font-bold text-fg">{l.label}</span>
+                  <ArrowUpRight className="h-6 w-6 text-acc" />
+                </motion.a>
+              ))}
             </div>
             <motion.a
               href="/demo"

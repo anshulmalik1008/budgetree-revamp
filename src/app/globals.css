@@ -232,3 +232,26 @@ html.light .demo-benefit-text {
 html.light .demo-benefit-icon {
   color: #28651f;
 }
+
+/* Large desktops and TVs: scale the layout so text and visuals stay readable
+   from a distance instead of a small 1280px column in a sea of space. */
+@media (min-width: 1800px) {
+  html {
+    zoom: 1.15;
+  }
+}
+@media (min-width: 2300px) {
+  html {
+    zoom: 1.4;
+  }
+}
+@media (min-width: 3200px) {
+  html {
+    zoom: 1.9;
+  }
+}
+
+/* Full-screen mobile menu open: keep Tara's floating button out of the way */
+body.bt-menu-open #budgetree-assistant {
+  display: none !important;
+}

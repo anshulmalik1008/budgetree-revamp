@@ -389,7 +389,7 @@ export default function Hero() {
       className="noise relative overflow-hidden pb-20 pt-32 sm:pt-36 lg:pb-24 lg:pt-44"
     >
       {/* ISO badge: upper-right, immediately below navbar and aligned with Book Demo. */}
-      <div className="pointer-events-none absolute inset-x-0 top-[118px] z-30 mx-auto flex max-w-7xl justify-end px-4 sm:top-[126px] sm:px-6 lg:top-[138px]">
+      <div className="pointer-events-none absolute inset-x-0 top-[118px] z-30 mx-auto hidden max-w-7xl justify-end px-4 sm:top-[126px] sm:px-6 md:flex lg:top-[138px]">
           {/* ISO certification badge below the hero CTAs. Keep claims aligned with verified certification. */}
           <motion.div
             initial={{ opacity: 0, x: -24, y: 12 }}
