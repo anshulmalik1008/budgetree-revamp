@@ -1,18 +1,28 @@
-import { BadgeCheck, Landmark, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { BadgeCheck, Landmark, Mail, MapPin, Phone, Plus, ShieldCheck } from "lucide-react";
 import Logo from "./Logo";
 import NewsletterForm from "./NewsletterForm";
 import { CATEGORIES, offeringHref } from "@/data/portfolio";
 
-type Col = { head: string; href?: string; links: Array<{ label: string; href: string }> };
+type Col = { head: string; links: Array<{ label: string; href: string }> };
 
-/* Product columns come straight from the portfolio so the footer never drifts */
-const PRODUCT_COLS: Col[] = CATEGORIES.map((c) => ({
-  head: c.name,
-  href: `/platform/${c.slug}`,
-  links: c.offerings.map((o) => ({ label: o.name, href: offeringHref(c.slug, o.slug) })),
-}));
+/* Compact, professional footer: category-level product links (each category
+   page lists every product), the most-used products, services, developers
+   and company. Columns collapse into accordions on phones. */
+const POPULAR = ["qr-cashtoken", "reward-store", "loyaltyx", "payouts", "gift-card-api", "travel-api", "supergift", "hrms"];
 
-const MORE_COLS: Col[] = [
+const COLS: Col[] = [
+  {
+    head: "Products",
+    links: CATEGORIES.map((c) => ({ label: c.name, href: `/platform/${c.slug}` })),
+  },
+  {
+    head: "Popular",
+    links: POPULAR.flatMap((slug) => {
+      const c = CATEGORIES.find((x) => x.offerings.some((o) => o.slug === slug));
+      const o = c?.offerings.find((x) => x.slug === slug);
+      return c && o ? [{ label: o.name, href: offeringHref(c.slug, o.slug) }] : [];
+    }),
+  },
   {
     head: "Services",
     links: [
@@ -22,18 +32,6 @@ const MORE_COLS: Col[] = [
       { label: "Gift Card API", href: "/gift-card-api" },
       { label: "Digital Marketing", href: "/digital-marketing" },
       { label: "Software Services", href: "/software-services" },
-    ],
-  },
-  {
-    head: "Management Suite",
-    links: [
-      { label: "Warehouse Management", href: "/products/suite/warehouse-management" },
-      { label: "Sales Force Automation", href: "/products/suite/sales-force-automation" },
-      { label: "Product Information", href: "/products/suite/product-information-management" },
-      { label: "Target Management", href: "/products/suite/target-management" },
-      { label: "Scheme & Offers", href: "/products/suite/scheme-and-offers" },
-      { label: "Pricing Management", href: "/products/suite/pricing-management" },
-      { label: "Incentive Management", href: "/products/suite/incentive-management" },
     ],
   },
   {
@@ -53,7 +51,6 @@ const MORE_COLS: Col[] = [
       { label: "Industry Solutions", href: "/solutions" },
       { label: "Blog", href: "/blog" },
       { label: "Newsroom", href: "/news-page" },
-      { label: "Pricing", href: "/pricing" },
       { label: "Contact", href: "/contact" },
       { label: "Book a demo", href: "/demo" },
     ],
@@ -67,28 +64,41 @@ const LEGAL = [
   { label: "Disclaimer", href: "/disclaimer" },
 ];
 
+function LinkList({ c }: { c: Col }) {
+  return (
+    <ul className="space-y-2.5">
+      {c.links.map((l) => (
+        <li key={l.label}>
+          <a href={l.href} className="group inline-flex text-sm leading-relaxed text-fg/65 transition hover:text-fg">
+            <span className="bg-gradient-to-r from-electric to-acc bg-[length:0%_1px] bg-left-bottom bg-no-repeat transition-[background-size] duration-300 group-hover:bg-[length:100%_1px]">
+              {l.label}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function Column({ c }: { c: Col }) {
   return (
-    <div className="min-w-0">
-      {c.href ? (
-        <a href={c.href} className="text-xs font-bold uppercase tracking-[0.16em] text-fg/45 transition hover:text-acc">
+    <>
+      {/* phones: accordion */}
+      <details className="group border-b border-line/10 py-3 md:hidden">
+        <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-bold uppercase tracking-[0.16em] text-fg/60 [&::-webkit-details-marker]:hidden">
           {c.head}
-        </a>
-      ) : (
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-fg/45">{c.head}</p>
-      )}
-      <ul className="mt-4 space-y-2.5">
-        {c.links.map((l) => (
-          <li key={l.label}>
-            <a href={l.href} className="group inline-flex text-sm leading-relaxed text-fg/65 transition hover:text-acc">
-              <span className="bg-gradient-to-r from-acc to-acc bg-[length:0%_1px] bg-left-bottom bg-no-repeat transition-[background-size] duration-300 group-hover:bg-[length:100%_1px]">
-                {l.label}
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
+          <Plus className="h-4 w-4 transition-transform duration-300 group-open:rotate-45" />
+        </summary>
+        <div className="pb-1 pt-4">
+          <LinkList c={c} />
+        </div>
+      </details>
+      {/* tablets and up: open column */}
+      <div className="hidden min-w-0 md:block">
+        <p className="mb-4 text-xs font-bold uppercase tracking-[0.16em] text-fg/45">{c.head}</p>
+        <LinkList c={c} />
+      </div>
+    </>
   );
 }
 
@@ -98,9 +108,9 @@ export default function Footer() {
       {/* signature gradient hairline */}
       <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgb(var(--c-electric)/0.7),rgb(var(--c-cyan)/0.7),rgb(var(--c-acc)/0.7),transparent)]" />
       <div className="pointer-events-none absolute -bottom-40 left-1/2 h-80 w-[900px] -translate-x-1/2 rounded-full opacity-70" style={{ background: "radial-gradient(circle, rgb(var(--c-electric) / 0.18), transparent 70%)" }} />
-      <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6">
+      <div className="relative mx-auto max-w-7xl px-4 pb-8 pt-14 sm:px-6 sm:pt-16">
         {/* Top: brand + newsletter */}
-        <div className="grid gap-10 border-b border-line/10 pb-12 lg:grid-cols-[1.2fr_1fr]">
+        <div className="grid gap-10 border-b border-line/10 pb-10 lg:grid-cols-[1.2fr_1fr]">
           <div>
             <a href="/" aria-label="Budgetree home">
               <Logo />
@@ -137,23 +147,16 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Products */}
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 sm:grid-cols-3 lg:grid-cols-4">
-          {PRODUCT_COLS.map((c) => (
-            <Column key={c.head} c={c} />
-          ))}
-        </div>
-
-        {/* More */}
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-t border-line/10 py-12 sm:grid-cols-4">
-          {MORE_COLS.map((c) => (
+        {/* Link columns */}
+        <div className="py-6 md:grid md:grid-cols-5 md:gap-x-8 md:py-12">
+          {COLS.map((c) => (
             <Column key={c.head} c={c} />
           ))}
         </div>
 
         {/* oversized wordmark */}
         <div aria-hidden className="pointer-events-none select-none overflow-hidden border-t border-line/10 pt-8">
-          <p className="bt-grad-text text-center font-display text-[17vw] font-bold leading-[0.9] tracking-[-0.05em] opacity-25 xl:text-[215px]">
+          <p className="bt-grad-text text-center font-display text-[17vw] font-bold leading-[0.9] tracking-[-0.05em] opacity-20 xl:text-[200px]">
             budgetree
           </p>
         </div>

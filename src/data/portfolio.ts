@@ -832,7 +832,7 @@ export const CATEGORIES: Category[] = [
         icon: BedDouble,
         tag: "SDK + API",
         features: [
-          { title: "Wide inventory", desc: "Hotels, resorts and stays across India and abroad." },
+          { title: "Wide inventory", desc: "Hotels, resorts and stays across India." },
           { title: "Rooms & rates", desc: "Room types, meal plans and live prices." },
           { title: "Rich content", desc: "Photos, amenities, ratings and policies." },
           { title: "Instant vouchers", desc: "Booking confirmations and vouchers in real time." },

@@ -13,6 +13,8 @@ const nextConfig = {
   reactStrictMode: true,
   async redirects() {
     return [
+      // pricing page retired - send visitors to a tailored quote
+      { source: "/pricing", destination: "/demo", permanent: true },
       // www -> apex
       {
         source: "/:path*",

@@ -3,6 +3,28 @@
 import { motion } from "framer-motion";
 import type { CSSProperties, ReactNode } from "react";
 import {
+  Award,
+  Banknote,
+  Camera,
+  Car,
+  Coins,
+  Cog,
+  Crown,
+  Droplets,
+  Flame,
+  Gem,
+  Globe,
+  HardHat,
+  Home,
+  Image as ImageIcon,
+  Landmark,
+  Package,
+  Percent,
+  ScanLine,
+  ShoppingBag,
+  Tag,
+  Truck,
+  Wrench,
   BadgeCheck,
   BedDouble,
   BusFront,
@@ -860,68 +882,1011 @@ function SceneExperience({ c }: { c: string }) {
   );
 }
 
+/* =====================================================================
+   One scene per product - each shows how that product works
+   (designed on a 260 x 144 canvas, centred in whatever box it gets)
+===================================================================== */
+
+function Canvas({ children }: { children: ReactNode }) {
+  return (
+    <div className="absolute inset-0 grid place-items-center">
+      <div className="relative h-[144px] w-[260px]">{children}</div>
+    </div>
+  );
+}
+const CHIP = "flex items-center gap-1.5 rounded-lg bg-white px-2 py-1 text-[10px] font-bold text-[#0B0F0E] shadow-lg";
+const loop = (duration: number, times?: number[], delay = 0) => ({ duration, repeat: Infinity, ease: "easeInOut" as const, times, delay });
+
+/* LoyaltyX - AI scans the catalogue and picks the best reward for each member */
+function SceneAIPick({ c }: { c: string }) {
+  const items = [
+    { icon: Gift, label: "Voucher" },
+    { icon: Coins, label: "Gold" },
+    { icon: Plane, label: "Trip" },
+  ];
+  return (
+    <Canvas>
+      <div className="absolute inset-x-7 top-7 flex justify-between">
+        {items.map((it, i) => (
+          <motion.div
+            key={i}
+            className="flex h-[76px] w-[62px] flex-col items-center justify-center gap-1.5 rounded-xl bg-white shadow-lg"
+            animate={i === 1 ? { y: [0, 0, -12, -12, 0], scale: [1, 1, 1.12, 1.12, 1] } : { opacity: [1, 1, 0.45, 0.45, 1] }}
+            transition={loop(4, [0, 0.45, 0.55, 0.88, 1])}
+          >
+            <span className="grid h-8 w-8 place-items-center rounded-lg" style={{ background: `${c}40`, color: shade(c, 0.45) }}>
+              <it.icon className="h-4 w-4" />
+            </span>
+            <span className="text-[9px] font-bold text-[#0B0F0E]">{it.label}</span>
+          </motion.div>
+        ))}
+      </div>
+      <motion.div
+        className="absolute top-5 h-[90px] w-12 rounded-full"
+        style={{ background: `linear-gradient(90deg, transparent, ${c}cc, transparent)`, filter: "blur(6px)" }}
+        animate={{ left: [8, 200, 200], opacity: [0.9, 0.9, 0] }}
+        transition={loop(4, [0, 0.45, 0.5])}
+      />
+      <div className="absolute inset-x-0 top-0 flex justify-center">
+        <motion.span className={CHIP} animate={{ opacity: [0, 0, 1, 1, 0], y: [6, 6, 0, 0, 6] }} transition={loop(4, [0, 0.5, 0.58, 0.85, 0.95])}>
+          <Sparkles className="h-3 w-3" style={{ color: shade(c, 0.5) }} /> AI pick
+        </motion.span>
+      </div>
+      <span className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#0B0F0E] px-2.5 py-1 text-[9px] font-semibold text-white">Picked for Ravi · Gold dealer</span>
+    </Canvas>
+  );
+}
+
+/* Dealer loyalty - live leaderboard, the leader wears the crown */
+function SceneLeaderboard({ c }: { c: string }) {
+  const rows = [
+    { n: "Sharma Traders", w: [62, 92] },
+    { n: "Gupta & Sons", w: [80, 74] },
+    { n: "Om Distributors", w: [48, 58] },
+  ];
+  return (
+    <Canvas>
+      <div className="absolute inset-x-6 top-5 rounded-2xl bg-white p-3 shadow-xl">
+        {rows.map((r, i) => (
+          <div key={r.n} className="flex items-center gap-2 py-1">
+            <span className="w-3 text-[9px] font-bold text-[#0B0F0E]/50">{i + 1}</span>
+            <span className="w-[78px] truncate text-[9.5px] font-semibold text-[#0B0F0E]">{r.n}</span>
+            <div className="h-2 flex-1 overflow-hidden rounded-full bg-black/5">
+              <motion.div className="h-full rounded-full" style={{ background: i === 0 ? c : shade(c, 0.75) }} animate={{ width: [`${r.w[0]}%`, `${r.w[1]}%`, `${r.w[0]}%`] }} transition={loop(4)} />
+            </div>
+            {i === 0 && (
+              <motion.span animate={{ y: [0, -3, 0], rotate: [-8, 8, -8] }} transition={loop(1.6)}>
+                <Crown className="h-3.5 w-3.5 text-[#E0A21B]" />
+              </motion.span>
+            )}
+          </div>
+        ))}
+      </div>
+      <span className={`absolute bottom-3 left-1/2 -translate-x-1/2 ${CHIP}`}>
+        <Trophy className="h-3 w-3 text-[#E0A21B]" /> Q3 dealer contest
+      </span>
+    </Canvas>
+  );
+}
+
+/* Retailer loyalty - scan the code on the carton, points land instantly */
+function SceneScanEarn({ c }: { c: string }) {
+  return (
+    <Canvas>
+      {/* carton */}
+      <div className="absolute left-7 top-8 h-[84px] w-[92px] rounded-lg shadow-xl" style={{ background: "linear-gradient(160deg,#e9cf9f,#cfa86b)" }}>
+        <div className="absolute inset-x-0 top-0 h-3 rounded-t-lg bg-black/10" />
+        <div className="absolute bottom-3 left-1/2 flex h-7 w-14 -translate-x-1/2 items-end gap-[2px] rounded bg-white px-1 pb-1">
+          {[3, 1, 2, 1, 3, 2, 1, 3, 1, 2].map((w, i) => (
+            <span key={i} className="h-full bg-[#0B0F0E]" style={{ width: w }} />
+          ))}
+        </div>
+        <motion.span className="absolute bottom-[26px] left-1/2 h-[2px] w-16 -translate-x-1/2 rounded bg-red-500 shadow-[0_0_8px_#ef4444]" animate={{ y: [0, 22, 0] }} transition={loop(1.4)} />
+      </div>
+      {/* phone */}
+      <div className="absolute right-8 top-3 h-[118px] w-[64px] rounded-[14px] border-[3px] border-[#0B0F0E] bg-white">
+        <div className="mx-auto mt-1 h-1 w-6 rounded bg-[#0B0F0E]" />
+        <div className="mt-3 grid place-items-center">
+          <ScanLine className="h-6 w-6" style={{ color: shade(c, 0.5) }} />
+          <span className="mt-1 text-[8px] font-bold text-[#0B0F0E]">Scanned</span>
+        </div>
+        <motion.span className="absolute inset-x-1 bottom-3 rounded-md py-1 text-center text-[10px] font-extrabold text-[#0B0F0E]" style={{ background: c }} animate={{ scale: [0.6, 1.1, 1, 1], opacity: [0, 1, 1, 0] }} transition={loop(2.8, [0, 0.2, 0.3, 1])}>
+          +50 pts
+        </motion.span>
+      </div>
+      <motion.span className="absolute right-[38px] top-[52px] text-[11px] font-extrabold" style={{ color: shade(c, 1.1) }} animate={{ y: [0, -40], opacity: [1, 0] }} transition={loop(2.8, undefined, 0.4)}>
+        +50
+      </motion.span>
+    </Canvas>
+  );
+}
+
+/* Influencer loyalty - painters, plumbers, mechanics level up with every job */
+function SceneInfluencer({ c }: { c: string }) {
+  const R = 30;
+  const L = 2 * Math.PI * R;
+  return (
+    <Canvas>
+      <div className="absolute left-1/2 top-1/2 h-[84px] w-[84px] -translate-x-1/2 -translate-y-1/2">
+        <svg viewBox="0 0 84 84" className="absolute inset-0 -rotate-90">
+          <circle cx="42" cy="42" r={R} stroke="rgba(255,255,255,0.35)" strokeWidth="6" fill="none" />
+          <motion.circle cx="42" cy="42" r={R} stroke={c} strokeWidth="6" fill="none" strokeLinecap="round" strokeDasharray={L} animate={{ strokeDashoffset: [L, L * 0.15, L * 0.15, L] }} transition={loop(4, [0, 0.6, 0.9, 1])} />
+        </svg>
+        <div className="absolute inset-[14px] grid place-items-center rounded-full bg-white shadow-lg">
+          <HardHat className="h-6 w-6 text-[#E0A21B]" />
+        </div>
+      </div>
+      <motion.span className={`absolute left-3 top-4 ${CHIP}`} animate={{ opacity: [0, 1, 1, 0], x: [-8, 0, 0, -8] }} transition={loop(4, [0, 0.1, 0.45, 0.55])}>
+        <Wrench className="h-3 w-3" /> Plumbing job +80
+      </motion.span>
+      <motion.span className={`absolute bottom-4 right-3 ${CHIP}`} animate={{ opacity: [0, 0, 1, 1, 0], x: [8, 8, 0, 0, 8] }} transition={loop(4, [0, 0.45, 0.55, 0.9, 1])}>
+        <Sparkles className="h-3 w-3 text-[#E0A21B]" /> Pro Painter unlocked
+      </motion.span>
+    </Canvas>
+  );
+}
+
+/* Reward store - a live catalogue scrolling inside your app */
+function SceneStore({ c }: { c: string }) {
+  const tiles = [Gift, Plane, Coins, ShoppingBag, Smartphone, Ticket, Gem, Car];
+  return (
+    <Canvas>
+      <div className="absolute left-1/2 top-2 h-[132px] w-[150px] -translate-x-1/2 overflow-hidden rounded-2xl bg-white shadow-xl">
+        <div className="flex items-center justify-between px-2.5 pt-2">
+          <span className="text-[9px] font-bold text-[#0B0F0E]">Rewards</span>
+          <span className="rounded-full px-1.5 py-0.5 text-[8px] font-bold text-[#0B0F0E]" style={{ background: c }}>4,200 pts</span>
+        </div>
+        <div className="relative mt-1.5 h-[100px] overflow-hidden px-2">
+          <motion.div className="grid grid-cols-3 gap-1.5" animate={{ y: [0, -76] }} transition={{ duration: 5, repeat: Infinity, ease: "linear" }}>
+            {[...tiles, ...tiles].map((I, i) => (
+              <span key={i} className="grid h-[34px] place-items-center rounded-lg" style={{ background: `${c}${i % 2 ? "30" : "55"}` }}>
+                <I className="h-4 w-4" style={{ color: shade(c, 0.4) }} />
+              </span>
+            ))}
+          </motion.div>
+        </div>
+      </div>
+      <motion.span className={`absolute bottom-4 right-3 ${CHIP}`} animate={{ scale: [1, 1.08, 1] }} transition={loop(1.6)}>
+        Redeem <Check className="h-3 w-3 text-[#16a34a]" />
+      </motion.span>
+    </Canvas>
+  );
+}
+
+/* RewardX - an envelope opens and the reward slides out (email, SMS, WhatsApp) */
+function SceneEnvelope({ c }: { c: string }) {
+  return (
+    <Canvas>
+      <div className="absolute left-1/2 top-[46px] h-[74px] w-[116px] -translate-x-1/2" style={{ perspective: 500 }}>
+        <motion.div className="absolute inset-x-3 h-[58px] rounded-lg bg-white p-2 shadow-lg" animate={{ y: [24, 24, -34, -34, 24] }} transition={loop(4, [0, 0.3, 0.5, 0.85, 1])}>
+          <div className="h-3 w-12 rounded" style={{ background: c }} />
+          <p className="mt-1.5 text-[9px] font-extrabold text-[#0B0F0E]">₹1,000 reward</p>
+          <p className="text-[7.5px] text-[#0B0F0E]/50">Amazon · Myntra · UPI</p>
+        </motion.div>
+        <div className="absolute inset-0 rounded-lg shadow-xl" style={{ background: shade(c, 0.85) }} />
+        <div className="absolute inset-0 rounded-lg" style={{ background: shade(c, 0.95), clipPath: "polygon(0 100%, 50% 45%, 100% 100%)" }} />
+        <motion.div
+          className="absolute inset-x-0 top-0 h-[44px] origin-top rounded-t-lg"
+          style={{ background: shade(c, 0.72), clipPath: "polygon(0 0, 100% 0, 50% 100%)" }}
+          animate={{ rotateX: [0, 0, 180, 180, 0] }}
+          transition={loop(4, [0, 0.2, 0.32, 0.9, 1])}
+        />
+      </div>
+      <div className="absolute inset-x-0 top-2 flex justify-center gap-1.5">
+        {["Email", "SMS", "WhatsApp"].map((t, i) => (
+          <motion.span key={t} className="rounded-full bg-white px-2 py-0.5 text-[8.5px] font-bold text-[#0B0F0E] shadow" animate={{ opacity: [0.5, 1, 0.5] }} transition={loop(1.8, undefined, i * 0.3)}>
+            {t}
+          </motion.span>
+        ))}
+      </div>
+    </Canvas>
+  );
+}
+
+/* Self-serve B2B portal - bulk gift card order, GST invoice prints out */
+function SceneBulkOrder({ c }: { c: string }) {
+  return (
+    <Canvas>
+      <div className="absolute left-6 top-7">
+        {[0, 1, 2].map((k) => (
+          <motion.div key={k} className="absolute h-[52px] w-[84px] rounded-lg shadow-lg" style={{ background: `linear-gradient(135deg, ${shade(c, 1.1)}, ${shade(c, 0.7)})`, left: k * 8, top: k * 8 }} animate={{ y: [0, -3, 0] }} transition={loop(2, undefined, k * 0.2)}>
+            <span className="absolute bottom-1.5 left-2 text-[8px] font-bold text-[#0B0F0E]/70">GIFT CARD</span>
+          </motion.div>
+        ))}
+        <span className="absolute left-[64px] top-[66px] rounded-md bg-[#0B0F0E] px-1.5 py-0.5 text-[10px] font-extrabold text-white">× 500</span>
+      </div>
+      <div className="absolute right-7 top-2 h-[16px] w-[86px] rounded-t-md bg-[#2b3530]" />
+      <div className="absolute right-[34px] top-[18px] h-[112px] w-[72px] overflow-hidden">
+        <motion.div className="rounded-b-md bg-white p-2 shadow-lg" animate={{ y: [-110, 0, 0, -110] }} transition={loop(4, [0, 0.35, 0.85, 1])}>
+          <p className="text-[8px] font-extrabold text-[#0B0F0E]">GST INVOICE</p>
+          {[80, 60, 70, 50].map((w, i) => (
+            <span key={i} className="mt-1.5 block h-1 rounded bg-black/10" style={{ width: `${w}%` }} />
+          ))}
+          <p className="mt-2 text-[9px] font-bold text-[#0B0F0E]">₹5,00,000</p>
+        </motion.div>
+      </div>
+    </Canvas>
+  );
+}
+
+/* Card issuance - branded cards come off the press, one after another */
+function SceneCardPress({ c }: { c: string }) {
+  const colors = [c, "#9FD8FF", "#C9B8FF"];
+  return (
+    <Canvas>
+      <div className="absolute left-1/2 top-3 z-10 h-[22px] w-[150px] -translate-x-1/2 rounded-lg bg-[#1e2622] shadow-lg">
+        <span className="absolute inset-x-6 bottom-1 h-[3px] rounded bg-black" />
+        <motion.span className="absolute right-2 top-1.5 h-2 w-2 rounded-full bg-[#22c55e]" animate={{ opacity: [1, 0.3, 1] }} transition={loop(0.8)} />
+      </div>
+      <div className="absolute left-1/2 top-[22px] h-[110px] w-[130px] -translate-x-1/2 overflow-hidden">
+        {colors.map((col, k) => (
+          <motion.div
+            key={k}
+            className="absolute left-2 h-[72px] w-[114px] rounded-xl p-2 shadow-xl"
+            style={{ background: `linear-gradient(135deg, ${col}, ${shade(col, 0.6)})` }}
+            animate={{ y: [-80, 14, 14, 140], opacity: [1, 1, 1, 0] }}
+            transition={{ duration: 3.6, repeat: Infinity, delay: k * 1.2, times: [0, 0.25, 0.7, 1] }}
+          >
+            <span className="block h-3 w-4 rounded-sm bg-[#e8c86a]" />
+            <span className="mt-5 block text-[8px] font-bold tracking-[0.2em] text-[#0B0F0E]/70">•••• {4417 + k * 1111}</span>
+          </motion.div>
+        ))}
+      </div>
+    </Canvas>
+  );
+}
+
+/* Festive gifting - a hamper under fireworks with a glowing diya */
+function SceneFestive({ c }: { c: string }) {
+  const bursts = [
+    [52, 26, "#FFC24B"],
+    [206, 22, "#C9B8FF"],
+    [176, 54, "#8CF0B3"],
+  ] as const;
+  return (
+    <Canvas>
+      {bursts.map(([x, y, col], k) => (
+        <div key={k} className="absolute" style={{ left: x, top: y }}>
+          {Array.from({ length: 8 }).map((_, i) => (
+            <motion.span
+              key={i}
+              className="absolute h-1.5 w-1.5 rounded-full"
+              style={{ background: col }}
+              animate={{ x: [0, Math.cos((i / 8) * 6.28) * 20], y: [0, Math.sin((i / 8) * 6.28) * 20], opacity: [1, 0] }}
+              transition={{ duration: 1.6, repeat: Infinity, delay: k * 0.5, ease: "easeOut" }}
+            />
+          ))}
+        </div>
+      ))}
+      <div className="absolute left-1/2 top-[52px] h-[62px] w-[78px] -translate-x-1/2 rounded-lg shadow-xl" style={{ background: `linear-gradient(160deg, ${shade(c, 1.05)}, ${shade(c, 0.7)})` }}>
+        <span className="absolute inset-y-0 left-1/2 w-2.5 -translate-x-1/2 bg-[#E0A21B]" />
+        <span className="absolute inset-x-0 top-4 h-2.5 bg-[#E0A21B]" />
+        <span className="absolute -top-3 left-1/2 h-5 w-10 -translate-x-1/2 rounded-full border-[3px] border-[#E0A21B]" />
+      </div>
+      {/* diya */}
+      <div className="absolute bottom-4 left-10 h-3 w-8 rounded-b-full bg-[#b45309]" />
+      <motion.span className="absolute bottom-[26px] left-[49px] h-4 w-2.5 rounded-full" style={{ background: "radial-gradient(circle at 50% 70%, #fff7c2, #FFC24B 55%, #f97316)" }} animate={{ scaleY: [1, 1.25, 0.95, 1.15, 1], rotate: [-4, 4, -2, 3, -4] }} transition={loop(1.2)} />
+      <span className={`absolute bottom-3 right-3 ${CHIP}`}>Diwali hampers</span>
+    </Canvas>
+  );
+}
+
+/* Positions along an ellipse, for orbiting things without rotating the frame */
+function orbit(i: number, n: number, rx: number, ry: number, cx: number, cy: number, steps = 24) {
+  const xs: number[] = [];
+  const ys: number[] = [];
+  for (let k = 0; k <= steps; k++) {
+    const a = (i / n) * Math.PI * 2 + (k / steps) * Math.PI * 2;
+    xs.push(cx + Math.cos(a) * rx);
+    ys.push(cy + Math.sin(a) * ry);
+  }
+  return { left: xs, top: ys };
+}
+
+/* SuperGift - one card, many brands to choose from */
+function SceneMultiBrand({ c }: { c: string }) {
+  const brands = ["A", "M", "F", "Z", "S", "N"];
+  const cols = ["#FF9900", "#E91E63", "#2874F0", "#E23744", "#00B5B8", "#7B2FF7"];
+  return (
+    <Canvas>
+      <div className="absolute left-1/2 top-1/2 h-[104px] w-[220px] -translate-x-1/2 -translate-y-1/2 rounded-[50%] border border-dashed border-white/50" />
+      {brands.map((b, i) => (
+        <motion.span
+          key={b}
+          className="absolute -ml-3.5 -mt-3.5 grid h-7 w-7 place-items-center rounded-full text-[11px] font-extrabold text-white shadow-lg"
+          style={{ background: cols[i] }}
+          animate={orbit(i, brands.length, 110, 52, 130, 72)}
+          transition={{ duration: 14, repeat: Infinity, ease: "linear" }}
+        >
+          {b}
+        </motion.span>
+      ))}
+      <div className="absolute inset-0 grid place-items-center" style={{ perspective: 500 }}>
+        <motion.div className="h-[58px] w-[94px] rounded-xl p-2 shadow-2xl" style={{ background: "linear-gradient(135deg, #111, #333)" }} animate={{ rotateY: [-14, 14, -14] }} transition={loop(4)}>
+          <span className="text-[8px] font-bold tracking-[0.18em]" style={{ color: c }}>SUPERGIFT</span>
+          <span className="mt-3 block text-[11px] font-extrabold text-white">₹2,000</span>
+        </motion.div>
+      </div>
+    </Canvas>
+  );
+}
+
+/* Bill payments - the bill gets a PAID stamp */
+function SceneBill({ c }: { c: string }) {
+  return (
+    <Canvas>
+      <div className="absolute left-1/2 top-3 h-[120px] w-[110px] -translate-x-1/2 rounded-xl bg-white p-3 shadow-xl">
+        <div className="flex items-center gap-1.5">
+          <span className="grid h-6 w-6 place-items-center rounded-md" style={{ background: `${c}40` }}>
+            <Zap className="h-3.5 w-3.5" style={{ color: shade(c, 0.45) }} />
+          </span>
+          <span className="text-[8.5px] font-bold text-[#0B0F0E]">Electricity</span>
+        </div>
+        {[90, 70, 80].map((w, i) => (
+          <span key={i} className="mt-2 block h-1 rounded bg-black/10" style={{ width: `${w}%` }} />
+        ))}
+        <p className="mt-3 text-[9px] text-[#0B0F0E]/50">Amount due</p>
+        <p className="text-[14px] font-extrabold text-[#0B0F0E]">₹1,840</p>
+        <motion.span className="absolute right-2 top-[52px] rounded-md border-[2.5px] border-[#16a34a] px-1.5 text-[13px] font-extrabold text-[#16a34a]" animate={{ scale: [2.2, 2.2, 1, 1, 2.2], opacity: [0, 0, 1, 1, 0], rotate: -14 }} transition={loop(3, [0, 0.3, 0.42, 0.9, 1])}>
+          PAID
+        </motion.span>
+      </div>
+    </Canvas>
+  );
+}
+
+/* Recharge - the signal bars fill up as the plan goes through */
+function SceneSignal({ c }: { c: string }) {
+  return (
+    <Canvas>
+      <div className="absolute left-12 top-3 h-[122px] w-[64px] rounded-[14px] border-[3px] border-[#0B0F0E] bg-white p-2">
+        <div className="mx-auto h-1 w-6 rounded bg-[#0B0F0E]" />
+        <div className="mt-4 flex h-10 items-end justify-center gap-1">
+          {[10, 18, 26, 34].map((h, i) => (
+            <motion.span key={i} className="w-2 rounded-sm" style={{ height: h, background: c }} animate={{ opacity: [0.2, 0.2, 1, 1, 0.2] }} transition={loop(3, [0, 0.15 + i * 0.1, 0.25 + i * 0.1, 0.9, 1])} />
+          ))}
+        </div>
+        <p className="mt-3 text-center text-[9px] font-bold text-[#0B0F0E]">5G</p>
+      </div>
+      <motion.div className="absolute right-7 top-9 rounded-xl bg-white p-2.5 shadow-xl" animate={{ y: [6, 0, 0, 6], opacity: [0, 1, 1, 0] }} transition={loop(3, [0, 0.55, 0.9, 1])}>
+        <p className="text-[8.5px] text-[#0B0F0E]/50">Recharged</p>
+        <p className="text-[13px] font-extrabold text-[#0B0F0E]">₹299</p>
+        <p className="flex items-center gap-1 text-[8.5px] font-semibold text-[#16a34a]">
+          <Check className="h-3 w-3" /> 28 days
+        </p>
+      </motion.div>
+    </Canvas>
+  );
+}
+
+/* Gift Card API - a request goes in, voucher codes come out */
+function SceneVoucherAPI({ c }: { c: string }) {
+  return (
+    <Canvas>
+      <div className="absolute left-3 top-6 w-[108px] rounded-xl bg-[#0B0F0E] p-2.5 font-mono text-[8px] leading-relaxed text-white/80 shadow-xl">
+        <span style={{ color: c }}>POST</span> /giftcards
+        <br />
+        {"{ brand: AMZN,"}
+        <br />
+        {"  qty: 3 }"}
+        <motion.span className="ml-0.5 inline-block h-2.5 w-1 bg-white align-middle" animate={{ opacity: [1, 0] }} transition={{ duration: 0.8, repeat: Infinity }} />
+      </div>
+      {[0, 1, 2].map((k) => (
+        <motion.div key={k} className="absolute right-4 h-[30px] w-[112px] rounded-lg bg-white px-2 py-1 shadow-lg" style={{ top: 14 + k * 38 }} animate={{ x: [-60, 0, 0, 0], opacity: [0, 1, 1, 0] }} transition={{ duration: 3.6, repeat: Infinity, delay: k * 0.35, times: [0, 0.15, 0.85, 1] }}>
+          <p className="text-[7.5px] font-bold" style={{ color: shade(c, 0.5) }}>AMAZON ₹500</p>
+          <p className="font-mono text-[9px] font-bold text-[#0B0F0E]">{["7F2K-9QX4", "M3ZP-11AB", "K8WD-62LT"][k]}</p>
+        </motion.div>
+      ))}
+    </Canvas>
+  );
+}
+
+/* Travel API - one globe, six kinds of travel orbiting it */
+function SceneTravelOrbit({ c }: { c: string }) {
+  const icons = [Plane, BusFront, TrainFront, BedDouble, Palmtree, Ticket];
+  return (
+    <Canvas>
+      <div className="absolute left-1/2 top-1/2 h-[104px] w-[210px] -translate-x-1/2 -translate-y-1/2 rounded-[50%] border border-dashed border-white/60" />
+      {icons.map((I, i) => (
+        <motion.span
+          key={i}
+          className="absolute -ml-3.5 -mt-3.5 grid h-7 w-7 place-items-center rounded-full bg-white shadow-lg"
+          animate={orbit(i, icons.length, 105, 52, 130, 72)}
+          transition={{ duration: 16, repeat: Infinity, ease: "linear" }}
+        >
+          <I className="h-3.5 w-3.5 text-[#0B0F0E]" />
+        </motion.span>
+      ))}
+      <div className="absolute inset-0 grid place-items-center">
+        <motion.span className="grid h-14 w-14 place-items-center rounded-full shadow-xl" style={{ background: `radial-gradient(circle at 35% 30%, ${shade(c, 1.3)}, ${shade(c, 0.6)})` }} animate={{ rotate: 360 }} transition={{ duration: 20, repeat: Infinity, ease: "linear" }}>
+          <Globe className="h-7 w-7 text-white" />
+        </motion.span>
+      </div>
+    </Canvas>
+  );
+}
+
+/* Flights API - a boarding pass with the seat being assigned */
+function SceneBoarding({ c }: { c: string }) {
+  return (
+    <Canvas>
+      <div className="absolute inset-0 grid place-items-center">
+      <motion.div className="flex h-[92px] w-[210px] overflow-hidden rounded-2xl bg-white shadow-2xl" animate={{ rotate: [-3, 2, -3] }} transition={loop(5)}>
+        <div className="flex-1 p-3">
+          <p className="text-[8px] font-bold tracking-[0.16em] text-[#0B0F0E]/45">BOARDING PASS</p>
+          <div className="mt-1.5 flex items-center justify-between">
+            <span className="text-[17px] font-extrabold text-[#0B0F0E]">DEL</span>
+            <div className="relative mx-2 h-px flex-1 border-t border-dashed border-black/25">
+              <motion.span className="absolute -top-2" animate={{ left: ["0%", "80%"] }} transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}>
+                <Plane className="h-4 w-4" style={{ color: shade(c, 0.5) }} />
+              </motion.span>
+            </div>
+            <span className="text-[17px] font-extrabold text-[#0B0F0E]">BOM</span>
+          </div>
+          <div className="mt-2 flex gap-4 text-[8px] text-[#0B0F0E]/50">
+            <span>
+              GATE <b className="block text-[11px] text-[#0B0F0E]">22B</b>
+            </span>
+            <span>
+              SEAT
+              <span className="relative block h-[14px] overflow-hidden">
+                <motion.span className="block text-[11px] font-bold text-[#0B0F0E]" animate={{ y: [0, 0, -14, -14, -28] }} transition={loop(3, [0, 0.3, 0.4, 0.8, 0.9])}>
+                  <span className="block h-[14px]">--</span>
+                  <span className="block h-[14px]">14A</span>
+                  <span className="block h-[14px]">14A</span>
+                </motion.span>
+              </span>
+            </span>
+            <span>
+              TIME <b className="block text-[11px] text-[#0B0F0E]">06:40</b>
+            </span>
+          </div>
+        </div>
+        <div className="flex w-10 flex-col justify-center gap-[3px] border-l-2 border-dashed border-black/15 px-2" style={{ background: `${c}33` }}>
+          {Array.from({ length: 10 }).map((_, i) => (
+            <span key={i} className="h-[2px] rounded bg-[#0B0F0E]" style={{ width: `${50 + ((i * 37) % 50)}%` }} />
+          ))}
+        </div>
+      </motion.div>
+      </div>
+    </Canvas>
+  );
+}
+
+/* Merchandise API - a truck delivers the order to the door */
+function SceneDelivery({ c }: { c: string }) {
+  return (
+    <Canvas>
+      <div className="absolute inset-x-3 bottom-7 h-[3px] rounded" style={{ background: "repeating-linear-gradient(90deg, rgba(255,255,255,0.7) 0 10px, transparent 10px 18px)" }} />
+      <div className="absolute bottom-9 right-5 grid h-14 w-14 place-items-center rounded-xl bg-white shadow-lg">
+        <Home className="h-7 w-7 text-[#0B0F0E]" />
+      </div>
+      <motion.div className="absolute bottom-8" animate={{ left: [6, 150, 150, 6] }} transition={loop(4, [0, 0.45, 0.8, 1])}>
+        <div className="grid h-11 w-16 place-items-center rounded-lg shadow-lg" style={{ background: c }}>
+          <Truck className="h-6 w-6 text-[#0B0F0E]" />
+        </div>
+      </motion.div>
+      <motion.div className="absolute bottom-[86px] right-[30px]" animate={{ opacity: [0, 0, 1, 1, 0], y: [-6, -6, 0, 0, -6] }} transition={loop(4, [0, 0.45, 0.52, 0.8, 0.9])}>
+        <span className={CHIP}>
+          <Package className="h-3 w-3" /> Delivered <Check className="h-3 w-3 text-[#16a34a]" />
+        </span>
+      </motion.div>
+    </Canvas>
+  );
+}
+
+/* BBPS API - every utility flows into one hub and gets paid */
+function SceneUtility({ c }: { c: string }) {
+  const items = [
+    { I: Zap, x: 20, y: 20 },
+    { I: Droplets, x: 20, y: 96 },
+    { I: Flame, x: 212, y: 20 },
+    { I: Wifi, x: 212, y: 96 },
+  ];
+  return (
+    <Canvas>
+      <svg className="absolute inset-0" viewBox="0 0 260 144">
+        {items.map((it, i) => (
+          <g key={i}>
+            <path d={`M${it.x + 14} ${it.y + 14} L130 72`} stroke="rgba(255,255,255,0.5)" strokeDasharray="3 4" />
+            <motion.circle r="3" fill={c} animate={{ cx: [it.x + 14, 130], cy: [it.y + 14, 72] }} transition={{ duration: 1.6, repeat: Infinity, delay: i * 0.4, ease: "easeIn" }} />
+          </g>
+        ))}
+      </svg>
+      {items.map(({ I, x, y }, i) => (
+        <span key={i} className="absolute grid h-7 w-7 place-items-center rounded-lg bg-white shadow-lg" style={{ left: x, top: y }}>
+          <I className="h-3.5 w-3.5 text-[#0B0F0E]" />
+        </span>
+      ))}
+      <div className="absolute inset-0 grid place-items-center">
+        <motion.div className="grid h-14 w-14 place-items-center rounded-2xl bg-[#0B0F0E] text-[10px] font-extrabold text-white shadow-xl" animate={{ scale: [1, 1.06, 1] }} transition={loop(1.6)}>
+          BBPS
+        </motion.div>
+      </div>
+      <div className="absolute inset-x-0 bottom-1 flex justify-center">
+        <motion.span className={CHIP} animate={{ opacity: [0.6, 1, 0.6] }} transition={loop(1.6)}>
+          <Check className="h-3 w-3 text-[#16a34a]" /> 4 bills paid
+        </motion.span>
+      </div>
+    </Canvas>
+  );
+}
+
+/* FSA - geo-tagged check-in at the outlet with a selfie */
+function SceneCheckin({ c }: { c: string }) {
+  return (
+    <Canvas>
+      <div className="absolute inset-3 rounded-2xl" style={{ background: `repeating-linear-gradient(0deg, rgba(255,255,255,0.25) 0 1px, transparent 1px 16px), repeating-linear-gradient(90deg, rgba(255,255,255,0.25) 0 1px, transparent 1px 16px), ${shade(c, 1.15)}` }} />
+      <div className="absolute left-[78px] top-[50px]">
+        <motion.span className="absolute -left-6 -top-6 h-12 w-12 rounded-full border-2" style={{ borderColor: shade(c, 0.5) }} animate={{ scale: [0.5, 1.6], opacity: [0.8, 0] }} transition={{ duration: 1.8, repeat: Infinity }} />
+        <motion.span className="absolute -left-3 -top-8" animate={{ y: [-20, 0, 0], opacity: [0, 1, 1] }} transition={loop(3, [0, 0.2, 1])}>
+          <MapPin className="h-7 w-7 fill-[#ef4444] text-white" />
+        </motion.span>
+      </div>
+      <motion.div className="absolute right-5 top-5 w-[96px] rounded-xl bg-white p-2 shadow-xl" animate={{ opacity: [0, 0, 1, 1, 0], x: [10, 10, 0, 0, 10] }} transition={loop(3, [0, 0.25, 0.35, 0.9, 1])}>
+        <div className="flex items-center gap-1.5">
+          <span className="grid h-7 w-7 place-items-center rounded-full" style={{ background: `${c}55` }}>
+            <Camera className="h-3.5 w-3.5 text-[#0B0F0E]" />
+          </span>
+          <span className="text-[8.5px] font-bold leading-tight text-[#0B0F0E]">
+            Checked in
+            <span className="block font-medium text-[#0B0F0E]/50">10:42 · Store #18</span>
+          </span>
+        </div>
+      </motion.div>
+    </Canvas>
+  );
+}
+
+/* CRM - a lead moves through the pipeline to Won */
+function ScenePipeline({ c }: { c: string }) {
+  const cols = ["Lead", "Demo", "Won"];
+  return (
+    <Canvas>
+      <div className="absolute inset-x-4 top-4 flex gap-2">
+        {cols.map((t) => (
+          <div key={t} className="h-[112px] flex-1 rounded-xl bg-white/80 p-1.5 shadow-md">
+            <p className="text-[8.5px] font-bold text-[#0B0F0E]/60">{t}</p>
+            <span className="mt-1.5 block h-5 rounded-md bg-black/[0.06]" />
+            <span className="mt-1 block h-5 rounded-md bg-black/[0.06]" />
+          </div>
+        ))}
+      </div>
+      <motion.div
+        className="absolute top-[70px] h-7 w-[64px] rounded-lg px-1.5 py-1 text-[8px] font-bold shadow-lg"
+        animate={{ left: [22, 22, 98, 98, 174, 174], background: ["#ffffff", "#ffffff", "#ffffff", "#ffffff", c, c] }}
+        transition={loop(5, [0, 0.2, 0.35, 0.55, 0.7, 1])}
+      >
+        <span className="text-[#0B0F0E]">Acme Corp</span>
+        <span className="block text-[7.5px] font-semibold text-[#0B0F0E]/55">₹4.2L</span>
+      </motion.div>
+    </Canvas>
+  );
+}
+
+/* Target management - the arrow lands in the bullseye */
+function SceneTarget({ c }: { c: string }) {
+  return (
+    <Canvas>
+      <div className="absolute left-[54px] top-1/2 -translate-y-1/2">
+        {[52, 38, 24, 10].map((r, i) => (
+          <span key={r} className="absolute rounded-full" style={{ width: r * 2, height: r * 2, left: -r, top: -r, background: i % 2 ? "#ffffff" : i === 3 ? "#ef4444" : c, boxShadow: i === 0 ? "0 10px 30px rgba(0,0,0,0.25)" : undefined }} />
+        ))}
+        <motion.div className="absolute -top-[2px] h-[4px] w-[86px] origin-left rounded bg-[#0B0F0E]" style={{ left: 0 }} animate={{ x: [160, 0, 0, 160], opacity: [0, 1, 1, 0] }} transition={loop(3, [0, 0.25, 0.85, 1])}>
+          <span className="absolute -right-1 -top-[5px] h-3.5 w-4 bg-[#ef4444]" style={{ clipPath: "polygon(0 50%, 100% 0, 70% 50%, 100% 100%)" }} />
+        </motion.div>
+      </div>
+      <div className="absolute right-5 top-1/2 w-[92px] -translate-y-1/2 rounded-xl bg-white p-2.5 shadow-xl">
+        <p className="text-[8.5px] text-[#0B0F0E]/50">Monthly target</p>
+        <p className="text-[15px] font-extrabold text-[#0B0F0E]">92%</p>
+        <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-black/10">
+          <motion.div className="h-full rounded-full" style={{ background: c }} animate={{ width: ["10%", "92%", "92%", "10%"] }} transition={loop(3, [0, 0.4, 0.9, 1])} />
+        </div>
+      </div>
+    </Canvas>
+  );
+}
+
+/* Scheme & offers - hanging scheme tags swinging */
+function SceneScheme({ c }: { c: string }) {
+  const tags = ["10% off", "Buy 10 get 1", "Slab bonus"];
+  return (
+    <Canvas>
+      <div className="absolute inset-x-4 top-3 h-[2px] rounded bg-white/70" />
+      {tags.map((t, i) => (
+        <motion.div key={t} className="absolute top-3 origin-top" style={{ left: 22 + i * 78 }} animate={{ rotate: [-8, 8, -8] }} transition={loop(2.4, undefined, i * 0.3)}>
+          <span className="mx-auto block h-6 w-px bg-white/80" />
+          <div className="relative flex h-[66px] w-[62px] flex-col items-center justify-center rounded-xl shadow-lg" style={{ background: i === 1 ? c : "#ffffff" }}>
+            <span className="absolute top-1.5 h-2 w-2 rounded-full bg-black/15" />
+            <Percent className="h-4 w-4 text-[#0B0F0E]" />
+            <span className="mt-1 px-1 text-center text-[8.5px] font-extrabold leading-tight text-[#0B0F0E]">{t}</span>
+          </div>
+        </motion.div>
+      ))}
+    </Canvas>
+  );
+}
+
+/* Pricing management - price lists update region by region */
+function ScenePriceTags({ c }: { c: string }) {
+  const rows = [
+    ["North", "₹1,240", "₹1,260"],
+    ["South", "₹1,215", "₹1,230"],
+    ["West", "₹1,250", "₹1,275"],
+  ];
+  return (
+    <Canvas>
+      <div className="absolute left-1/2 top-4 w-[180px] -translate-x-1/2 rounded-xl bg-white p-2.5 shadow-xl">
+        <div className="flex items-center justify-between">
+          <span className="flex items-center gap-1 text-[9px] font-bold text-[#0B0F0E]">
+            <Tag className="h-3 w-3" /> SKU · Paint 20L
+          </span>
+          <span className="flex items-center gap-0.5 rounded px-1 text-[7.5px] font-bold text-[#0B0F0E]" style={{ background: c }}>
+            <Check className="h-2.5 w-2.5" /> Published
+          </span>
+        </div>
+        {rows.map(([r, a, b], i) => (
+          <div key={r} className="mt-1.5 flex items-center justify-between border-t border-black/5 pt-1.5">
+            <span className="text-[9px] text-[#0B0F0E]/60">{r}</span>
+            <span className="relative h-[13px] w-[48px] overflow-hidden text-right">
+              <motion.span className="absolute right-0 top-0 text-[9.5px] font-bold text-[#0B0F0E]" animate={{ y: [0, 0, -13, -13, 0] }} transition={loop(4, [0, 0.3 + i * 0.08, 0.38 + i * 0.08, 0.9, 1])}>
+                <span className="block h-[13px]">{a}</span>
+                <span className="block h-[13px] text-[#16a34a]">{b}</span>
+              </motion.span>
+            </span>
+          </div>
+        ))}
+      </div>
+    </Canvas>
+  );
+}
+
+/* Incentive management - coins stack up as sales come in */
+function SceneCoinStack({ c }: { c: string }) {
+  const stacks = [3, 5, 4, 7];
+  return (
+    <Canvas>
+      <div className="absolute bottom-6 left-8 flex items-end gap-5">
+        {stacks.map((n, s) => (
+          <div key={s} className="relative w-9" style={{ height: n * 9 + 8 }}>
+            {Array.from({ length: n }).map((_, k) => (
+              <motion.span
+                key={k}
+                className="absolute left-0 h-[10px] w-9 rounded-[50%] border-b-[3px]"
+                style={{ bottom: k * 9, background: "radial-gradient(circle at 40% 35%, #ffe08a, #FFC24B 60%, #d99a1e)", borderColor: "#b7791f" }}
+                animate={{ y: [-40, 0, 0], opacity: [0, 1, 1] }}
+                transition={{ duration: 3.2, repeat: Infinity, delay: s * 0.25 + k * 0.12, times: [0, 0.2, 1] }}
+              />
+            ))}
+          </div>
+        ))}
+      </div>
+      <motion.span className={`absolute right-3 top-3 ${CHIP}`} animate={{ scale: [1, 1.06, 1] }} transition={loop(1.6)}>
+        <IndianRupee className="h-3 w-3" style={{ color: shade(c, 0.5) }} /> 12,400 earned
+      </motion.span>
+    </Canvas>
+  );
+}
+
+/* Order management - an order moves from placed to delivered */
+function SceneOrderFlow({ c }: { c: string }) {
+  const steps = ["Placed", "Packed", "Shipped", "Delivered"];
+  return (
+    <Canvas>
+      <div className="absolute left-1/2 top-4 w-[124px] -translate-x-1/2 rounded-xl bg-white px-2.5 py-2 shadow-xl">
+        <p className="text-[8px] text-[#0B0F0E]/50">Order</p>
+        <p className="text-[11px] font-extrabold text-[#0B0F0E]">#OD-2041 · 48 units</p>
+      </div>
+      <div className="absolute inset-x-6 top-[86px] h-[3px] rounded bg-black/15" />
+      <motion.div className="absolute left-6 top-[86px] h-[3px] rounded" style={{ background: c }} animate={{ width: [0, 208, 208, 0] }} transition={loop(4.4, [0, 0.7, 0.92, 1])} />
+      {steps.map((s, i) => (
+        <div key={s} className="absolute top-[78px] flex flex-col items-center" style={{ left: 24 + i * 69 - 9 }}>
+          <motion.span className="grid h-[19px] w-[19px] place-items-center rounded-full border-2 border-white" animate={{ background: ["#ffffff", "#ffffff", c, c, "#ffffff"] }} transition={loop(4.4, [0, i * 0.22, i * 0.22 + 0.04, 0.92, 1])}>
+            <Check className="h-3 w-3 text-[#0B0F0E]" />
+          </motion.span>
+          <span className="mt-1.5 rounded bg-white/90 px-1 text-[8px] font-bold text-[#0B0F0E] shadow">{s}</span>
+        </div>
+      ))}
+    </Canvas>
+  );
+}
+
+/* Inventory - stock drains, low-stock alert, restocked */
+function SceneShelf({ c }: { c: string }) {
+  return (
+    <Canvas>
+      <div className="absolute left-6 top-4 h-[116px] w-[120px] rounded-xl border-[3px] border-white/80 bg-white/20">
+        {[0, 1, 2].map((r) => (
+          <div key={r} className="absolute inset-x-1.5 flex gap-1" style={{ top: 8 + r * 36 }}>
+            {Array.from({ length: 4 }).map((_, k) => (
+              <motion.span
+                key={k}
+                className="h-6 flex-1 rounded"
+                style={{ background: r === 1 ? shade(c, 0.85) : "#d7b98a" }}
+                animate={r === 1 && k > 0 ? { opacity: [1, 1, 0, 0, 1], scale: [1, 1, 0.6, 0.6, 1] } : undefined}
+                transition={r === 1 ? loop(4, [0, 0.15 + k * 0.08, 0.2 + k * 0.08, 0.75, 0.85]) : undefined}
+              />
+            ))}
+            <span className="absolute -bottom-1.5 inset-x-0 h-[3px] rounded bg-white/80" />
+          </div>
+        ))}
+      </div>
+      <motion.span className={`absolute right-4 top-8 ${CHIP}`} animate={{ opacity: [0, 0, 1, 1, 0] }} transition={loop(4, [0, 0.42, 0.48, 0.72, 0.76])}>
+        <span className="h-2 w-2 rounded-full bg-[#ef4444]" /> Low stock · SKU 204
+      </motion.span>
+      <motion.span className={`absolute bottom-8 right-4 ${CHIP}`} animate={{ opacity: [0, 0, 1, 1, 0] }} transition={loop(4, [0, 0.76, 0.82, 0.95, 1])}>
+        <Check className="h-3 w-3 text-[#16a34a]" /> Restocked
+      </motion.span>
+    </Canvas>
+  );
+}
+
+/* PIM - a product record fills in and goes out to every channel */
+function SceneProductCard({ c }: { c: string }) {
+  const fields = ["SKU", "HSN", "MRP", "Images"];
+  return (
+    <Canvas>
+      <div className="absolute left-5 top-3 flex h-[122px] w-[132px] flex-col rounded-xl bg-white p-2.5 shadow-xl">
+        <div className="grid h-9 place-items-center rounded-lg" style={{ background: `${c}40` }}>
+          <ImageIcon className="h-4 w-4" style={{ color: shade(c, 0.45) }} />
+        </div>
+        {fields.map((f, i) => (
+          <div key={f} className="mt-1.5 flex items-center gap-1.5">
+            <span className="w-9 text-[8px] font-semibold text-[#0B0F0E]/55">{f}</span>
+            <motion.span className="h-1.5 rounded bg-black/15" animate={{ width: [0, 52, 52, 0] }} transition={loop(4, [0, 0.12 + i * 0.12, 0.9, 1])} />
+            <motion.span animate={{ opacity: [0, 0, 1, 1, 0] }} transition={loop(4, [0, 0.12 + i * 0.12, 0.16 + i * 0.12, 0.9, 1])}>
+              <Check className="h-3 w-3 text-[#16a34a]" />
+            </motion.span>
+          </div>
+        ))}
+      </div>
+      <div className="absolute right-4 top-4 flex flex-col gap-2">
+        {["Website", "Dealer app", "Marketplace"].map((t, i) => (
+          <motion.span key={t} className={CHIP} animate={{ opacity: [0, 0, 1, 1, 0], x: [10, 10, 0, 0, 10] }} transition={loop(4, [0, 0.6 + i * 0.06, 0.66 + i * 0.06, 0.92, 1])}>
+            {t}
+          </motion.span>
+        ))}
+      </div>
+    </Canvas>
+  );
+}
+
+/* ERP - finance, purchase and sales turning together */
+function SceneGears({ c }: { c: string }) {
+  const gears = [
+    { x: 50, y: 58, s: 64, d: 1, label: "Finance", col: c },
+    { x: 118, y: 34, s: 48, d: -1, label: "Purchase", col: shade(c, 0.55) },
+    { x: 150, y: 80, s: 56, d: 1, label: "Sales", col: shade(c, 0.78) },
+  ];
+  return (
+    <Canvas>
+      {gears.map((g) => (
+        <div key={g.label} className="absolute" style={{ left: g.x, top: g.y }}>
+          <motion.span className="block" animate={{ rotate: 360 * g.d }} transition={{ duration: 6, repeat: Infinity, ease: "linear" }}>
+            <Cog style={{ width: g.s, height: g.s, color: g.col }} strokeWidth={2.2} />
+          </motion.span>
+          <span className="absolute left-1/2 top-full mt-0.5 -translate-x-1/2 whitespace-nowrap rounded bg-white/90 px-1 text-[8.5px] font-bold text-[#0B0F0E] shadow">{g.label}</span>
+        </div>
+      ))}
+    </Canvas>
+  );
+}
+
+/* Employee rewards - a spot-award medal swings in */
+function SceneMedal({ c }: { c: string }) {
+  return (
+    <Canvas>
+      <motion.div className="absolute left-1/2 top-0 origin-top" style={{ marginLeft: -30 }} animate={{ rotate: [-10, 10, -10] }} transition={loop(2.8)}>
+        <div className="flex justify-center gap-1">
+          <span className="block h-12 w-5 -skew-x-12" style={{ background: c }} />
+          <span className="block h-12 w-5 skew-x-12" style={{ background: shade(c, 0.7) }} />
+        </div>
+        <div className="-mt-2 grid h-[60px] w-[60px] place-items-center rounded-full shadow-xl" style={{ background: "radial-gradient(circle at 35% 30%, #fff1b8, #FFC24B 55%, #c98a12)" }}>
+          <Award className="h-7 w-7 text-[#7a4b00]" />
+        </div>
+      </motion.div>
+      {[[40, 40], [210, 30], [196, 100], [56, 104]].map(([x, y], i) => (
+        <motion.span key={i} className="absolute" style={{ left: x, top: y }} animate={{ scale: [0, 1, 0], rotate: [0, 90] }} transition={loop(1.8, undefined, i * 0.4)}>
+          <Sparkles className="h-4 w-4 text-white" />
+        </motion.span>
+      ))}
+      <span className={`absolute bottom-2 left-1/2 -translate-x-1/2 ${CHIP}`}>Spot award · Priya</span>
+    </Canvas>
+  );
+}
+
+/* Payroll - payslip adds up and salary is credited */
+function ScenePayslip({ c }: { c: string }) {
+  const rows = [
+    ["Basic", "42,000"],
+    ["HRA", "16,800"],
+    ["Incentive", "6,200"],
+  ];
+  return (
+    <Canvas>
+      <div className="absolute left-6 top-3 w-[128px] rounded-xl bg-white p-2.5 shadow-xl">
+        <p className="text-[8.5px] font-extrabold tracking-[0.14em] text-[#0B0F0E]/60">PAYSLIP · NOV</p>
+        {rows.map(([k, v], i) => (
+          <motion.div key={k} className="mt-1.5 flex justify-between text-[9px]" animate={{ opacity: [0.2, 1, 1, 0.2] }} transition={loop(4, [0, 0.12 + i * 0.1, 0.9, 1])}>
+            <span className="text-[#0B0F0E]/55">{k}</span>
+            <span className="font-bold text-[#0B0F0E]">₹{v}</span>
+          </motion.div>
+        ))}
+        <div className="mt-2 flex justify-between border-t border-dashed border-black/15 pt-1.5 text-[10px] font-extrabold text-[#0B0F0E]">
+          <span>Net pay</span>
+          <span>₹65,000</span>
+        </div>
+      </div>
+      <motion.div className="absolute right-4 top-1/2 -translate-y-1/2 rounded-xl p-2.5 shadow-xl" style={{ background: c }} animate={{ x: [-30, 0, 0, -30], opacity: [0, 1, 1, 0] }} transition={loop(4, [0, 0.5, 0.9, 1])}>
+        <Banknote className="h-5 w-5 text-[#0B0F0E]" />
+        <p className="mt-1 text-[9px] font-extrabold text-[#0B0F0E]">Credited</p>
+        <p className="text-[8px] font-semibold text-[#0B0F0E]/70">HDFC ••21</p>
+      </motion.div>
+    </Canvas>
+  );
+}
+
+/* Custom mobile & web apps - laptop, tablet and phone built together */
+function SceneDevices({ c }: { c: string }) {
+  const Screen = ({ k }: { k: number }) => (
+    <div className="flex h-full flex-col gap-1 p-1.5">
+      <motion.span className="h-2 rounded" style={{ background: c }} animate={{ width: ["30%", "70%", "30%"] }} transition={loop(3, undefined, k * 0.3)} />
+      <span className="h-1.5 w-3/4 rounded bg-black/10" />
+      <div className="mt-auto grid grid-cols-3 gap-1">
+        {[0, 1, 2].map((i) => (
+          <motion.span key={i} className="h-3 rounded" style={{ background: `${c}66` }} animate={{ opacity: [0.4, 1, 0.4] }} transition={loop(2, undefined, i * 0.25 + k * 0.2)} />
+        ))}
+      </div>
+    </div>
+  );
+  return (
+    <Canvas>
+      <div className="absolute left-6 top-5">
+        <div className="h-[78px] w-[124px] overflow-hidden rounded-t-lg border-[3px] border-[#0B0F0E] bg-white">
+          <Screen k={0} />
+        </div>
+        <div className="-ml-3 h-2 w-[148px] rounded-b-lg bg-[#2b3530]" />
+      </div>
+      <motion.div className="absolute right-[52px] top-[38px] h-[74px] w-[56px] overflow-hidden rounded-lg border-[3px] border-[#0B0F0E] bg-white shadow-xl" animate={{ y: [0, -4, 0] }} transition={loop(3)}>
+        <Screen k={1} />
+      </motion.div>
+      <motion.div className="absolute right-4 top-[56px] h-[66px] w-[34px] overflow-hidden rounded-[9px] border-[3px] border-[#0B0F0E] bg-white shadow-xl" animate={{ y: [0, -5, 0] }} transition={loop(3, undefined, 0.4)}>
+        <Screen k={2} />
+      </motion.div>
+    </Canvas>
+  );
+}
+
+/* UPI rewards - an SMS claim link, one tap, money in the bank */
+function SceneClaimLink({ c }: { c: string }) {
+  return (
+    <Canvas>
+      <div className="absolute left-10 top-2 h-[128px] w-[72px] rounded-[16px] border-[3px] border-[#0B0F0E] bg-white p-1.5">
+        <div className="mx-auto h-1 w-6 rounded bg-[#0B0F0E]" />
+        <motion.div className="mt-3 rounded-lg rounded-tl-none bg-[#f1f5f9] p-1.5" animate={{ opacity: [0, 1, 1, 1], y: [8, 0, 0, 0] }} transition={loop(4, [0, 0.12, 0.9, 1])}>
+          <p className="text-[7px] leading-tight text-[#0B0F0E]">You won ₹100! Claim:</p>
+          <p className="text-[7px] font-bold text-[#2563eb] underline">bt.link/x7Q</p>
+        </motion.div>
+        <motion.div className="mt-2 grid h-9 place-items-center rounded-lg" style={{ background: c }} animate={{ opacity: [0, 0, 1, 1, 0] }} transition={loop(4, [0, 0.4, 0.48, 0.9, 1])}>
+          <span className="flex items-center gap-1 text-[8px] font-extrabold text-[#0B0F0E]">
+            <Check className="h-3 w-3" /> ₹100 sent
+          </span>
+        </motion.div>
+      </div>
+      <motion.span className="absolute left-[84px] top-[52px] h-5 w-5 rounded-full border-2 border-[#0B0F0E] bg-white/70" animate={{ scale: [1, 1, 0.7, 1, 1], opacity: [0, 0, 1, 0, 0] }} transition={loop(4, [0, 0.28, 0.34, 0.42, 1])} />
+      <motion.div className="absolute right-6 top-1/2 -translate-y-1/2 rounded-xl bg-white p-2.5 shadow-xl" animate={{ x: [-20, -20, 0, 0, -20], opacity: [0, 0, 1, 1, 0] }} transition={loop(4, [0, 0.5, 0.6, 0.9, 1])}>
+        <Landmark className="h-5 w-5 text-[#0B0F0E]" />
+        <p className="mt-1 text-[9px] font-extrabold text-[#0B0F0E]">Bank account</p>
+        <p className="text-[8px] font-semibold text-[#16a34a]">+ ₹100 via UPI</p>
+      </motion.div>
+    </Canvas>
+  );
+}
+
+/* Payouts - a bulk batch goes out from your own current account */
+function ScenePayoutBatch({ c }: { c: string }) {
+  const rows = [
+    ["Sharma Traders", "₹48,200", "IMPS"],
+    ["Priya S.", "₹62,500", "NEFT"],
+    ["Anil (Mechanic)", "₹350", "UPI"],
+  ];
+  return (
+    <Canvas>
+      <div className="absolute left-3 top-1/2 grid h-[70px] w-[58px] -translate-y-1/2 place-items-center rounded-xl bg-[#0B0F0E] text-center shadow-xl">
+        <Landmark className="h-5 w-5 text-white" />
+        <span className="-mt-2 px-1 text-[7px] font-semibold leading-tight text-white/70">Your current account</span>
+      </div>
+      <svg className="absolute inset-0" viewBox="0 0 260 144">
+        {[34, 72, 110].map((y, i) => (
+          <g key={y}>
+            <path d={`M62 72 C 80 72, 80 ${y}, 96 ${y}`} stroke="rgba(255,255,255,0.45)" strokeDasharray="3 4" fill="none" />
+            <motion.circle r="3" fill={c} animate={{ cx: [62, 96], cy: [72, y], opacity: [1, 0] }} transition={{ duration: 1.2, repeat: Infinity, delay: i * 0.5, ease: "easeIn" }} />
+          </g>
+        ))}
+      </svg>
+      <div className="absolute right-3 top-2 w-[156px] space-y-1.5">
+        {rows.map(([n, a, m], i) => (
+          <div key={n} className="flex items-center gap-1.5 rounded-lg bg-white px-2 py-1.5 shadow-md">
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-[8.5px] font-bold text-[#0B0F0E]">{n}</span>
+              <span className="block text-[7.5px] text-[#0B0F0E]/50">{m}</span>
+            </span>
+            <span className="text-[9px] font-extrabold text-[#0B0F0E]">{a}</span>
+            <motion.span className="grid h-4 w-4 place-items-center rounded-full bg-[#22c55e]" animate={{ scale: [0, 0, 1, 1, 0] }} transition={loop(3.6, [0, 0.15 + i * 0.18, 0.22 + i * 0.18, 0.92, 1])}>
+              <Check className="h-2.5 w-2.5 text-white" strokeWidth={3} />
+            </motion.span>
+          </div>
+        ))}
+        <div className="flex justify-end">
+          <span className="rounded-full px-2 py-0.5 text-[8.5px] font-extrabold text-[#0B0F0E]" style={{ background: c }}>1,200 / 1,200 paid</span>
+        </div>
+      </div>
+    </Canvas>
+  );
+}
+
 type SceneFn = (c: string) => ReactNode;
 
 const BY_SLUG: Record<string, SceneFn> = {
   // loyalty
   "channel-loyalty": (c) => <SceneNetwork c={c} />,
-  loyaltyx: (c) => <SceneTiers c={c} />,
-  "dealer-loyalty": (c) => <SceneTiers c={c} icon="trophy" />,
-  "retailer-loyalty": (c) => <SceneQr c={c} />,
-  "influencer-loyalty": (c) => <SceneNetwork c={c} center={<Star className="h-5 w-5" />} />,
+  loyaltyx: (c) => <SceneAIPick c={c} />,
+  "dealer-loyalty": (c) => <SceneLeaderboard c={c} />,
+  "retailer-loyalty": (c) => <SceneScanEarn c={c} />,
+  "influencer-loyalty": (c) => <SceneInfluencer c={c} />,
   "customer-loyalty": (c) => <SceneTiers c={c} />,
   // rewards
-  "reward-store": (c) => <SceneGift c={c} cards />,
-  rewardx: (c) => <SceneGift c={c} />,
-  "upi-rewards": (c) => <SceneTransfer c={c} />,
-  "self-serve-portal": (c) => <SceneGift c={c} cards />,
+  "reward-store": (c) => <SceneStore c={c} />,
+  rewardx: (c) => <SceneEnvelope c={c} />,
+  "upi-rewards": (c) => <SceneClaimLink c={c} />,
+  "self-serve-portal": (c) => <SceneBulkOrder c={c} />,
   "qr-cashtoken": (c) => <SceneQr c={c} />,
   "siripay-reward-card": (c) => <SceneCard c={c} label="REWARD+" />,
-  "card-issuance": (c) => <SceneCard c={c} label="PREPAID" />,
+  "card-issuance": (c) => <SceneCardPress c={c} />,
   // payments
-  payouts: (c) => <SceneTransfer c={c} to="people" />,
+  payouts: (c) => <ScenePayoutBatch c={c} />,
   "payment-gateway": (c) => <SceneShield c={c} />,
-  "bill-payments": (c) => <ScenePhone c={c} tiles={[Receipt, Zap, Building2, ShieldCheck, Smartphone, IndianRupee]} />,
-  recharge: (c) => <ScenePhone c={c} tiles={[Smartphone, Wifi, Zap, Receipt, Star, IndianRupee]} />,
+  "bill-payments": (c) => <SceneBill c={c} />,
+  recharge: (c) => <SceneSignal c={c} />,
   // apis
-  "gift-card-api": (c) => <SceneGift c={c} cards />,
-  "travel-api": (c) => <ScenePlane c={c} />,
-  "flights-api": (c) => <ScenePlane c={c} />,
+  "gift-card-api": (c) => <SceneVoucherAPI c={c} />,
+  "travel-api": (c) => <SceneTravelOrbit c={c} />,
+  "flights-api": (c) => <SceneBoarding c={c} />,
   "bus-api": (c) => <SceneBus c={c} />,
   "train-api": (c) => <SceneTrain c={c} />,
   "hotels-api": (c) => <SceneHotel c={c} />,
   "holiday-packages-api": (c) => <SceneHoliday c={c} />,
   "experiences-api": (c) => <SceneExperience c={c} />,
   "gold-silver-api": () => <SceneGold />,
-  "merchandise-api": (c) => <SceneBoxes c={c} />,
-  "bbps-api": (c) => <SceneCode c={c} />,
+  "merchandise-api": (c) => <SceneDelivery c={c} />,
+  "bbps-api": (c) => <SceneUtility c={c} />,
   "verification-apis": (c) => <SceneVerify c={c} />,
   // build
   "fintech-app": (c) => <ScenePhone c={c} />,
-  "custom-app": (c) => <ScenePhone c={c} tiles={[Smartphone, Star, Gift, Zap, Receipt, Plane]} />,
+  "custom-app": (c) => <SceneDevices c={c} />,
   "custom-software": (c) => <SceneCode c={c} />,
   // business software
-  fsa: (c) => <SceneRoute c={c} />,
-  crm: (c) => <SceneChart c={c} />,
-  erp: (c) => <SceneChart c={c} />,
+  fsa: (c) => <SceneCheckin c={c} />,
+  crm: (c) => <ScenePipeline c={c} />,
+  erp: (c) => <SceneGears c={c} />,
   // management suite
   "warehouse-management": (c) => <SceneBoxes c={c} />,
   "sales-force-automation": (c) => <SceneRoute c={c} />,
-  "order-management": (c) => <SceneBoxes c={c} />,
-  "product-information-management": (c) => <SceneCode c={c} />,
-  "inventory-management": (c) => <SceneBoxes c={c} />,
-  "target-management": (c) => <SceneTiers c={c} icon="trophy" />,
-  "scheme-and-offers": (c) => <SceneGift c={c} />,
-  "pricing-management": (c) => <SceneChart c={c} />,
-  "incentive-management": (c) => <SceneTiers c={c} icon="trophy" />,
+  "order-management": (c) => <SceneOrderFlow c={c} />,
+  "product-information-management": (c) => <SceneProductCard c={c} />,
+  "inventory-management": (c) => <SceneShelf c={c} />,
+  "target-management": (c) => <SceneTarget c={c} />,
+  "scheme-and-offers": (c) => <SceneScheme c={c} />,
+  "pricing-management": (c) => <ScenePriceTags c={c} />,
+  "incentive-management": (c) => <SceneCoinStack c={c} />,
   // hr
   hrms: (c) => <SceneCelebrate c={c} />,
-  "employee-rewards": (c) => <SceneGift c={c} />,
-  payroll: (c) => <SceneTransfer c={c} to="people" />,
+  "employee-rewards": (c) => <SceneMedal c={c} />,
+  payroll: (c) => <ScenePayslip c={c} />,
   // gifting
   "corporate-gifting": (c) => <SceneGift c={c} />,
-  "festive-gifting": (c) => <SceneGift c={c} />,
-  supergift: (c) => <SceneCard c={c} label="SUPERGIFT" chip={false} />,
+  "festive-gifting": (c) => <SceneFestive c={c} />,
+  supergift: (c) => <SceneMultiBrand c={c} />,
   "vehicle-rewards": (c) => <ScenePodium c={c} />,
 };
 

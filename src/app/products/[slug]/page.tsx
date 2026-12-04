@@ -121,10 +121,10 @@ export default function ProductPage() {
                 </Magnetic>
                 <Magnetic>
                   <a
-                    href="/pricing"
+                    href="/contact"
                     className="rounded-full border border-line/20 px-7 py-4 font-display text-base font-semibold text-fg transition hover:border-acc/60 hover:bg-line/5"
                   >
-                    See pricing
+                    Talk to sales
                   </a>
                 </Magnetic>
               </motion.div>

@@ -210,7 +210,7 @@ const additionalDocs: Document[] = [
       "Specific fee schedules and commercial commitments are not confirmed by the information in this assistant."
     ],
     keywords: ["cost", "price", "free", "charge", "fee", "discount", "budget", "subscription", "quote", "commercial"],
-    source: "/pricing", href: "/pricing"
+    source: "/demo", href: "/demo"
   },
   {
     name: "Industries and Business Use Cases",
