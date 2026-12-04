@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
+  Check,
   Banknote,
   Bike,
   BookOpen,
@@ -30,7 +31,7 @@ import {
   Workflow,
   type LucideIcon,
 } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { CATEGORIES, offeringHref } from "@/data/portfolio";
 import { EASE, cn } from "../ui";
 import { col } from "../shared";
@@ -86,7 +87,7 @@ function RowGrid({
           </span>
           <span className="min-w-0">
             <span className="flex items-center gap-1.5 text-[15px] font-semibold leading-tight text-fg">
-              <span className="truncate">{r.label}</span>
+              <span className={r.desc ? "truncate" : "leading-snug"}>{r.label}</span>
               {r.tag && <span className="shrink-0 rounded-md bg-volt px-1.5 py-px text-[9px] font-bold uppercase text-coal">{r.tag}</span>}
               {r.external && <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-fg/50" />}
             </span>
@@ -136,48 +137,64 @@ function Preview({ catSlug, slug, onNavigate }: { catSlug: string; slug: string;
     <AnimatePresence mode="wait">
       <motion.div
         key={cat.slug + o.slug}
-        initial={{ opacity: 0, y: 12 }}
+        initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -8 }}
-        transition={{ duration: 0.25, ease: EASE }}
+        exit={{ opacity: 0, y: -10 }}
+        transition={{ duration: 0.28, ease: EASE }}
         className="flex h-full flex-col"
       >
-        {/* mini visual */}
-        <div
-          className="relative h-40 overflow-hidden rounded-2xl border border-line/10 bg-[#F7F6F1]"
-        >
+        {/* top half: 3D animation */}
+        <div className="relative min-h-[210px] flex-1 overflow-hidden rounded-2xl border border-line/10 bg-[#F7F6F1]">
           <Scene3D slug={o.slug} tone={cat.tone} />
           {o.poweredBy && o.poweredBy !== o.name && (
-            <span className="absolute bottom-2 left-2 rounded-full bg-raise/90 px-2 py-0.5 text-[10px] font-semibold text-fg/70">
-              {o.poweredBy}
+            <span className="absolute bottom-2.5 left-2.5 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-semibold text-[#0B0F0E]/70 shadow-sm">
+              Powered by {o.poweredBy}
             </span>
+          )}
+          {o.tag && (
+            <span className="absolute right-2.5 top-2.5 rounded-full bg-volt px-2.5 py-1 text-[10px] font-bold uppercase text-coal">{o.tag}</span>
           )}
         </div>
 
-        <p className="mt-5 text-xl font-bold leading-tight text-fg">{o.name}</p>
-        <p className="mt-2 text-sm font-medium leading-snug text-fg/75">{o.headline}</p>
-        <ul className="mt-4 space-y-2">
-          {o.features.slice(0, 3).map((f, i) => (
-            <motion.li
-              key={f.title}
-              initial={{ opacity: 0, x: -6 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.08 + i * 0.06 }}
-              className="flex gap-2 text-[13px] leading-snug text-fg/65"
+        {/* bottom half: what it does */}
+        <div className="flex flex-1 flex-col pt-4">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: col(cat.tone) }}>
+            {cat.name}
+          </p>
+          <p className="mt-1 text-xl font-bold leading-tight text-fg">{o.name}</p>
+          <p className="mt-1.5 text-[13px] leading-snug text-fg/65">{o.headline}</p>
+          <ul className="mt-3 space-y-2">
+            {o.features.slice(0, 4).map((f, i) => (
+              <motion.li
+                key={f.title}
+                initial={{ opacity: 0, x: -8 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.1 + i * 0.06 }}
+                className="flex gap-2.5"
+              >
+                <span className="mt-[3px] grid h-4 w-4 shrink-0 place-items-center rounded-full" style={{ background: col(cat.tone, 0.18), color: col(cat.tone) }}>
+                  <Check className="h-2.5 w-2.5" strokeWidth={3} />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-[13px] font-semibold leading-tight text-fg">{f.title}</span>
+                  <span className="block text-[12px] leading-snug text-fg/55">{f.desc}</span>
+                </span>
+              </motion.li>
+            ))}
+          </ul>
+          <div className="mt-auto flex items-center gap-2 pt-4">
+            <a
+              href={offeringHref(cat.slug, o.slug)}
+              onClick={onNavigate}
+              className="group inline-flex items-center gap-1.5 rounded-full bg-volt px-4 py-2 text-xs font-bold text-coal transition hover:bg-coal hover:text-paper"
             >
-              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: col(cat.tone) }} />
-              {f.title}
-            </motion.li>
-          ))}
-        </ul>
-        <a
-          href={offeringHref(cat.slug, o.slug)}
-          onClick={onNavigate}
-          className="group mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-bold"
-          style={{ color: col(cat.tone) }}
-        >
-          Explore {o.name} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-        </a>
+              Explore {o.name} <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+            </a>
+            <a href="/demo" onClick={onNavigate} className="rounded-full border border-line/15 px-4 py-2 text-xs font-semibold text-fg/75 transition hover:border-line/30 hover:text-fg">
+              Book demo
+            </a>
+          </div>
+        </div>
       </motion.div>
     </AnimatePresence>
   );
@@ -186,23 +203,36 @@ function Preview({ catSlug, slug, onNavigate }: { catSlug: string; slug: string;
 function ProductsPanel({ onNavigate }: { onNavigate: () => void }) {
   const [hover, setHover] = useState(0);
   const cat = CATEGORIES[hover];
-  const [focus, setFocus] = useState<string>(cat.offerings[0].slug);
+  // preview opens only while a product / use case (or the preview itself) is hovered
+  const [focus, setFocus] = useState<string | null>(null);
+  const hideTimer = useRef<number | null>(null);
+  const keep = () => {
+    if (hideTimer.current) window.clearTimeout(hideTimer.current);
+    hideTimer.current = null;
+  };
+  const hideSoon = () => {
+    keep();
+    hideTimer.current = window.setTimeout(() => setFocus(null), 260);
+  };
 
   const pickCat = (i: number) => {
     setHover(i);
-    setFocus(CATEGORIES[i].offerings[0].slug);
+    keep();
+    setFocus(null);
   };
-  // hovering a use case or product updates the preview
   const onRowHover = (href: string) => {
     const slug = href.split("/").pop();
-    if (slug && cat.offerings.some((o) => o.slug === slug)) setFocus(slug);
+    if (slug && cat.offerings.some((o) => o.slug === slug)) {
+      keep();
+      setFocus(slug);
+    }
   };
-  const activeHref = offeringHref(cat.slug, focus);
+  const open = focus !== null;
 
   return (
-    <Panel className="grid w-[min(1220px,96vw)] grid-cols-[230px_1fr_300px]">
+    <Panel className="flex">
       {/* left rail, grouped like Juspay's "For merchants" */}
-      <div className="border-r border-line/10 bg-sunken/30 p-2.5">
+      <div className="w-[230px] shrink-0 border-r border-line/10 bg-sunken/30 p-2.5">
         {CATEGORIES.map((c, i) => (
           <div key={c.slug}>
             {(i === 0 || CATEGORIES[i - 1].group !== c.group) && (
@@ -235,8 +265,13 @@ function ProductsPanel({ onNavigate }: { onNavigate: () => void }) {
         ))}
       </div>
 
-      {/* middle: use cases + products */}
-      <div className="max-h-[min(660px,80vh)] overflow-y-auto p-3">
+      {/* middle: use cases + products; narrows a little when the preview opens */}
+      <motion.div
+        className="max-h-[min(680px,80vh)] shrink-0 overflow-y-auto p-3"
+        initial={false}
+        animate={{ width: open ? 600 : 700 }}
+        transition={{ duration: 0.45, ease: EASE }}
+      >
         <AnimatePresence mode="wait">
           <motion.div
             key={cat.slug}
@@ -245,38 +280,49 @@ function ProductsPanel({ onNavigate }: { onNavigate: () => void }) {
             exit={{ opacity: 0, x: -6 }}
             transition={{ duration: 0.2, ease: EASE }}
           >
-            <SectionLabel>Use cases</SectionLabel>
-            <RowGrid
-              onNavigate={onNavigate}
-              onHover={onRowHover}
-              tone={cat.tone}
-              rows={cat.useCases.map((u) => ({ icon: u.icon, label: u.title, href: offeringHref(cat.slug, u.to) }))}
-            />
-            <Divider />
-            <SectionLabel>Products</SectionLabel>
-            <RowGrid
-              onNavigate={onNavigate}
-              onHover={onRowHover}
-              active={activeHref}
-              tone={cat.tone}
-              rows={cat.offerings.map((o) => ({
-                icon: o.icon,
-                label: o.name,
-                desc: o.short,
-                href: offeringHref(cat.slug, o.slug),
-                tag: o.tag === "New" ? "New" : undefined,
-              }))}
-            />
+            <div onMouseLeave={hideSoon}>
+              <SectionLabel>Use cases</SectionLabel>
+              <RowGrid
+                onNavigate={onNavigate}
+                onHover={onRowHover}
+                tone={cat.tone}
+                rows={cat.useCases.map((u) => ({ icon: u.icon, label: u.title, href: offeringHref(cat.slug, u.to) }))}
+              />
+              <Divider />
+              <SectionLabel>Products</SectionLabel>
+              <RowGrid
+                onNavigate={onNavigate}
+                onHover={onRowHover}
+                active={focus ? offeringHref(cat.slug, focus) : undefined}
+                tone={cat.tone}
+                rows={cat.offerings.map((o) => ({
+                  icon: o.icon,
+                  label: o.name,
+                  desc: o.short,
+                  href: offeringHref(cat.slug, o.slug),
+                  tag: o.tag === "New" ? "New" : undefined,
+                }))}
+              />
+            </div>
             <Divider />
             <FooterRow icon={cat.icon} label={`All ${cat.name.toLowerCase()}`} href={`/platform/${cat.slug}`} onNavigate={onNavigate} />
           </motion.div>
         </AnimatePresence>
-      </div>
+      </motion.div>
 
-      {/* right: preview */}
-      <div className="border-l border-line/10 bg-sunken/20 p-5">
-        <Preview catSlug={cat.slug} slug={focus} onNavigate={onNavigate} />
-      </div>
+      {/* right: preview slides in only on hover; the centred panel widens, so the menu shifts left */}
+      <motion.div
+        className="shrink-0 overflow-hidden border-line/10 bg-sunken/20"
+        initial={false}
+        animate={{ width: open ? 400 : 0, borderLeftWidth: open ? 1 : 0 }}
+        transition={{ duration: 0.45, ease: EASE }}
+        onMouseEnter={keep}
+        onMouseLeave={hideSoon}
+      >
+        <div className="h-full w-[400px] p-5">
+          {open && <Preview catSlug={cat.slug} slug={focus} onNavigate={onNavigate} />}
+        </div>
+      </motion.div>
     </Panel>
   );
 }

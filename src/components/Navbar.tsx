@@ -28,7 +28,7 @@ import {
   X,
   Zap,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { EASE, Magnetic, cn } from "./ui";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
@@ -97,7 +97,22 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
-  const [drop, setDrop] = useState<MenuKey | null>(null);
+  const [drop, setDropState] = useState<MenuKey | null>(null);
+  // Menus stay open for a second after the pointer leaves, so there is time
+  // to move down into the panel; re-entering cancels the close.
+  const closeTimer = useRef<number | null>(null);
+  const cancelClose = () => {
+    if (closeTimer.current) window.clearTimeout(closeTimer.current);
+    closeTimer.current = null;
+  };
+  const setDrop = (v: MenuKey | null) => {
+    cancelClose();
+    setDropState(v);
+  };
+  const scheduleClose = () => {
+    cancelClose();
+    closeTimer.current = window.setTimeout(() => setDropState(null), 1000);
+  };
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
   const { scrollY } = useScroll();
 
@@ -154,11 +169,18 @@ export default function Navbar() {
             </a>
 
             {/* Desktop links */}
-            <div className="hidden shrink-0 items-center gap-0.5 xl:flex" onMouseLeave={() => setDrop(null)}>
+            <div className="hidden shrink-0 items-center gap-0.5 xl:flex" onMouseLeave={scheduleClose} onMouseEnter={cancelClose}>
               {LINKS.map((l) => (
                 <div key={l.label} className="relative shrink-0" onMouseEnter={() => setDrop(l.menu ?? null)}>
                   <a
                     href={l.href}
+                    onClick={(e) => {
+                      // items with a menu open/close it on click instead of navigating
+                      if (!l.menu) return;
+                      e.preventDefault();
+                      setDrop(drop === l.menu ? null : l.menu);
+                    }}
+                    aria-expanded={l.menu ? drop === l.menu : undefined}
                     className={cn(
                       "inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition hover:bg-line/10 hover:text-fg",
                       drop === l.menu && l.menu ? "bg-line/10 text-fg" : "text-fg/75"
