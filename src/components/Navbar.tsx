@@ -40,7 +40,6 @@ const LINKS: Array<{ label: string; href: string; menu?: MenuKey }> = [
   { label: "Solutions", href: "/solutions", menu: "solutions" },
   { label: "Developers", href: "/developers/docs", menu: "developers" },
   { label: "Company", href: "/about", menu: "company" },
-  { label: "Pricing", href: "/pricing" },
 ];
 
 const SEARCH_TERMS = [
@@ -321,7 +320,6 @@ export default function Navbar() {
                 { label: "Solutions", href: "/solutions" },
                 { label: "Developers", href: "/developers/docs" },
                 { label: "About", href: "/about" },
-                { label: "Pricing", href: "/pricing" },
                 { label: "Contact", href: "/contact" },
               ].map((l, i) => (
                 <motion.a
