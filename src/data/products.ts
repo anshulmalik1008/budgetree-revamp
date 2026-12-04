@@ -39,9 +39,9 @@ export const PRODUCTS: Product[] = [
     slug: "rewardx",
     name: "RewardX",
     tagline: "Recognize. Reward. Repeat.",
-    desc: "Effortless employee & customer recognition — auto-linked to email or phone, delivered instantly via email or SMS.",
+    desc: "Effortless employee & customer recognition - auto-linked to email or phone, delivered instantly via email or SMS.",
     long: [
-      "RewardX turns every thank-you into a moment that lands. Upload a list or connect your HRMS, pick from 350+ gift cards or UPI cash, and rewards go out in seconds — personalized with your branding.",
+      "RewardX turns every thank-you into a moment that lands. Upload a list or connect your HRMS, pick from 350+ gift cards or UPI cash, and rewards go out in seconds - personalized with your branding.",
       "Managers get one-click spot awards, HR gets automated milestone journeys, and finance gets clean TDS-ready reports. Everyone sees the same live dashboard.",
     ],
     image: "/images/product-rewardx.png",
@@ -53,7 +53,7 @@ export const PRODUCTS: Product[] = [
     features: [
       {
         title: "Auto-linked rewards",
-        desc: "Rewards attach to email or phone — recipients claim with one tap, no account needed.",
+        desc: "Rewards attach to email or phone - recipients claim with one tap, no account needed.",
       },
       {
         title: "Smart redemption",
@@ -65,7 +65,7 @@ export const PRODUCTS: Product[] = [
       },
       {
         title: "Milestone journeys",
-        desc: "Birthdays, anniversaries, onboarding — automate the moments managers always forget.",
+        desc: "Birthdays, anniversaries, onboarding - automate the moments managers always forget.",
       },
     ],
     stats: [
@@ -74,13 +74,13 @@ export const PRODUCTS: Product[] = [
       { value: "68%", label: "Avg. redemption rate" },
     ],
     steps: [
-      { title: "Pick a template", desc: "Spot award, festive gift, onboarding kit — start in one click." },
+      { title: "Pick a template", desc: "Spot award, festive gift, onboarding kit - start in one click." },
       { title: "Add people", desc: "Upload a sheet or sync HRMS. Duplicates auto-merge." },
       { title: "Brand & send", desc: "Your logo, your message, your rules. Hit launch." },
       { title: "Track ROI", desc: "Watch delivery, redemption and engagement roll in live." },
     ],
     quote: {
-      text: "BudgeTree made our employee appreciation program effortless. The platform is super user-friendly.",
+      text: "Budgetree made our employee appreciation program effortless. The platform is super user-friendly.",
       name: "Ananya Rao",
       role: "Head of People · BFSI",
     },
@@ -90,9 +90,9 @@ export const PRODUCTS: Product[] = [
     slug: "loyaltyx",
     name: "LoyaltyX",
     tagline: "Smart loyalty. Instant rewards.",
-    desc: "AI-powered redemption tailored for every customer, every time — fully white-labeled for your brand.",
+    desc: "AI-powered redemption tailored for every customer, every time - fully white-labeled for your brand.",
     long: [
-      "LoyaltyX is a loyalty engine that thinks. It scores every customer, predicts churn, and serves the reward most likely to bring them back — points, perks or instant cash.",
+      "LoyaltyX is a loyalty engine that thinks. It scores every customer, predicts churn, and serves the reward most likely to bring them back - points, perks or instant cash.",
       "Launch tiered programs, coalition points or paid memberships with a fully white-labeled experience: your app, your brand, our AI under the hood.",
     ],
     image: "/images/product-loyaltyx.png",
@@ -112,7 +112,7 @@ export const PRODUCTS: Product[] = [
       },
       {
         title: "Fully white-labeled",
-        desc: "Your brand, rules and audiences — LoyaltyX stays invisible.",
+        desc: "Your brand, rules and audiences - LoyaltyX stays invisible.",
       },
       {
         title: "Dynamic rewards catalog",
@@ -125,13 +125,13 @@ export const PRODUCTS: Product[] = [
       { value: "175+", label: "Countries supported" },
     ],
     steps: [
-      { title: "Design tiers", desc: "Points, slabs and perks — visual builder, no code." },
+      { title: "Design tiers", desc: "Points, slabs and perks - visual builder, no code." },
       { title: "Connect events", desc: "Pipe in purchases via API, SDK or webhooks." },
       { title: "Let AI optimize", desc: "Redemption offers auto-tune per cohort weekly." },
       { title: "Measure LTV", desc: "Cohort dashboards prove loyalty pays for itself." },
     ],
     quote: {
-      text: "Our employees love BudgeTree! We saw a huge increase in engagement thanks to seamless rewards.",
+      text: "Our employees love Budgetree! We saw a huge increase in engagement thanks to seamless rewards.",
       name: "Vikram Mehta",
       role: "CHRO · Retail",
     },
@@ -141,10 +141,10 @@ export const PRODUCTS: Product[] = [
     slug: "upi-rewards",
     name: "UPI Rewards",
     tagline: "Instant. Effortless. Secure.",
-    desc: "Cash rewards via UPI in seconds — one link, no app or sign-up. Straight to any bank account.",
+    desc: "Cash rewards via UPI in seconds - one link, no app or sign-up. Straight to any bank account.",
     long: [
       "UPI Cash Tokens are the fastest way to say thanks in India. Generate a secure claim link, send it over SMS or WhatsApp, and the money lands in any bank account in seconds.",
-      "No app downloads, no wallet lock-in, no expiry drama. Just cash — with full audit trails and TDS handling built in.",
+      "No app downloads, no wallet lock-in, no expiry drama. Just cash - with full audit trails and TDS handling built in.",
     ],
     image: "/images/product-upi.png",
     chip: "bg-gold text-coal",
@@ -155,7 +155,7 @@ export const PRODUCTS: Product[] = [
     features: [
       {
         title: "Instant UPI transfers",
-        desc: "Cash rewards in seconds — straight to bank, 24×7 including holidays.",
+        desc: "Cash rewards in seconds - straight to bank, 24×7 including holidays.",
       },
       {
         title: "Frictionless redemption",
@@ -182,7 +182,7 @@ export const PRODUCTS: Product[] = [
       { title: "Reconcile auto", desc: "Unclaimed value returns; reports write themselves." },
     ],
     quote: {
-      text: "Seamless UPI rewards that just land in bank accounts — engagement jumped within weeks.",
+      text: "Seamless UPI rewards that just land in bank accounts - engagement jumped within weeks.",
       name: "Sarah D'Souza",
       role: "Sales Ops Director · Pharma",
     },
@@ -192,9 +192,9 @@ export const PRODUCTS: Product[] = [
     slug: "payouts",
     name: "Payouts",
     tagline: "Fast. Flexible. Trusted.",
-    desc: "Bulk and individual payouts to bank, UPI or wallet — encrypted, compliant and fully transparent.",
+    desc: "Bulk and individual payouts to bank, UPI or wallet - encrypted, compliant and fully transparent.",
     long: [
-      "Run payroll-like payouts for anyone: gig workers, channel partners, winners, vendors. One upload, thousands of transfers — validated, deduplicated and reconciled automatically.",
+      "Run payroll-like payouts for anyone: gig workers, channel partners, winners, vendors. One upload, thousands of transfers - validated, deduplicated and reconciled automatically.",
       "Smart routing picks the fastest rail per beneficiary, retries failures intelligently, and every rupee is traceable from ledger to bank statement.",
     ],
     image: "/images/product-payouts.png",
@@ -206,11 +206,11 @@ export const PRODUCTS: Product[] = [
     features: [
       {
         title: "Lightning-fast disbursal",
-        desc: "Real-time transfers to bank, UPI or wallet — one beneficiary or 100,000.",
+        desc: "Real-time transfers to bank, UPI or wallet - one beneficiary or 100,000.",
       },
       {
         title: "Versatile destinations",
-        desc: "UPI, bank transfer or gift cards — pick per audience, per campaign.",
+        desc: "UPI, bank transfer or gift cards - pick per audience, per campaign.",
       },
       {
         title: "Secure & compliant",
@@ -243,9 +243,9 @@ export const PRODUCTS: Product[] = [
     slug: "bill-payments",
     name: "Bill Payments",
     tagline: "Every bill. One flow.",
-    desc: "Utilities, mobile and broadband in a single dashboard — pay your way with UPI, cards or net banking.",
+    desc: "Utilities, mobile and broadband in a single dashboard - pay your way with UPI, cards or net banking.",
     long: [
-      "Give teams a bill-pay Superpower: electricity, gas, mobile, broadband and DTH for the whole company — paid in one flow, split by cost center automatically.",
+      "Give teams a bill-pay Superpower: electricity, gas, mobile, broadband and DTH for the whole company - paid in one flow, split by cost center automatically.",
       "Perfect for WFH reimbursements, facility management and employee perks. Set budgets, approve exceptions, and never chase a receipt again.",
     ],
     image: "/images/product-bills.png",
@@ -261,7 +261,7 @@ export const PRODUCTS: Product[] = [
       },
       {
         title: "Pay your way",
-        desc: "UPI, cards, wallets or net banking — routed for lowest cost.",
+        desc: "UPI, cards, wallets or net banking - routed for lowest cost.",
       },
       {
         title: "Safe & transparent",
@@ -284,7 +284,7 @@ export const PRODUCTS: Product[] = [
       { title: "Reimburse easy", desc: "WFH bills flow straight into payroll inputs." },
     ],
     quote: {
-      text: "We replaced three vendors with BudgeTree. Launches went from weeks to a single afternoon.",
+      text: "We replaced three vendors with Budgetree. Launches went from weeks to a single afternoon.",
       name: "Rahul Khanna",
       role: "Growth Head · D2C",
     },

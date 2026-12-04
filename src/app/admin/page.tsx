@@ -3,9 +3,9 @@ import { getConversations, getLeads, storageConfigured } from "@/lib/taraStore";
 
 export const dynamic = "force-dynamic";
 const fmt = (value: string | undefined) => {
-  if (!value) return "—";
+  if (!value) return " - ";
   const n = Number(value);
-  return Number.isFinite(n) ? new Date(n).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) : "—";
+  return Number.isFinite(n) ? new Date(n).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) : " - ";
 };
 export default async function TaraAdminPage() {
   const stored = storageConfigured();
@@ -39,7 +39,7 @@ export default async function TaraAdminPage() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[680px] text-left text-sm">
               <thead className="bg-white/5 text-white/50"><tr><th className="p-4">Name</th><th className="p-4">Company</th><th className="p-4">Phone</th><th className="p-4">Requirement</th><th className="p-4">Date (IST)</th></tr></thead>
-              <tbody>{leads.map((lead) => <tr key={lead.id} className="border-t border-white/10"><td className="p-4 font-semibold">{lead.name || "—"}<div className="text-xs font-normal text-white/50">{lead.email}</div></td><td className="p-4">{lead.company || "—"}</td><td className="p-4">{lead.phone || "—"}</td><td className="max-w-sm p-4">{lead.need || "—"}</td><td className="p-4 text-white/60">{fmt(lead.createdAt)}</td></tr>)}</tbody>
+              <tbody>{leads.map((lead) => <tr key={lead.id} className="border-t border-white/10"><td className="p-4 font-semibold">{lead.name || " - "}<div className="text-xs font-normal text-white/50">{lead.email}</div></td><td className="p-4">{lead.company || " - "}</td><td className="p-4">{lead.phone || " - "}</td><td className="max-w-sm p-4">{lead.need || " - "}</td><td className="p-4 text-white/60">{fmt(lead.createdAt)}</td></tr>)}</tbody>
             </table>
             {!leads.length && <p className="p-10 text-center text-sm text-white/50">No stored enquiries yet.</p>}
           </div>

@@ -3,7 +3,7 @@
 import { animate } from "framer-motion";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-/** rgb(var(--c-name) / alpha) — theme aware colour helper */
+/** rgb(var(--c-name) / alpha) - theme aware colour helper */
 export const col = (name: string, a = 1) => `rgb(var(--c-${name}) / ${a})`;
 
 export function useTick(ms: number, mod = 1000) {

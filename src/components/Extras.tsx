@@ -28,7 +28,7 @@ export function ScrollProgress() {
 
 /* Soft glow that follows the cursor (desktop only).
    Driven purely by motion values + springs so mouse movement never
-   triggers React re-renders — keeps scrolling & hovering buttery. */
+   triggers React re-renders - keeps scrolling & hovering buttery. */
 export function CursorGlow() {
   const [fine, setFine] = useState(false);
   const x = useMotionValue(-600);

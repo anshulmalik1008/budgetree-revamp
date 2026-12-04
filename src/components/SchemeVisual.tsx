@@ -24,7 +24,7 @@ export default function SchemeVisual() {
   const subtotal = 11400;
 
   return (
-    <Frame title="BudgeTree Schemes · Auto-apply engine">
+    <Frame title="Budgetree Schemes · Auto-apply engine">
       <div className="grid gap-3 p-3 sm:grid-cols-[1fr_1.05fr] sm:p-4">
         <div className="space-y-2">
           <p className="text-[10px] font-semibold uppercase tracking-wider text-fg/45">Active schemes · North zone</p>

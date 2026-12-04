@@ -234,14 +234,14 @@ export default function ServicePage() {
           <Reveal>
             <h2 className="font-display text-3xl font-bold text-fg sm:text-4xl">
               More from{" "}
-              <span className="font-serifit font-normal italic text-acc">BudgeTree.</span>
+              <span className="font-serifit font-normal italic text-acc">Budgetree.</span>
             </h2>
           </Reveal>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((r, i) => (
               <motion.a
                 key={r.slug}
-                href={`/services/${r.slug}`}
+                href={`/${r.slug}`}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}

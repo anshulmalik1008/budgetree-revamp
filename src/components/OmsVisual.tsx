@@ -24,7 +24,7 @@ export default function OmsVisual() {
   const placed = orders.map((o, i) => ({ ...o, stage: (tick + i) % cycle }));
 
   return (
-    <Frame title="BudgeTree OMS · Order pipeline · All channels">
+    <Frame title="Budgetree OMS · Order pipeline · All channels">
       <div className="p-3 sm:p-4">
         <div className="grid grid-cols-3 gap-2">
           <MiniStat label="Orders today" tone="grape">

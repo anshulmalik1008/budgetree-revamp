@@ -30,7 +30,7 @@ export default function IncentiveVisual() {
   const phase = Math.floor(tick / 2) % phases.length;
 
   return (
-    <Frame title="BudgeTree Incentives · Leaderboard · Month-to-date">
+    <Frame title="Budgetree Incentives · Leaderboard · Month-to-date">
       <div className="grid gap-3 p-3 sm:grid-cols-[1.35fr_1fr] sm:p-4">
         <div className="rounded-xl border border-line/10 bg-sunken/40 p-2.5">
           <div className="mb-2 flex items-center justify-between px-1">

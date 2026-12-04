@@ -41,8 +41,8 @@ export default function CtaFooter() {
               </span>
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-fg/60 sm:text-lg">
-              See RewardX, LoyaltyX and instant UPI payouts running on your
-              own data — in a 20-minute personalized demo.
+              See channel loyalty, your own reward store and instant payouts running on your
+              own data - in a 20-minute personalized demo.
             </p>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
               <Magnetic>

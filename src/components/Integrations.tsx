@@ -49,7 +49,7 @@ const TABS: Array<{
   {
     id: "hrms",
     label: "HRMS",
-    desc: "Recognize employees right from your HR platform — zero context switching.",
+    desc: "Recognize employees right from your HR platform - zero context switching.",
     tools: [
       { name: "BambooHR", letter: "B", color: "#7BD88F" },
       { name: "Workday", letter: "W", color: "#5AA9FF" },
@@ -78,7 +78,7 @@ export default function Integrations() {
           </Reveal>
           <Reveal delay={0.12}>
             <p className="max-w-md text-base leading-relaxed text-fg/60 sm:text-lg">
-              Plug into 30+ tools your teams already use — CRM, sales stacks,
+              Plug into 30+ tools your teams already use - CRM, sales stacks,
               HRMS, surveys and productivity apps.
             </p>
           </Reveal>

@@ -19,13 +19,54 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://budgetree.in"),
   title: {
-    default: "BudgeTree — Intelligent Rewards, Loyalty & Payout Automation",
-    template: "%s · BudgeTree",
+    // Same home title as the old budgetree.in so rankings carry over
+    default: "Intelligent Rewards, Loyalty & Payout Automation Platform | SaaS Solutions India",
+    template: "%s | Budgetree",
   },
   description:
-    "One platform for campaigns, incentives, UPI rewards, payouts and ROI. Trusted by 250+ enterprises.",
+    "Budgetree offers rewards, loyalty and payout automation for businesses across industries - launch reward campaigns, channel loyalty and QR cashback, send payouts via UPI and bank transfer, and integrate gift card, travel, gold and bill payment APIs.",
+  keywords: [
+    "loyalty program company India",
+    "channel loyalty",
+    "dealer loyalty program",
+    "retailer loyalty",
+    "influencer loyalty",
+    "reward store",
+    "redemption portal",
+    "QR cashback",
+    "UPI cashback",
+    "payout API",
+    "gift card API",
+    "corporate gifting",
+    "fintech app development",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: "Budgetree",
+    locale: "en_IN",
+    url: "https://budgetree.in",
+    images: [{ url: "/images/budgetree-logo.png" }],
+  },
+  twitter: { card: "summary_large_image" },
+  robots: { index: true, follow: true },
   icons: { icon: "/images/budgetree-logo.png" },
+};
+
+const ORG_LD = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Budgetree Technology Pvt. Ltd.",
+  alternateName: "Budgetree",
+  url: "https://budgetree.in",
+  logo: "https://budgetree.in/images/budgetree-logo.png",
+  foundingDate: "2019",
+  email: "sales@budgetree.in",
+  telephone: "+91-91939-11100",
+  address: { "@type": "PostalAddress", addressLocality: "Greater Noida", addressRegion: "Uttar Pradesh", addressCountry: "IN" },
+  memberOf: { "@type": "Organization", name: "FinTech Association for Consumer Empowerment (FACE)" },
 };
 
 const themeInit = `(function(){try{var t=localStorage.getItem('bt-theme');if(t==='light'||(!t&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.classList.add('light')}}catch(e){}})();`;
@@ -39,6 +80,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_LD) }} />
       </head>
       <body
         className={`${inter.variable} ${grotesk.variable} ${instrumentSerif.variable}`}

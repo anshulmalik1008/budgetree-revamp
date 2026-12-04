@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
-export const metadata = { title: "API Reference | Budgetree" };
+export const metadata = { title: "API Reference" };
 
 export default function Page() {
   return (

@@ -18,7 +18,7 @@ const CARDS = [
     icon: HeartHandshake,
     tag: "HR & People",
     title: "Employee Recognition",
-    desc: "Kudos convert to UPI cash in seconds. Birthdays, milestones, spot awards — automated.",
+    desc: "Kudos convert to UPI cash in seconds. Birthdays, milestones, spot awards - automated.",
     metric: "3.2x",
     metricLabel: "engagement lift",
     art: "from-volt/80 to-mint/60",
@@ -179,7 +179,7 @@ export default function DragRail() {
               <h2 className="mt-5 font-display text-4xl font-bold leading-[1.02] tracking-tight text-fg sm:text-5xl">
                 Recent motions{" "}
                 <span className="font-serifit font-normal italic text-fg/60">
-                  — drag to explore
+                  - drag to explore
                 </span>
               </h2>
             </Reveal>

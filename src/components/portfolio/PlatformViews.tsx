@@ -1,0 +1,460 @@
+"use client";
+
+import { motion, useScroll, useTransform } from "framer-motion";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronRight } from "lucide-react";
+import { useRef } from "react";
+import { CATEGORIES, getCategory, getOffering, offeringHref } from "@/data/portfolio";
+import { EASE, Magnetic, Reveal, Tilt, cn } from "../ui";
+import { col } from "../shared";
+import { CtaBand } from "../PageBits";
+import CategoryVisual from "./CategoryVisual";
+
+/* ---------------- shared bits ---------------- */
+
+function Crumbs({ items }: { items: Array<{ label: string; href?: string }> }) {
+  return (
+    <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-fg/50">
+      {items.map((it, i) => (
+        <span key={it.label} className="flex items-center gap-1.5">
+          {it.href ? (
+            <a href={it.href} className="transition hover:text-fg">
+              {it.label}
+            </a>
+          ) : (
+            <span className="text-fg/80">{it.label}</span>
+          )}
+          {i < items.length - 1 && <ChevronRight className="h-3 w-3" />}
+        </span>
+      ))}
+    </nav>
+  );
+}
+
+function WordsIn({ text, className }: { text: string; className?: string }) {
+  return (
+    <span className={className}>
+      {text.split(" ").map((w, i) => (
+        <span key={i} className="inline-block overflow-hidden pb-1 align-top">
+          <motion.span
+            className="inline-block"
+            initial={{ y: "105%" }}
+            animate={{ y: 0 }}
+            transition={{ delay: 0.05 + i * 0.045, duration: 0.7, ease: EASE }}
+          >
+            {w}&nbsp;
+          </motion.span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
+function HeroCtas() {
+  return (
+    <div className="mt-8 flex flex-wrap items-center gap-3">
+      <Magnetic>
+        <a
+          href="/demo"
+          className="group inline-flex items-center gap-2 rounded-full bg-volt px-6 py-3 text-sm font-bold text-coal shadow-glow transition hover:bg-paper"
+        >
+          Book a demo <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+        </a>
+      </Magnetic>
+      <a
+        href="/contact"
+        className="inline-flex items-center gap-2 rounded-full border border-line/20 px-6 py-3 text-sm font-semibold text-fg transition hover:border-acc/60 hover:bg-line/5"
+      >
+        Talk to sales
+      </a>
+    </div>
+  );
+}
+
+/* ---------------- /platform ---------------- */
+
+export function PlatformIndex() {
+  return (
+    <main className="relative overflow-hidden pb-10 pt-36">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[600px] dot-grid opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
+      <div className="pointer-events-none absolute -right-40 top-10 h-[520px] w-[520px] rounded-full glow-volt" />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
+        <Crumbs items={[{ label: "Home", href: "/" }, { label: "Products" }]} />
+        <h1 className="mt-6 max-w-4xl font-display text-5xl font-bold leading-[1.02] tracking-tight text-fg sm:text-7xl">
+          <WordsIn text="Everything your business needs to" />
+          <WordsIn text="reward, pay and grow." className="font-serifit font-normal italic text-acc" />
+        </h1>
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5, duration: 0.6 }}
+          className="mt-6 max-w-2xl text-lg text-fg/65"
+        >
+          Loyalty, rewards, payments, APIs, custom apps, business software, HR and gifting. Eight product lines from one team, built to work alone or together.
+        </motion.p>
+
+        <div className="mt-16 space-y-6">
+          {CATEGORIES.map((c, ci) => (
+            <Reveal key={c.slug}>
+              <div className="group relative overflow-hidden rounded-[2rem] border border-line/10 bg-raise/70 p-6 sm:p-10">
+                <div
+                  className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full opacity-60 transition duration-700 group-hover:scale-125"
+                  style={{ background: `radial-gradient(circle, ${col(c.tone, 0.2)} 0%, transparent 70%)` }}
+                />
+                <div className="relative grid gap-8 lg:grid-cols-[340px_1fr]">
+                  <div>
+                    <span className="font-display text-sm font-semibold" style={{ color: col(c.tone) }}>
+                      {c.index}
+                    </span>
+                    <div className="mt-3 flex items-center gap-3">
+                      <span className="grid h-11 w-11 place-items-center rounded-2xl" style={{ background: col(c.tone, 0.15), color: col(c.tone) }}>
+                        <c.icon className="h-5 w-5" />
+                      </span>
+                      <h2 className="font-display text-2xl font-bold text-fg sm:text-3xl">{c.name}</h2>
+                    </div>
+                    <p className="mt-4 text-sm leading-relaxed text-fg/60">{c.desc}</p>
+                    <a
+                      href={`/platform/${c.slug}`}
+                      className="group/btn mt-5 inline-flex items-center gap-2 text-sm font-bold"
+                      style={{ color: col(c.tone) }}
+                    >
+                      Explore {c.name}
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
+                    </a>
+                  </div>
+                  <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+                    {c.offerings.map((o, i) => (
+                      <motion.a
+                        key={o.slug}
+                        href={offeringHref(c.slug, o.slug)}
+                        initial={{ opacity: 0, y: 14 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: 0.04 * i + ci * 0.01, duration: 0.45 }}
+                        className="group/o flex flex-col rounded-2xl border border-line/10 bg-base/50 p-4 transition hover:-translate-y-1 hover:border-line/25 hover:shadow-card"
+                      >
+                        <span className="flex items-center justify-between">
+                          <o.icon className="h-5 w-5" style={{ color: col(c.tone) }} />
+                          <ArrowUpRight className="h-4 w-4 text-fg/25 transition group-hover/o:rotate-45 group-hover/o:text-fg" />
+                        </span>
+                        <span className="mt-4 text-sm font-semibold text-fg">{o.name}</span>
+                        <span className="mt-1 text-xs leading-snug text-fg/55">{o.short}</span>
+                      </motion.a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+      <CtaBand />
+    </main>
+  );
+}
+
+/* ---------------- /platform/[category] ---------------- */
+
+export function CategoryView({ slug }: { slug: string }) {
+  const c = getCategory(slug)!;
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], [0, 120]);
+  const others = CATEGORIES.filter((x) => x.slug !== c.slug);
+
+  return (
+    <main className="relative overflow-hidden">
+      <section ref={ref} className="relative pb-20 pt-36">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[700px] dot-grid opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
+        <div
+          className="pointer-events-none absolute -right-40 -top-20 h-[620px] w-[620px] rounded-full"
+          style={{ background: `radial-gradient(circle, ${col(c.tone, 0.2)} 0%, transparent 70%)` }}
+        />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.1fr_1fr]">
+          <div>
+            <Crumbs items={[{ label: "Home", href: "/" }, { label: "Products", href: "/platform" }, { label: c.name }]} />
+            <p className="mt-6 text-xs font-bold uppercase tracking-[0.22em]" style={{ color: col(c.tone) }}>
+              {c.index} · {c.eyebrow}
+            </p>
+            <h1 className="mt-4 font-display text-4xl font-bold leading-[1.04] tracking-tight text-fg sm:text-6xl">
+              <WordsIn text={c.headline} />
+            </h1>
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5 }}
+              className="mt-6 max-w-xl text-lg leading-relaxed text-fg/65"
+            >
+              {c.desc}
+            </motion.p>
+            <HeroCtas />
+          </div>
+          <motion.div style={{ y }} initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.25, duration: 0.8, ease: EASE }}>
+            <CategoryVisual slug={c.slug} />
+          </motion.div>
+        </div>
+      </section>
+
+      <section className="relative py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <Reveal>
+            <h2 className="font-display text-3xl font-bold text-fg sm:text-4xl">
+              {c.offerings.length} ways to {c.job.toLowerCase()}
+            </h2>
+          </Reveal>
+          <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {c.offerings.map((o, i) => (
+              <Reveal key={o.slug} delay={i * 0.06}>
+                <Tilt max={5} className="h-full">
+                  <a
+                    href={offeringHref(c.slug, o.slug)}
+                    className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line/10 bg-raise p-7 transition hover:border-line/25"
+                  >
+                    <span
+                      className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full opacity-0 transition duration-500 group-hover:opacity-100"
+                      style={{ background: `radial-gradient(circle, ${col(c.tone, 0.25)} 0%, transparent 70%)` }}
+                    />
+                    <div className="relative flex items-center justify-between">
+                      <span className="grid h-12 w-12 place-items-center rounded-2xl transition group-hover:scale-110" style={{ background: col(c.tone, 0.15), color: col(c.tone) }}>
+                        <o.icon className="h-5 w-5" />
+                      </span>
+                      {o.tag && <span className="rounded-full bg-volt px-2.5 py-1 text-[10px] font-bold uppercase text-coal">{o.tag}</span>}
+                    </div>
+                    <h3 className="relative mt-6 font-display text-xl font-semibold text-fg">{o.name}</h3>
+                    {o.poweredBy && <p className="relative mt-1 text-[11px] font-semibold uppercase tracking-wider text-fg/40">Powered by {o.poweredBy}</p>}
+                    <p className="relative mt-3 flex-1 text-sm leading-relaxed text-fg/60">{o.desc}</p>
+                    <span className="relative mt-6 inline-flex items-center gap-1.5 text-sm font-bold" style={{ color: col(c.tone) }}>
+                      Learn more <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </a>
+                </Tilt>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <OtherCategories items={others} />
+      <CtaBand />
+    </main>
+  );
+}
+
+function OtherCategories({ items }: { items: typeof CATEGORIES }) {
+  return (
+    <section className="py-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <Reveal>
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-fg/45">Works even better with</p>
+        </Reveal>
+        <div className="mt-5 flex flex-wrap gap-2">
+          {items.map((x, i) => (
+            <motion.a
+              key={x.slug}
+              href={`/platform/${x.slug}`}
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.04 }}
+              className="group inline-flex items-center gap-2 rounded-full border border-line/15 bg-raise px-4 py-2.5 text-sm font-semibold text-fg/80 transition hover:border-line/30 hover:text-fg"
+            >
+              <x.icon className="h-4 w-4" style={{ color: col(x.tone) }} />
+              {x.name}
+              <ArrowUpRight className="h-3.5 w-3.5 transition group-hover:rotate-45" />
+            </motion.a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- /platform/[category]/[slug] ---------------- */
+
+export function OfferingView({ category, slug }: { category: string; slug: string }) {
+  const { category: c, offering: o } = getOffering(category, slug)!;
+  const siblings = c.offerings.filter((x) => x.slug !== o.slug);
+
+  return (
+    <main className="relative overflow-hidden">
+      <section className="relative pb-16 pt-36">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[700px] dot-grid opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
+        <div
+          className="pointer-events-none absolute -left-40 top-0 h-[560px] w-[560px] rounded-full"
+          style={{ background: `radial-gradient(circle, ${col(c.tone, 0.18)} 0%, transparent 70%)` }}
+        />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.1fr_1fr]">
+          <div>
+            <Crumbs
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Products", href: "/platform" },
+                { label: c.name, href: `/platform/${c.slug}` },
+                { label: o.name },
+              ]}
+            />
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mt-6 flex flex-wrap items-center gap-2"
+            >
+              <span className="inline-flex items-center gap-2 rounded-full border border-line/15 bg-raise px-3 py-1.5 text-xs font-semibold text-fg/75">
+                <o.icon className="h-3.5 w-3.5" style={{ color: col(c.tone) }} /> {o.name}
+              </span>
+              {o.poweredBy && (
+                <span className="rounded-full px-3 py-1.5 text-xs font-semibold" style={{ background: col(c.tone, 0.12), color: col(c.tone) }}>
+                  Powered by {o.poweredBy}
+                </span>
+              )}
+              {o.tag && <span className="rounded-full bg-volt px-3 py-1.5 text-xs font-bold text-coal">{o.tag}</span>}
+            </motion.div>
+            <h1 className="mt-5 font-display text-4xl font-bold leading-[1.04] tracking-tight text-fg sm:text-6xl">
+              <WordsIn text={o.headline} />
+            </h1>
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5 }}
+              className="mt-6 max-w-xl text-lg leading-relaxed text-fg/65"
+            >
+              {o.desc}
+            </motion.p>
+            <HeroCtas />
+          </div>
+          <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3, duration: 0.8, ease: EASE }}>
+            <CategoryVisual slug={c.slug} />
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Features */}
+      <section className="py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <Reveal>
+            <h2 className="max-w-2xl font-display text-3xl font-bold leading-tight text-fg sm:text-5xl">
+              What you get with <span className="font-serifit font-normal italic" style={{ color: col(c.tone) }}>{o.name}</span>
+            </h2>
+          </Reveal>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {o.features.map((f, i) => (
+              <Reveal key={f.title} delay={i * 0.07}>
+                <div className="group relative h-full overflow-hidden rounded-3xl border border-line/10 bg-raise p-6 transition hover:-translate-y-1 hover:border-line/25">
+                  <span className="font-display text-4xl font-bold text-stroke transition group-hover:text-fg/10">0{i + 1}</span>
+                  <h3 className="mt-4 font-display text-lg font-semibold text-fg">{f.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-fg/60">{f.desc}</p>
+                  <motion.span
+                    className="absolute bottom-0 left-0 h-1"
+                    style={{ background: col(c.tone) }}
+                    initial={{ width: 0 }}
+                    whileInView={{ width: "100%" }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.3 + i * 0.12, duration: 0.9, ease: EASE }}
+                  />
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How it works + who it's for */}
+      <section className="py-16">
+        <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-[1.4fr_1fr]">
+          <Reveal>
+            <div className="h-full rounded-[2rem] border border-line/10 bg-raise p-7 sm:p-10">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-fg/45">How it works</p>
+              <ol className="relative mt-8 space-y-7">
+                <motion.span
+                  className="absolute left-[15px] top-2 w-px origin-top"
+                  style={{ background: col(c.tone, 0.5), height: "calc(100% - 1rem)" }}
+                  initial={{ scaleY: 0 }}
+                  whileInView={{ scaleY: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1.4, ease: EASE }}
+                />
+                {o.steps.map((s, i) => (
+                  <motion.li
+                    key={s.title}
+                    initial={{ opacity: 0, x: -12 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.2 + i * 0.15 }}
+                    className="relative flex gap-5"
+                  >
+                    <span
+                      className="relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full text-xs font-bold text-coal"
+                      style={{ background: col(c.tone) }}
+                    >
+                      {i + 1}
+                    </span>
+                    <span>
+                      <span className="block font-semibold text-fg">{s.title}</span>
+                      <span className="mt-1 block text-sm text-fg/60">{s.desc}</span>
+                    </span>
+                  </motion.li>
+                ))}
+              </ol>
+            </div>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <div className="h-full rounded-[2rem] border border-line/10 bg-sunken/50 p-7 sm:p-10">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-fg/45">Built for</p>
+              <ul className="mt-6 space-y-3">
+                {o.who.map((w, i) => (
+                  <motion.li
+                    key={w}
+                    initial={{ opacity: 0, y: 8 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.1 + i * 0.07 }}
+                    className="flex items-center gap-3 text-fg/80"
+                  >
+                    <span className="grid h-6 w-6 place-items-center rounded-full" style={{ background: col(c.tone, 0.18), color: col(c.tone) }}>
+                      <Check className="h-3.5 w-3.5" />
+                    </span>
+                    {w}
+                  </motion.li>
+                ))}
+              </ul>
+              <a href="/demo" className="group mt-10 inline-flex items-center gap-2 text-sm font-bold" style={{ color: col(c.tone) }}>
+                See it for your business <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </a>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Siblings */}
+      {siblings.length > 0 && (
+        <section className="py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <div className="flex items-end justify-between gap-4">
+              <Reveal>
+                <h2 className="font-display text-2xl font-bold text-fg sm:text-3xl">More in {c.name}</h2>
+              </Reveal>
+              <a href={`/platform/${c.slug}`} className="inline-flex items-center gap-1.5 text-sm font-semibold text-fg/65 hover:text-fg">
+                <ArrowLeft className="h-4 w-4" /> All {c.name}
+              </a>
+            </div>
+            <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {siblings.map((s, i) => (
+                <Reveal key={s.slug} delay={i * 0.05}>
+                  <a
+                    href={offeringHref(c.slug, s.slug)}
+                    className={cn("group flex h-full flex-col rounded-2xl border border-line/10 bg-raise p-5 transition hover:-translate-y-1 hover:border-line/25")}
+                  >
+                    <s.icon className="h-5 w-5" style={{ color: col(c.tone) }} />
+                    <span className="mt-4 text-sm font-semibold text-fg">{s.name}</span>
+                    <span className="mt-1 text-xs text-fg/55">{s.short}</span>
+                  </a>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <OtherCategories items={CATEGORIES.filter((x) => x.slug !== c.slug)} />
+      <CtaBand />
+    </main>
+  );
+}

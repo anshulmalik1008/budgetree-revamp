@@ -313,7 +313,7 @@ export default function ProductPage({ product }: { product: Product }) {
               Elegant workflows, <span className="font-serif font-normal italic">enterprise-grade</span> outcomes.
             </h2>
             <p className="mt-4 max-w-lg text-fg/65">
-              Part of the BudgeTree suite — so data flows between modules, rewards and payouts without a single integration
+              Part of the Budgetree suite - so data flows between modules, rewards and payouts without a single integration
               project.
             </p>
           </Reveal>
@@ -385,7 +385,7 @@ export default function ProductPage({ product }: { product: Product }) {
             <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-5xl">
               Common <span className="font-serif font-normal italic">questions</span>
             </h2>
-            <p className="mt-4 text-fg/65">Everything you need to know about BudgeTree {product.name}.</p>
+            <p className="mt-4 text-fg/65">Everything you need to know about Budgetree {product.name}.</p>
           </Reveal>
           <div className="space-y-3">
             {product.faqs.map((f, i) => (
@@ -409,7 +409,7 @@ export default function ProductPage({ product }: { product: Product }) {
                 Ready to see {product.name} <span className="font-serif font-normal italic" style={{ color: A }}>in action?</span>
               </h2>
               <p className="mx-auto mt-4 max-w-xl text-fg/65">
-                Book a 15-minute demo or talk to our team — most clients go live in under 24 hours.
+                Book a 15-minute demo or talk to our team - most clients go live in under 24 hours.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <Link

@@ -16,12 +16,12 @@ const CARDS = [
   {
     icon: Zap,
     title: "Go live in under 24 hours",
-    desc: "API-first setup, guided onboarding and pre-built reward templates — no months-long IT projects.",
+    desc: "API-first setup, guided onboarding and pre-built reward templates - no months-long IT projects.",
   },
   {
     icon: Gift,
     title: "10M+ rewards, one catalog",
-    desc: "Gift cards, UPI cash, payouts and loyalty — localized for teams across 175+ countries.",
+    desc: "Gift cards, UPI cash, payouts and loyalty - with 500+ gift card brands to choose from.",
   },
   {
     icon: ShieldCheck,
@@ -102,7 +102,7 @@ export default function WhyUs() {
     <section id="why" className="relative bg-contrast py-24 text-contrastfg sm:py-32">
       <div className="dot-grid-dark pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,black,transparent)]" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-        <SectionTag index="01" label="Why teams switch" dark />
+        <SectionTag index="03" label="Why teams switch" dark />
         <div className="mt-5 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <Reveal delay={0.05}>
             <h2 className="max-w-2xl font-display text-4xl font-bold leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl">
@@ -114,8 +114,8 @@ export default function WhyUs() {
           </Reveal>
           <Reveal delay={0.12}>
             <p className="max-w-md text-base leading-relaxed text-contrastfg/60 sm:text-lg">
-              Stop stitching vendors together. BudgeTree unifies engagement,
-              loyalty, UPI rewards and payouts — with the speed enterprises need.
+              Stop stitching vendors together. Budgetree unifies engagement,
+              loyalty, UPI rewards and payouts - with the speed enterprises need.
             </p>
           </Reveal>
         </div>

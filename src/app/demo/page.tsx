@@ -17,14 +17,18 @@ import {
 import { useMemo, useState, type FormEvent } from "react";
 import { EASE, Reveal, cn } from "@/components/ui";
 
-const SIZES = ["1–50", "51–200", "201–1,000", "1,001–5,000", "5,000+"];
+const SIZES = ["1-50", "51-200", "201-1,000", "1,001-5,000", "5,000+"];
 const INTERESTS = [
-  "RewardX",
-  "LoyaltyX",
-  "UPI Rewards",
+  "Channel Loyalty",
+  "Reward Store",
+  "QR Cashtoken",
   "Payouts",
-  "Bill Payments",
-  "Siri Pay",
+  "Bill Payments & Recharge",
+  "APIs",
+  "Fintech App",
+  "Business Software",
+  "HRMS",
+  "Corporate Gifting",
 ];
 const SLOTS = ["10:00", "11:30", "13:00", "14:30", "16:00", "17:30"];
 
@@ -55,7 +59,7 @@ export default function DemoPage() {
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
   const [size, setSize] = useState(SIZES[1]);
-  const [interests, setInterests] = useState<string[]>(["RewardX"]);
+  const [interests, setInterests] = useState<string[]>(["Channel Loyalty"]);
   const [date, setDate] = useState("");
   const [slot, setSlot] = useState("");
   const [notes, setNotes] = useState("");
@@ -120,7 +124,7 @@ export default function DemoPage() {
     const pad = (n: number) => String(n).padStart(2, "0");
     const start = `${day}T${pad(h)}${pad(m)}00`;
     const endS = `${day}T${pad(end.getHours())}${pad(end.getMinutes())}00`;
-    const text = encodeURIComponent(`BudgeTree demo — ${company}`);
+    const text = encodeURIComponent(`Budgetree demo - ${company}`);
     const details = encodeURIComponent(
       `Booking ${refId}. Products: ${interests.join(", ")}. We'll call ${email}.`
     );
@@ -139,7 +143,7 @@ export default function DemoPage() {
       `DTSTAMP:${date.replace(/-/g, "")}T000000`,
       `DTSTART:${date.replace(/-/g, "")}T${pad(h)}${pad(m)}00`,
       `DTEND:${date.replace(/-/g, "")}T${pad(end.getHours())}${pad(end.getMinutes())}00`,
-      `SUMMARY:BudgeTree demo — ${company}`,
+      `SUMMARY:Budgetree demo - ${company}`,
       `DESCRIPTION:Booking ${refId}. Products: ${interests.join(", ")}`,
       "END:VEVENT",
       "END:VCALENDAR",
@@ -209,7 +213,7 @@ export default function DemoPage() {
                     ["Booking ref", refId],
                     ["When", `${dayLabel} · ${slot} IST`],
                     ["Company", `${company} (${size} people)`],
-                    ["Interests", interests.join(", ") || "—"],
+                    ["Interests", interests.join(", ") || " - "],
                   ].map(([k, v]) => (
                     <div key={k} className="flex items-center justify-between gap-4 text-sm">
                       <span className="text-fg/50">{k}</span>
@@ -288,7 +292,7 @@ export default function DemoPage() {
                     <div className="relative mt-8 overflow-hidden rounded-3xl border border-line/10">
                       <img
                         src="/images/demo-side.png"
-                        alt="BudgeTree demo"
+                        alt="Budgetree demo"
                         className="aspect-[16/8] w-full object-cover"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-coal/70 to-transparent" />
@@ -299,7 +303,7 @@ export default function DemoPage() {
                           ))}
                         </div>
                         <p className="text-xs font-semibold text-paper/90">
-                          “Campaign launches went from weeks to a single afternoon.” — Rahul K.
+                          “Campaign launches went from weeks to a single afternoon.” - Rahul K.
                         </p>
                       </div>
                     </div>

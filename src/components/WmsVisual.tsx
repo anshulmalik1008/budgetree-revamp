@@ -32,7 +32,7 @@ export default function WmsVisual() {
   const task = tasks[tick % tasks.length];
 
   return (
-    <Frame title="BudgeTree WMS · Warehouse floor · Shift A">
+    <Frame title="Budgetree WMS · Warehouse floor · Shift A">
       <div className="p-3 sm:p-4">
         <div className="relative overflow-hidden rounded-xl border border-line/10 bg-base/60">
           <svg viewBox="0 0 400 220" className="block w-full">

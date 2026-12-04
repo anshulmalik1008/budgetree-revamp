@@ -97,10 +97,10 @@ export function LogoMarquee() {
             Trusted by 250+ enterprises
           </p>
           <h3 className="mt-3 font-display text-2xl font-extrabold tracking-tight text-fg sm:text-3xl lg:text-4xl">
-            Leading Enterprises Choose BudgeTree
+            Leading Enterprises Choose Budgetree
           </h3>
           <p className="mx-auto mt-4 max-w-3xl text-sm leading-relaxed text-fg/65 sm:text-base">
-            Leading brands across BFSI, retail and technology run rewards on BudgeTree.
+            Leading brands across BFSI, retail and technology run rewards on Budgetree.
           </p>
         </Reveal>
       </div>

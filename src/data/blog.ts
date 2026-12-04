@@ -72,7 +72,7 @@ export const POSTS: Post[] = [
     category: "Rewards & Recognition",
     date: "Sep 23, 2026",
     read: "7 min read",
-    excerpt: "One redemption destination for gift cards, travel, merchandise, digital gold and silver, and eligible transfers — integrated through an API or SDK.",
+    excerpt: "One redemption destination for gift cards, travel, merchandise, digital gold and silver, and eligible transfers - integrated through an API or SDK.",
     accent: "from-lilac/80 to-[#7C5CFF]/60",
     content: [
       { p: "An effective loyalty program needs more than earning points. The actual redemption experience should offer useful rewards and choice, so points feel valuable to recipients." },
@@ -102,7 +102,7 @@ export const POSTS: Post[] = [
   },
 
   {
-    slug: "what-is-a-payout-for-businesses",
+    slug: "payout",
     sourceUrl: "https://budgetree.in/blog/payout",
     image: "/images/live/blog-digital.png",
     title: "What Are Payouts and How Do They Work for Businesses?",
@@ -118,7 +118,7 @@ export const POSTS: Post[] = [
     ],
   },
   {
-    slug: "launch-upi-cashback-on-brand-products",
+    slug: "upi-cashback-loyalty-programs-india",
     sourceUrl: "https://www.budgetree.in/blog/upi-cashback-loyalty-programs-india",
     image: "/images/live/blog-engage.png",
     title: "Launch UPI Cashback on Your Brand Products",
@@ -134,7 +134,7 @@ export const POSTS: Post[] = [
     ],
   },
   {
-    slug: "dealer-loyalty-programs-drive-sales",
+    slug: "dealer-loayalty-program",
     sourceUrl: "https://budgetree.in/blog/dealer-loayalty-program",
     image: "/images/live/blog-loyalty-best.png",
     title: "Dealer Loyalty Programs: How Brands Can Build Stronger Dealer Relationships and Drive Sales",
@@ -150,7 +150,7 @@ export const POSTS: Post[] = [
     ],
   },
   {
-    slug: "smart-incentives-for-hybrid-teams",
+    slug: "smart-incentives-for-hybrid-teams-2026",
     sourceUrl: "https://budgetree.in/blog/smart-incentives-for-hybrid-teams-2026",
     image: "/images/live/blog-rewards.png",
     title: "Smart Incentives for Hybrid Teams in 2026",
@@ -166,7 +166,7 @@ export const POSTS: Post[] = [
     ],
   },
   {
-    slug: "supergift-diwali-corporate-gifting",
+    slug: "super-gift-card-diwali-gifting",
     sourceUrl: "https://budgetree.in/blog/super-gift-card-diwali-gifting",
     image: "/images/live/super.jpeg",
     title: "Diwali Gifting Is Changing: Why SuperGift Card Is Becoming a Smarter Choice for Businesses",
@@ -198,7 +198,7 @@ export const POSTS: Post[] = [
     ],
   },
   {
-    slug: "imps-vs-neft-vs-rtgs",
+    slug: "imps-vs-neft-vs-rtgs-difference-limits-charges-which-one-is-best",
     sourceUrl: "https://budgetree.in/blog/imps-vs-neft-vs-rtgs-difference-limits-charges-which-one-is-best",
     image: "/images/live/blog-payout-apis.png",
     title: "IMPS vs NEFT vs RTGS: Difference, Limits, Charges & Which One Is Best?",
@@ -214,7 +214,7 @@ export const POSTS: Post[] = [
     ],
   },
   {
-    slug: "why-budgetree-top-loyalty-upi-qr",
+    slug: "why-budgetree-is-a-top-loyalty-company-in-india-with-upi-cashback-qr-cashback-loyalty",
     sourceUrl: "https://budgetree.in/blog/why-budgetree-is-a-top-loyalty-company-in-india-with-upi-cashback-qr-cashback-loyalty",
     image: "/images/live/blog-loyalty-best.png",
     title: "Why Budgetree is a Top Loyalty Company in India with UPI Cashback & QR Cashback Loyalty",
@@ -230,7 +230,7 @@ export const POSTS: Post[] = [
     ],
   },
   {
-    slug: "best-loyalty-program-company-india",
+    slug: "looking-for-the-best-loyalty-program-company-in-india-discover-why-budgetree-is-dominating-the-market-with-instant-upi-rewards-automated-corporate-gifting-and-the-ultimate-rest-based-gift-card-api",
     sourceUrl: "https://budgetree.in/blog/looking-for-the-best-loyalty-program-company-in-india-discover-why-budgetree-is-dominating-the-market-with-instant-upi-rewards-automated-corporate-gifting-and-the-ultimate-rest-based-gift-card-api",
     image: "/images/live/blog-loyalty-best.png",
     title: "Looking for the best loyalty program company in India? Discover why Budgetree is dominating the market with instant UPI rewards, automated corporate gifting, and the ultimate REST-based Gift Card API",
@@ -246,7 +246,7 @@ export const POSTS: Post[] = [
     ],
   },
   {
-    slug: "loyalty-in-india-trends",
+    slug: "loyalty-in-india-trends-and-top-loyalty-programs",
     sourceUrl: "https://www.budgetree.in/blog/loyalty-in-india-trends-and-top-loyalty-programs",
     image: "/images/live/blog-future.png",
     title: "Loyalty in India: Trends and Top Loyalty Programs",
@@ -262,10 +262,10 @@ export const POSTS: Post[] = [
     ],
   },
   {
-    slug: "employee-engagement-rewards-simplified",
+    slug: "employee-engagement-rewards-simplified-budgetree",
     sourceUrl: "https://www.budgetree.in/blog/employee-engagement-rewards-simplified-budgetree",
     image: "/images/live/blog-rewards.png",
-    title: "Employee Engagement & Rewards – Simplified with Budgetree",
+    title: "Employee Engagement & Rewards - Simplified with Budgetree",
     category: "Employee Engagement",
     date: "Mar 19, 2026",
     read: "1 min read",
@@ -278,7 +278,7 @@ export const POSTS: Post[] = [
     ],
   },
   {
-    slug: "budgetree-insights-corporate-gifting-2025",
+    slug: "budgetree-insights-vol-13-corporate-gifting-incentives",
     sourceUrl: "https://www.budgetree.in/blog/budgetree-insights-vol-13-corporate-gifting-incentives",
     image: "/images/live/super.jpeg",
     title: "Budgetree Insights Vol. 13: Trends Redefining Corporate Gifting & Incentives",
@@ -294,7 +294,7 @@ export const POSTS: Post[] = [
     ],
   },
   {
-    slug: "automobile-upi-rewards",
+    slug: "driving-customer-loyalty-automobile-upi-rewards",
     sourceUrl: "https://budgetree.in/blog/driving-customer-loyalty-automobile-upi-rewards",
     image: "/images/live/blog-engage.png",
     title: "Driving Customer Loyalty in the Automobile Industry with UPI Rewards",
@@ -310,7 +310,7 @@ export const POSTS: Post[] = [
     ],
   },
   {
-    slug: "stress-free-workspaces-employee-wellbeing",
+    slug: "stress-free-workspaces-loyalty-employee-wellbeing",
     sourceUrl: "https://www.budgetree.in/blog/stress-free-workspaces-loyalty-employee-wellbeing",
     image: "/images/live/blog-rewards.png",
     title: "Stress-Free Workspaces: Loyalty Programs for Employee Well-Being",
@@ -326,7 +326,7 @@ export const POSTS: Post[] = [
     ],
   },
   {
-    slug: "healthcare-provider-loyalty",
+    slug: "loyalty-program-healthcare-providers-budgetree",
     sourceUrl: "https://budgetree.in/blog/loyalty-program-healthcare-providers-budgetree",
     image: "/images/live/blog-loyalty-best.png",
     title: "Loyalty Program for Healthcare Providers (e.g., Gyms, Clinics, Wellness Centers)",
@@ -342,10 +342,10 @@ export const POSTS: Post[] = [
     ],
   },
   {
-    slug: "diwali-gifting-hr-dilemma",
+    slug: "diwali-gifting-hr-dilemma-physical-vs-digital",
     sourceUrl: "https://www.budgetree.in/blog/diwali-gifting-hr-dilemma-physical-vs-digital",
     image: "/images/live/super.jpeg",
-    title: "Diwali Gifting - The HR Dilemma – Physical Gifting vs. Digital Gifting",
+    title: "Diwali Gifting - The HR Dilemma - Physical Gifting vs. Digital Gifting",
     category: "Corporate Gifting",
     date: "Oct 16, 2024",
     read: "3 min read",
@@ -358,7 +358,7 @@ export const POSTS: Post[] = [
     ],
   },
   {
-    slug: "omnichannel-loyalty-digital-in-store",
+    slug: "omnichannel-loyalty-bridging-digital-in-store",
     sourceUrl: "https://budgetree.in/blog/omnichannel-loyalty-bridging-digital-in-store",
     image: "/images/live/blog-future.png",
     title: "Omnichannel Loyalty: Bridging the Gap Between Digital and In-Store Experiences",
@@ -374,7 +374,7 @@ export const POSTS: Post[] = [
     ],
   },
   {
-    slug: "future-of-corporate-gifting",
+    slug: "future-of-corporate-gifting-budgetree",
     sourceUrl: "https://www.budgetree.in/blog/future-of-corporate-gifting-budgetree",
     image: "/images/live/super.jpeg",
     title: "The Future of Corporate Gifting",
@@ -402,19 +402,19 @@ export const POSTS: Post[] = [
     accent: "from-lilac/80 to-[#7C5CFF]/60",
     content: [
       {
-        p: "Loyalty in India has moved far beyond stamp cards and points wallets. Today's brands need an ecosystem: one that engages customers, incentivizes channel partners, retains employees and grows revenue — without stitching together five vendors.",
+        p: "Loyalty in India has moved far beyond stamp cards and points wallets. Today's brands need an ecosystem: one that engages customers, incentivizes channel partners, retains employees and grows revenue - without stitching together five vendors.",
       },
       {
         h: "An ecosystem, not a points wallet",
-        p: "Budgetree unifies RewardX, LoyaltyX, UPI Cash Tokens, Payouts and Bill Payments under one dashboard, one API and one catalog. A customer earns on purchase, a dealer earns on volume and an employee earns on a milestone — all settled over the same rails.",
+        p: "Budgetree unifies RewardX, LoyaltyX, UPI Cash Tokens, Payouts and Bill Payments under one dashboard, one API and one catalog. A customer earns on purchase, a dealer earns on volume and an employee earns on a milestone - all settled over the same rails.",
       },
       {
         h: "Instant is the new loyal",
-        p: "The programs that win are the ones that reward in seconds, not statements. UPI cashback that lands before the customer leaves the counter changes how loyalty feels — and how often they come back.",
+        p: "The programs that win are the ones that reward in seconds, not statements. UPI cashback that lands before the customer leaves the counter changes how loyalty feels - and how often they come back.",
       },
       {
         h: "Built for Indian scale",
-        p: "With 10M+ rewards delivered, 175+ countries served and 99.99% uptime, Budgetree is trusted by 250+ enterprises across BFSI, retail, pharma and auto — the reason it consistently ranks among India's top loyalty companies.",
+        p: "With 10M+ rewards delivered, 175+ countries served and 99.99% uptime, Budgetree is trusted by 250+ enterprises across BFSI, retail, pharma and auto - the reason it consistently ranks among India's top loyalty companies.",
       },
     ],
   },
@@ -459,19 +459,19 @@ export const POSTS: Post[] = [
     date: "Sep 4, 2026",
     read: "5 min read",
     excerpt:
-      "Payments are no longer just about moving money. Customers expect every transaction to carry value — and rewards are how modern brands deliver it.",
+      "Payments are no longer just about moving money. Customers expect every transaction to carry value - and rewards are how modern brands deliver it.",
     accent: "from-mint/80 to-[#0EA472]/60",
     content: [
       {
-        p: "As India accelerates its digital transformation, a payment is no longer the end of a customer journey — it's the best moment to start the next one. Every UPI transaction is a chance to reward, re-engage and retain.",
+        p: "As India accelerates its digital transformation, a payment is no longer the end of a customer journey - it's the best moment to start the next one. Every UPI transaction is a chance to reward, re-engage and retain.",
       },
       {
         h: "The convergence",
-        p: "Payments, rewards and loyalty used to live in separate systems. Budgetree converges them: a purchase triggers points, a QR scan triggers cashback, a milestone triggers a payout — all settled instantly over UPI rails.",
+        p: "Payments, rewards and loyalty used to live in separate systems. Budgetree converges them: a purchase triggers points, a QR scan triggers cashback, a milestone triggers a payout - all settled instantly over UPI rails.",
       },
       {
         h: "What this means for your P&L",
-        p: "Brands using reward-linked payments report 30–45% engagement uplifts and materially higher repeat rates, because the incentive arrives at the emotional peak — the moment of purchase — instead of a month-end statement.",
+        p: "Brands using reward-linked payments report 30-45% engagement uplifts and materially higher repeat rates, because the incentive arrives at the emotional peak - the moment of purchase - instead of a month-end statement.",
       },
       {
         p: "Whether you run a bank, a D2C brand or a dealer network, the playbook is the same: make every payment a loyalty event. That's the infrastructure Budgetree exists to provide.",
@@ -491,7 +491,7 @@ export const POSTS: Post[] = [
     accent: "from-sky/80 to-[#3D7BFF]/60",
     content: [
       {
-        p: "Payout automation is now table stakes for marketplaces, gig platforms, NBFCs and logistics companies. The leaders in India — RazorpayX, Cashfree, Paytm, Decentro, Bulkpe and SiriPay — each shine in different corners: breadth of rails, pricing, or vertical depth.",
+        p: "Payout automation is now table stakes for marketplaces, gig platforms, NBFCs and logistics companies. The leaders in India - RazorpayX, Cashfree, Paytm, Decentro, Bulkpe and SiriPay - each shine in different corners: breadth of rails, pricing, or vertical depth.",
       },
       {
         h: "What to evaluate",
@@ -499,7 +499,7 @@ export const POSTS: Post[] = [
       },
       {
         h: "Where Budgetree fits",
-        p: "Budgetree's payout engine is built for reward-flavored disbursements: bulk UPI cash, gift-card value and incentives with maker-checker approvals, auto-retries and audit-ready reports — plus the rewards catalog on top, which pure payout rails don't offer.",
+        p: "Budgetree's payout engine is built for reward-flavored disbursements: bulk UPI cash, gift-card value and incentives with maker-checker approvals, auto-retries and audit-ready reports - plus the rewards catalog on top, which pure payout rails don't offer.",
       },
       {
         p: "Shortlist two or three, run a 500-transfer sandbox test at 2 a.m. (when rails are flakiest), and pick the one your finance team can reconcile without spreadsheets.",
@@ -515,11 +515,11 @@ export const POSTS: Post[] = [
     date: "Sep 4, 2026",
     read: "6 min read",
     excerpt:
-      "UPI changed how India sends and receives money — from kirana stores to enterprise payouts. A plain-English explainer on how it works under the hood.",
+      "UPI changed how India sends and receives money - from kirana stores to enterprise payouts. A plain-English explainer on how it works under the hood.",
     accent: "from-volt/80 to-mint/60",
     content: [
       {
-        p: "Unified Payments Interface (UPI), built by NPCI, lets money move between bank accounts using a simple address — a VPA like name@bank — instead of account numbers and IFSC codes. It runs 24×7, settles in seconds and is free for consumers.",
+        p: "Unified Payments Interface (UPI), built by NPCI, lets money move between bank accounts using a simple address - a VPA like name@bank - instead of account numbers and IFSC codes. It runs 24×7, settles in seconds and is free for consumers.",
       },
       {
         h: "The flow in one breath",
@@ -527,7 +527,7 @@ export const POSTS: Post[] = [
       },
       {
         h: "Why businesses love it",
-        p: "Instant settlement, near-zero friction and universal adoption make UPI the default rail for rewards and payouts too — which is why UPI cash tokens have become India's favorite reward format.",
+        p: "Instant settlement, near-zero friction and universal adoption make UPI the default rail for rewards and payouts too - which is why UPI cash tokens have become India's favorite reward format.",
       },
       {
         p: "Budgetree settles rewards over UPI around the clock, including holidays, with per-link limits, expiry handling and automatic reconciliation of every UTR.",
@@ -543,11 +543,11 @@ export const POSTS: Post[] = [
     date: "Sep 3, 2026",
     read: "7 min read",
     excerpt:
-      "SuperGift Card makes festive corporate gifting simple and personalized — recipients choose what they want, across digital or physical options.",
+      "SuperGift Card makes festive corporate gifting simple and personalized - recipients choose what they want, across digital or physical options.",
     accent: "from-[#FF8AB2]/80 to-[#B44DFF]/60",
     content: [
       {
-        p: "Festive gifting usually means guessing: one sweet box, five hundred opinions. SuperGift Card flips the model — you set the value and the branding; each recipient chooses from top brands they actually love.",
+        p: "Festive gifting usually means guessing: one sweet box, five hundred opinions. SuperGift Card flips the model - you set the value and the branding; each recipient chooses from top brands they actually love.",
       },
       {
         h: "Why it works for festivals",
@@ -558,7 +558,7 @@ export const POSTS: Post[] = [
         p: "Upload a sheet, hit send, and watch delivery and redemption track themselves. HR saves a week of logistics; finance gets one clean invoice instead of forty vendor bills.",
       },
       {
-        p: "For Janmashtami — or Diwali, Holi, onboarding week — SuperGift turns gifting from a logistics project into a two-minute task that people remember.",
+        p: "For Janmashtami - or Diwali, Holi, onboarding week - SuperGift turns gifting from a logistics project into a two-minute task that people remember.",
       },
     ],
   },
@@ -575,7 +575,7 @@ export const POSTS: Post[] = [
     accent: "from-gold/80 to-[#FF8A3D]/60",
     content: [
       {
-        p: "India runs on UPI — billions of transactions a month. Yet most brands treat each payment as an endpoint. UPI Engage treats it as a trigger: every transaction can start a reward, a streak or a surprise.",
+        p: "India runs on UPI - billions of transactions a month. Yet most brands treat each payment as an endpoint. UPI Engage treats it as a trigger: every transaction can start a reward, a streak or a surprise.",
       },
       {
         h: "How it works",
@@ -583,7 +583,7 @@ export const POSTS: Post[] = [
       },
       {
         h: "The compounding effect",
-        p: "Because the reward lands seconds after the payment, the brain links your brand with the win. Merchants using transaction-triggered rewards see visit frequency climb within weeks — loyalty measured in behavior, not points balances.",
+        p: "Because the reward lands seconds after the payment, the brain links your brand with the win. Merchants using transaction-triggered rewards see visit frequency climb within weeks - loyalty measured in behavior, not points balances.",
       },
       {
         p: "Every tap is a conversation. UPI Engage makes sure your brand answers it.",
@@ -607,7 +607,7 @@ export const POSTS: Post[] = [
       },
       {
         h: "Instant beats big",
-        p: "A ₹100 cashback in three seconds outperforms a ₹500 voucher in thirty days. Speed is the feature — it's why UPI-first programs redeem at 2–3x the rate of catalog-only schemes.",
+        p: "A ₹100 cashback in three seconds outperforms a ₹500 voucher in thirty days. Speed is the feature - it's why UPI-first programs redeem at 2-3x the rate of catalog-only schemes.",
       },
       {
         h: "Progress & choice",
@@ -615,7 +615,7 @@ export const POSTS: Post[] = [
       },
       {
         h: "Keep the economics honest",
-        p: "Fund the program from measurable outcomes — repeat rate, retention, referral — and watch dashboards, not vanity metrics. Budgetree ties every rupee rewarded to the behavior it bought, so ROI is a report, not a hope.",
+        p: "Fund the program from measurable outcomes - repeat rate, retention, referral - and watch dashboards, not vanity metrics. Budgetree ties every rupee rewarded to the behavior it bought, so ROI is a report, not a hope.",
       },
     ],
   },
@@ -632,15 +632,15 @@ export const POSTS: Post[] = [
     accent: "from-mint/80 to-[#0EA472]/60",
     content: [
       {
-        p: "India's loyalty landscape is changing rapidly. With UPI the default payment rail, the expectation of immediacy has bled into everything else — including rewards. Monthly point credits feel like a paper statement in a UPI world.",
+        p: "India's loyalty landscape is changing rapidly. With UPI the default payment rail, the expectation of immediacy has bled into everything else - including rewards. Monthly point credits feel like a paper statement in a UPI world.",
       },
       {
         h: "Consumer side",
-        p: "QR cashback on-pack and at-counter turns anonymous buyers into first-party relationships: scan, earn, repeat. The brand finally sees its end consumer — and can reward frequency, not just volume.",
+        p: "QR cashback on-pack and at-counter turns anonymous buyers into first-party relationships: scan, earn, repeat. The brand finally sees its end consumer - and can reward frequency, not just volume.",
       },
       {
         h: "Retailer side",
-        p: "Kirana and distributor loyalty moves from quarterly schemes to instant slabs: every verified invoice earns, every milestone pays out the same day. Trade partners push what pays them fastest — make it you.",
+        p: "Kirana and distributor loyalty moves from quarterly schemes to instant slabs: every verified invoice earns, every milestone pays out the same day. Trade partners push what pays them fastest - make it you.",
       },
       {
         p: "The winners of the next decade will be brands whose loyalty feels like UPI itself: instant, invisible and everywhere. That's the standard Budgetree is built to.",

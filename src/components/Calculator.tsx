@@ -137,7 +137,7 @@ export default function Calculator() {
     <section id="roi" className="relative overflow-hidden bg-base py-24 sm:py-32">
       <div className="pointer-events-none absolute right-0 top-0 h-[420px] w-[420px] rounded-full glow-volt" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-        <SectionTag index="05" label="ROI you can measure" />
+        <SectionTag index="07" label="ROI you can measure" />
         <div className="mt-5 max-w-2xl">
           <Reveal delay={0.05}>
             <h2 className="font-display text-4xl font-bold leading-[1.02] tracking-tight text-fg sm:text-5xl lg:text-6xl">
@@ -149,7 +149,7 @@ export default function Calculator() {
           </Reveal>
           <Reveal delay={0.12}>
             <p className="mt-5 text-base leading-relaxed text-fg/60 sm:text-lg">
-              A live estimate of what automation does to your rewards budget —
+              A live estimate of what automation does to your rewards budget  - 
               no sales call required.
             </p>
           </Reveal>
@@ -195,7 +195,7 @@ export default function Calculator() {
               <p className="rounded-2xl bg-line/5 p-4 text-xs leading-relaxed text-fg/50">
                 Estimates assume 6 min of manual effort saved per reward at
                 ₹450/hr blended cost, plus retention gains modeled from
-                BudgeTree customer benchmarks.
+                Budgetree customer benchmarks.
               </p>
             </div>
 

@@ -2,7 +2,7 @@
 
 import { cn } from "./ui";
 
-/* Official BudgeTree wordmark on a white pill so it pops in both themes */
+/* Official Budgetree wordmark on a white pill so it pops in both themes */
 export default function Logo({
   className,
   imgClassName,
@@ -19,7 +19,7 @@ export default function Logo({
     >
       <img
         src="/images/budgetree-logo.png"
-        alt="BudgeTree"
+        alt="Budgetree"
         className={cn("h-5 w-auto sm:h-6", imgClassName)}
         draggable={false}
       />

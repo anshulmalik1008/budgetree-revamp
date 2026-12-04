@@ -27,7 +27,7 @@ export default function SfaVisual() {
   const idx = tick % names.length;
 
   return (
-    <Frame title="BudgeTree SFA · Today's beat · Delhi North">
+    <Frame title="Budgetree SFA · Today's beat · Delhi North">
       <div className="p-3 sm:p-4">
         <div className="relative overflow-hidden rounded-xl border border-line/10 bg-base/60">
           <svg viewBox="0 0 400 230" className="block w-full">

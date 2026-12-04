@@ -21,7 +21,7 @@ export default function TargetVisual() {
   const pct = pctSeq[i];
 
   return (
-    <Frame title="BudgeTree Targets · Q3 · National">
+    <Frame title="Budgetree Targets · Q3 · National">
       <div className="p-3 sm:p-4">
         <div className="grid gap-3 sm:grid-cols-[170px_1fr]">
           <div className="flex flex-col items-center justify-center rounded-xl border border-line/10 bg-sunken/40 p-3">

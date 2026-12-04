@@ -21,10 +21,10 @@ export async function generateMetadata({
   if (!product) return {};
 
   return {
-    title: `${product.name} | BudgeTree`,
+    title: `${product.name}`,
     description: product.description,
     openGraph: {
-      title: `${product.name} | BudgeTree`,
+      title: `${product.name}`,
       description: product.tagline,
     },
   };

@@ -28,7 +28,7 @@ const COUNTRIES: Record<Region, string[]> = {
   Oceania: ["Australia", "New Zealand", "Fiji"],
 };
 
-const USER_SIZES = ["1–50", "51–200", "201–1,000", "1,001–5,000", "5,000+"];
+const USER_SIZES = ["1-50", "51-200", "201-1,000", "1,001-5,000", "5,000+"];
 const SOLUTIONS = [
   "Dealer & Channel Loyalty",
   "UPI Cashtoken Program",
@@ -102,7 +102,7 @@ export default function ContactPage() {
               >
                 Fly high with{" "}
                 <span className="font-serifit font-normal italic text-acc">
-                  BudgeTree.
+                  Budgetree.
                 </span>
               </motion.h1>
               <motion.p
@@ -112,7 +112,7 @@ export default function ContactPage() {
                 className="mt-5 max-w-md text-base leading-relaxed text-fg/65 sm:text-lg"
               >
                 Intelligent rewards & seamless payouts for employees, customers
-                and partners — with expert guidance from first call to launch.
+                and partners - with expert guidance from first call to launch.
               </motion.p>
 
               <motion.ul
@@ -123,7 +123,7 @@ export default function ContactPage() {
               >
                 {[
                   { icon: Mail, t: "support@budgetree.in", s: "Sales, support & partnerships" },
-                  { icon: Phone, t: "+91 9193911100", s: "Mon–Sat · 9:30–18:30 IST" },
+                  { icon: Phone, t: "+91 9193911100", s: "Mon-Sat · 9:30-18:30 IST" },
                   { icon: MapPin, t: "Greater Noida west , India",  },
                 ].map((c) => (
                   <li
@@ -143,7 +143,7 @@ export default function ContactPage() {
               <Reveal delay={0.35}>
                 <p className="mt-6 flex items-center gap-2 text-sm text-fg/55">
                   <MessageSquare className="h-4 w-4 text-acc" />
-                  Response within one business day — usually much faster.
+                  Response within one business day - usually much faster.
                 </p>
               </Reveal>
             </div>

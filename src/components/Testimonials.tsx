@@ -8,7 +8,7 @@ import { EASE, Reveal, SectionTag, cn } from "./ui";
 const QUOTES = [
   {
     quote:
-      "BudgeTree made our employee appreciation program effortless. The platform is super user-friendly — our HR team needed zero training.",
+      "Budgetree made our employee appreciation program effortless. The platform is super user-friendly - our HR team needed zero training.",
     name: "Ananya Rao",
     role: "Head of People · BFSI",
     initials: "AR",
@@ -16,7 +16,7 @@ const QUOTES = [
   },
   {
     quote:
-      "Our employees love BudgeTree! We saw a huge increase in engagement thanks to seamless UPI rewards that just land in bank accounts.",
+      "Our employees love Budgetree! We saw a huge increase in engagement thanks to seamless UPI rewards that just land in bank accounts.",
     name: "Vikram Mehta",
     role: "CHRO · Retail",
     initials: "VM",
@@ -32,7 +32,7 @@ const QUOTES = [
   },
   {
     quote:
-      "We replaced three vendors with BudgeTree. Campaign launches went from weeks of coordination to a single afternoon.",
+      "We replaced three vendors with Budgetree. Campaign launches went from weeks of coordination to a single afternoon.",
     name: "Rahul Khanna",
     role: "Growth Head · D2C",
     initials: "RK",
@@ -64,7 +64,7 @@ export default function Testimonials() {
       <div className="dot-grid-dark pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_100%,black,transparent)]" />
       <div className="relative mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div>
-          <SectionTag index="06" label="Customer voices" dark />
+          <SectionTag index="08" label="Customer voices" dark />
           <Reveal delay={0.05}>
             <h2 className="mt-5 font-display text-4xl font-bold leading-[1.02] tracking-tight sm:text-5xl">
               What teams say{" "}
@@ -172,7 +172,7 @@ export default function Testimonials() {
               </AnimatePresence>
             </div>
             <p className="mt-8 text-[11px] font-semibold uppercase tracking-[0.24em] text-paper/35">
-              0{index + 1} — 0{QUOTES.length} · drag or use arrows
+              0{index + 1} - 0{QUOTES.length} · drag or use arrows
             </p>
           </div>
         </Reveal>

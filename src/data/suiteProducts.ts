@@ -87,7 +87,7 @@ export type Product = {
 
 export const categories: { name: Category; blurb: string }[] = [
   { name: "Supply chain", blurb: "Know what you have, where it is, and move it faster." },
-  { name: "Sales execution", blurb: "Plan, visit, sell and hit targets — in the field and online." },
+  { name: "Sales execution", blurb: "Plan, visit, sell and hit targets - in the field and online." },
   { name: "Commercial engine", blurb: "Price, promote and reward with precision and zero leakage." },
 ];
 
@@ -105,7 +105,7 @@ export const products: Product[] = [
     headline: { a: "Warehouses that", em: "sense & execute", b: "in real time." },
     tagline: "A live control layer across inbound, putaway, picking, packing and dispatch.",
     description:
-      "BudgeTree WMS orchestrates every movement on the floor — bin, rack and zone-level control, guided pick paths and dock-aware dispatch — with stock synced to your ERP and order channels across one or many warehouses.",
+      "Budgetree WMS orchestrates every movement on the floor - bin, rack and zone-level control, guided pick paths and dock-aware dispatch - with stock synced to your ERP and order channels across one or many warehouses.",
     stats: [
       { value: 99.5, suffix: "%", decimals: 1, label: "Pick accuracy & dispatch reliability" },
       { value: 2.5, suffix: "x", decimals: 1, label: "Order processing throughput" },
@@ -118,11 +118,11 @@ export const products: Product[] = [
       { icon: "Route", title: "Wave & guided picking", text: "Wave, batch and zone picking with optimised paths that cut walking time and mis-picks." },
       { icon: "Truck", title: "Pack, stage & dispatch", text: "Stage packed orders against carrier cut-offs and release loads only when documents are ready." },
       { icon: "ScanBarcode", title: "RF guns & handhelds", text: "Standard RF scanners and Android handhelds validate item, bin and quantity on every scan." },
-      { icon: "RefreshCw", title: "ERP & channel sync", text: "Bi-directional sync — every receipt, move, pick and dispatch updates stock instantly. No reconciliation." },
+      { icon: "RefreshCw", title: "ERP & channel sync", text: "Bi-directional sync - every receipt, move, pick and dispatch updates stock instantly. No reconciliation." },
     ],
     steps: [
       { title: "Sense", text: "Captures live signals from docks, bins, picks, labour activity and equipment." },
-      { title: "Prioritise", text: "Decides what needs attention first — receiving, replenishment, picking or dispatch." },
+      { title: "Prioritise", text: "Decides what needs attention first - receiving, replenishment, picking or dispatch." },
       { title: "Assign", text: "Distributes tasks by zone load, skill level and shift capacity." },
       { title: "Guide", text: "Guides pick paths, bin sequence and task order to reduce walking and errors." },
       { title: "Validate", text: "Confirms the correct item, bin, quantity and handling rules on every scan." },
@@ -130,7 +130,7 @@ export const products: Product[] = [
     ],
     benefits: [
       "Multi-warehouse and 3PL visibility from one screen",
-      "Only genuine exceptions get flagged — shortages, damages, repeat mis-picks",
+      "Only genuine exceptions get flagged - shortages, damages, repeat mis-picks",
       "Slotting that adapts to product velocity automatically",
       "Works with RF guns, tablets and Android handhelds",
       "FEFO/FIFO and batch rules enforced at pick time",
@@ -140,8 +140,8 @@ export const products: Product[] = [
     faqs: [
       { q: "Does it support wave picking?", a: "Yes. The engine groups orders into waves to maximise bin density and minimise travel time, and also supports batch, zone and cluster picking." },
       { q: "How does slotting work?", a: "We map your warehouse layout and re-slot dynamically based on product velocity so fast-moving SKUs always sit in the easiest-to-reach locations." },
-      { q: "Can we use our existing scanners?", a: "Yes — standard RF guns and modern Android handhelds are supported for scanning, validation and task management." },
-      { q: "Will it connect to our ERP?", a: "BudgeTree WMS syncs bi-directionally with ERPs and order channels through APIs, so stock and order status stay accurate at all times." },
+      { q: "Can we use our existing scanners?", a: "Yes - standard RF guns and modern Android handhelds are supported for scanning, validation and task management." },
+      { q: "Will it connect to our ERP?", a: "Budgetree WMS syncs bi-directionally with ERPs and order channels through APIs, so stock and order status stay accurate at all times." },
     ],
   },
 
@@ -158,7 +158,7 @@ export const products: Product[] = [
     headline: { a: "Field sales that", em: "plans, visits & sells", b: "on autopilot." },
     tagline: "AI-assisted beats, geo-validated visits and offline order booking.",
     description:
-      "Give every rep a smart daily plan and every manager live visibility. BudgeTree SFA covers beat planning, outlet visits, order booking, merchandising audits and target tracking — and syncs straight into OMS, inventory and incentives.",
+      "Give every rep a smart daily plan and every manager live visibility. Budgetree SFA covers beat planning, outlet visits, order booking, merchandising audits and target tracking - and syncs straight into OMS, inventory and incentives.",
     stats: [
       { value: 35, suffix: "%", label: "More productive calls per day" },
       { value: 2, suffix: "x", label: "Faster order capture in outlet" },
@@ -167,9 +167,9 @@ export const products: Product[] = [
     ],
     outcomesNote: "Typical outcomes seen in FMCG & distribution field teams.",
     features: [
-      { icon: "Route", title: "Beat & route planning", text: "Auto-built daily beats by outlet class, potential and distance — with visit frequency rules." },
+      { icon: "Route", title: "Beat & route planning", text: "Auto-built daily beats by outlet class, potential and distance - with visit frequency rules." },
       { icon: "MapPin", title: "Geo-tagged visits & attendance", text: "Selfie + GPS check-ins, time-in-outlet and route adherence tracked without paperwork." },
-      { icon: "Smartphone", title: "Offline-first order booking", text: "Book orders, capture stock and collect payments with no network — it syncs the moment you're back." },
+      { icon: "Smartphone", title: "Offline-first order booking", text: "Book orders, capture stock and collect payments with no network - it syncs the moment you're back." },
       { icon: "Store", title: "Retailer & outlet master", text: "Onboard retailers in minutes with KYC, geo-fence and classification, linked to distributors." },
       { icon: "Camera", title: "Merchandising & photo audits", text: "Shelf-share, planogram and POSM audits with image recognition and instant scoring." },
       { icon: "Sparkles", title: "AI nudges for every visit", text: "Suggested orders, scheme reminders and next-best-actions so reps pitch what actually sells." },
@@ -177,7 +177,7 @@ export const products: Product[] = [
     steps: [
       { title: "Plan the beat", text: "System builds an optimised route for the day based on outlet value, last visit and targets." },
       { title: "Check in", text: "Geo-validated check-in with attendance and time-in-outlet recorded automatically." },
-      { title: "Capture", text: "Orders, stock levels, collections, competitor intel and shelf photos — all in one flow." },
+      { title: "Capture", text: "Orders, stock levels, collections, competitor intel and shelf photos - all in one flow." },
       { title: "Sync", text: "Orders flow to OMS and distributors instantly; stock and schemes update in real time." },
       { title: "Review & coach", text: "ASMs and RSMs see live dashboards for target vs achievement and coach on the spot." },
     ],
@@ -191,10 +191,10 @@ export const products: Product[] = [
     ],
     related: ["target-management", "order-management", "incentive-management"],
     faqs: [
-      { q: "Does the app work without internet?", a: "Yes. The mobile app is offline-first — beats, outlet data, prices and schemes are cached, and every action syncs automatically when connectivity returns." },
+      { q: "Does the app work without internet?", a: "Yes. The mobile app is offline-first - beats, outlet data, prices and schemes are cached, and every action syncs automatically when connectivity returns." },
       { q: "How are visits validated?", a: "Each visit uses GPS geo-fencing plus an optional selfie or shelf photo, so managers can trust time-in-outlet and route adherence." },
-      { q: "Can it connect to our DMS or ERP?", a: "Yes. SFA orders flow into the BudgeTree OMS and can be pushed to your existing DMS, ERP or CRM via APIs." },
-      { q: "Can reps see their incentives?", a: "Absolutely — target progress and projected incentive earnings are shown live, which is one of the strongest drivers of daily activity." },
+      { q: "Can it connect to our DMS or ERP?", a: "Yes. SFA orders flow into the Budgetree OMS and can be pushed to your existing DMS, ERP or CRM via APIs." },
+      { q: "Can reps see their incentives?", a: "Absolutely - target progress and projected incentive earnings are shown live, which is one of the strongest drivers of daily activity." },
     ],
   },
 
@@ -211,7 +211,7 @@ export const products: Product[] = [
     headline: { a: "Every order,", em: "orchestrated", b: "from click to cash." },
     tagline: "One engine for orders, pricing, fulfilment and returns across every channel.",
     description:
-      "Capture orders from the field app, dealer portal, web, phone and EDI in one place. BudgeTree OMS validates credit and pricing, routes fulfilment to the right warehouse and manages returns and exceptions end to end.",
+      "Capture orders from the field app, dealer portal, web, phone and EDI in one place. Budgetree OMS validates credit and pricing, routes fulfilment to the right warehouse and manages returns and exceptions end to end.",
     stats: [
       { value: 3, suffix: "x", label: "Faster order processing" },
       { value: 98.5, suffix: "%", decimals: 1, label: "Order accuracy at dispatch" },
@@ -223,7 +223,7 @@ export const products: Product[] = [
       { icon: "Network", title: "Omni-channel order capture", text: "Field app, dealer portal, web, phone, marketplace and EDI orders land in one unified queue." },
       { icon: "ShieldCheck", title: "Credit & price validation", text: "Orders are checked against credit limits, price lists and scheme rules before they confirm." },
       { icon: "Workflow", title: "Approval workflows", text: "Configurable multi-level approvals for discounts, credit overrides and large orders." },
-      { icon: "Warehouse", title: "Smart fulfilment routing", text: "Picks the best warehouse by stock, distance and service level — and splits shipments when needed." },
+      { icon: "Warehouse", title: "Smart fulfilment routing", text: "Picks the best warehouse by stock, distance and service level - and splits shipments when needed." },
       { icon: "RotateCcw", title: "Returns & exceptions", text: "RMA, credit notes, short-shipments and damages handled with clear ownership and SLAs." },
       { icon: "Bell", title: "Live tracking & alerts", text: "Customers, reps and distributors get proactive status updates at every milestone." },
     ],
@@ -263,9 +263,9 @@ export const products: Product[] = [
     visual: "pim",
     eyebrow: "Product Information Management",
     headline: { a: "One source of truth for", em: "every SKU,", b: "every channel." },
-    tagline: "Create, enrich and syndicate product data once — everywhere, accurately.",
+    tagline: "Create, enrich and syndicate product data once - everywhere, accurately.",
     description:
-      "Stop chasing spreadsheets. BudgeTree PIM keeps your master catalogue — SKUs, variants, attributes, GST and HSN data, pricing hooks and rich media — clean, complete and instantly available to field apps, dealers, ERPs and marketplaces.",
+      "Stop chasing spreadsheets. Budgetree PIM keeps your master catalogue - SKUs, variants, attributes, GST and HSN data, pricing hooks and rich media - clean, complete and instantly available to field apps, dealers, ERPs and marketplaces.",
     stats: [
       { value: 1, label: "Master catalogue for all channels" },
       { value: 5, suffix: "x", label: "Faster new-SKU launches" },
@@ -275,7 +275,7 @@ export const products: Product[] = [
     outcomesNote: "Typical outcomes seen after catalogue consolidation.",
     features: [
       { icon: "Database", title: "Central product master", text: "A single governed catalogue for SKUs, brands, categories, packs and units of measure." },
-      { icon: "Layers", title: "Families & variants", text: "Model sizes, flavours, pack-types and bundles with inheritance — edit once, update all." },
+      { icon: "Layers", title: "Families & variants", text: "Model sizes, flavours, pack-types and bundles with inheritance - edit once, update all." },
       { icon: "Tags", title: "Rich attributes & tax data", text: "Custom attributes plus HSN, GST, barcode (EAN), shelf-life and compliance fields." },
       { icon: "Image", title: "Digital asset library", text: "Images, videos and spec sheets linked to products and versioned automatically." },
       { icon: "Gauge", title: "Completeness scoring", text: "See what is missing per SKU and per channel with rule-based quality checks." },
@@ -298,9 +298,9 @@ export const products: Product[] = [
     ],
     related: ["pricing-management", "inventory-management", "order-management"],
     faqs: [
-      { q: "Can we import our existing catalogue?", a: "Yes — upload Excel/CSV or connect your ERP. Smart mapping and validation clean the data as it comes in." },
+      { q: "Can we import our existing catalogue?", a: "Yes - upload Excel/CSV or connect your ERP. Smart mapping and validation clean the data as it comes in." },
       { q: "Does it handle product variants and bundles?", a: "Yes. Families, variants, combo packs and kits are supported with attribute inheritance." },
-      { q: "Which channels can it publish to?", a: "BudgeTree apps (SFA, dealer portal), ERPs, marketplaces such as Amazon and Flipkart, and your own website through APIs." },
+      { q: "Which channels can it publish to?", a: "Budgetree apps (SFA, dealer portal), ERPs, marketplaces such as Amazon and Flipkart, and your own website through APIs." },
       { q: "Is there approval and version control?", a: "Every change can go through a role-based approval workflow with complete version history and rollback." },
     ],
   },
@@ -318,7 +318,7 @@ export const products: Product[] = [
     headline: { a: "Know what you have,", em: "where it is", b: "and when it expires." },
     tagline: "Real-time stock visibility, intelligent allocation and precise control.",
     description:
-      "BudgeTree Inventory gives you one live picture of stock across warehouses, distributors and channels — tracked down to batch, lot and serial, with AI-driven replenishment that keeps shelves full and capital free.",
+      "Budgetree Inventory gives you one live picture of stock across warehouses, distributors and channels - tracked down to batch, lot and serial, with AI-driven replenishment that keeps shelves full and capital free.",
     stats: [
       { value: 99, suffix: "%", label: "Stock record accuracy" },
       { value: 25, suffix: "%", label: "Lower excess & expiry write-offs" },
@@ -328,10 +328,10 @@ export const products: Product[] = [
     outcomesNote: "Typical outcomes seen in FMCG, pharma and consumer durables.",
     features: [
       { icon: "Boxes", title: "Live multi-location stock", text: "On-hand, in-transit and reserved stock across warehouses, distributors and channels." },
-      { icon: "ScanBarcode", title: "Batch, lot & serial tracking", text: "Trace any unit forward and backward — essential for recalls, warranty and compliance." },
+      { icon: "ScanBarcode", title: "Batch, lot & serial tracking", text: "Trace any unit forward and backward - essential for recalls, warranty and compliance." },
       { icon: "CalendarClock", title: "FEFO / FIFO & expiry control", text: "Nearest-expiry-first allocation and automated alerts before stock turns into write-off." },
       { icon: "Sparkles", title: "AI replenishment", text: "Demand-based reorder points and transfer suggestions tuned to seasonality and lead times." },
-      { icon: "Lock", title: "Reservation & allocation", text: "Allocate stock to orders, schemes and channels with priority rules — no overselling." },
+      { icon: "Lock", title: "Reservation & allocation", text: "Allocate stock to orders, schemes and channels with priority rules - no overselling." },
       { icon: "ClipboardList", title: "Cycle counts & shrinkage", text: "Scheduled counts, variance approvals and shrinkage analytics keep records honest." },
     ],
     steps: [
@@ -352,8 +352,8 @@ export const products: Product[] = [
     related: ["warehouse-management", "order-management", "product-information-management"],
     faqs: [
       { q: "Can we track stock at distributor level?", a: "Yes. Distributor stock and secondary sales can be captured via DMS sync or the SFA app, giving you a complete network view." },
-      { q: "How does replenishment work?", a: "The engine learns demand patterns and lead times, then suggests reorders and inter-warehouse transfers — you approve or auto-approve by rule." },
-      { q: "Does it support serial numbers?", a: "Yes — batch, lot and serial-level tracking are supported with full traceability." },
+      { q: "How does replenishment work?", a: "The engine learns demand patterns and lead times, then suggests reorders and inter-warehouse transfers - you approve or auto-approve by rule." },
+      { q: "Does it support serial numbers?", a: "Yes - batch, lot and serial-level tracking are supported with full traceability." },
       { q: "How are expiry rules handled?", a: "Define FEFO/FIFO per SKU. Alerts, near-expiry discounts and blocked allocation of expired stock are automatic." },
     ],
   },
@@ -371,7 +371,7 @@ export const products: Product[] = [
     headline: { a: "Set targets that cascade,", em: "track them live,", b: "and hit them." },
     tagline: "Hierarchical, time-phased targets with real-time achievement tracking.",
     description:
-      "Turn annual plans into daily clarity. BudgeTree Target Management cascades goals from company to region, area, distributor and rep — by SKU, category, channel and period — and tracks achievement against every one of them in real time.",
+      "Turn annual plans into daily clarity. Budgetree Target Management cascades goals from company to region, area, distributor and rep - by SKU, category, channel and period - and tracks achievement against every one of them in real time.",
     stats: [
       { value: 4, suffix: " levels", label: "Cascade from HQ to individual rep" },
       { value: 22, suffix: "%", label: "Typical lift in target attainment" },
@@ -380,16 +380,16 @@ export const products: Product[] = [
     ],
     outcomesNote: "Typical outcomes seen in FMCG & distribution sales teams.",
     features: [
-      { icon: "Network", title: "Multi-level cascade", text: "Break national targets into region, area, distributor, territory and rep — with top-down and bottom-up flows." },
-      { icon: "Layers", title: "SKU, category & channel goals", text: "Volume, value, lines-per-call, new outlets, focus brands — any KPI you care about." },
+      { icon: "Network", title: "Multi-level cascade", text: "Break national targets into region, area, distributor, territory and rep - with top-down and bottom-up flows." },
+      { icon: "Layers", title: "SKU, category & channel goals", text: "Volume, value, lines-per-call, new outlets, focus brands - any KPI you care about." },
       { icon: "CalendarClock", title: "Time-phased planning", text: "Annual → quarterly → monthly → weekly → daily, with seasonality weighting." },
       { icon: "Gauge", title: "Live achievement tracking", text: "Primary, secondary and field KPIs refresh automatically from OMS and SFA." },
-      { icon: "TrendingUp", title: "Run-rate & forecasts", text: "Projected attainment and required run-rate tell managers where to intervene — today." },
+      { icon: "TrendingUp", title: "Run-rate & forecasts", text: "Projected attainment and required run-rate tell managers where to intervene - today." },
       { icon: "Coins", title: "Linked to incentives", text: "Targets feed the incentive engine directly, so payouts always match performance." },
     ],
     steps: [
       { title: "Define", text: "Set company goals by KPI, product group, channel and period." },
-      { title: "Cascade", text: "Distribute down the hierarchy using history, potential and rules — then fine-tune." },
+      { title: "Cascade", text: "Distribute down the hierarchy using history, potential and rules - then fine-tune." },
       { title: "Assign", text: "Targets reach each rep, ASM and distributor on their app instantly." },
       { title: "Track", text: "Achievement, gap and run-rate update live from every order and visit." },
       { title: "Course-correct", text: "Alerts and reallocation tools help you rebalance before month-end." },
@@ -404,7 +404,7 @@ export const products: Product[] = [
     ],
     related: ["sales-force-automation", "incentive-management", "scheme-and-offers"],
     faqs: [
-      { q: "Can targets be uploaded in bulk?", a: "Yes — upload by Excel or let the system propose a cascade from historical sales and outlet potential." },
+      { q: "Can targets be uploaded in bulk?", a: "Yes - upload by Excel or let the system propose a cascade from historical sales and outlet potential." },
       { q: "Which KPIs are supported?", a: "Sales volume and value, SKU/category mix, coverage, productive calls, lines per call, new outlets, collections and custom KPIs." },
       { q: "What happens when a territory changes mid-month?", a: "Targets can be re-split with pro-rating rules, and achievement history stays intact for incentive calculation." },
       { q: "Is it connected to incentives?", a: "Yes. Target achievement is the input for incentive plans so rewards are calculated and paid without manual effort." },
@@ -422,9 +422,9 @@ export const products: Product[] = [
     visual: "scheme",
     eyebrow: "Scheme & Offers Management",
     headline: { a: "Schemes & offers that", em: "drive volume", b: "without leaking margin." },
-    tagline: "Design, apply and settle trade schemes automatically — with full ROI visibility.",
+    tagline: "Design, apply and settle trade schemes automatically - with full ROI visibility.",
     description:
-      "From buy-X-get-Y to slab discounts and combos, BudgeTree lets you launch region- and outlet-specific schemes in minutes. Offers auto-apply at order time, claims settle automatically, and every rupee is tracked back to ROI.",
+      "From buy-X-get-Y to slab discounts and combos, Budgetree lets you launch region- and outlet-specific schemes in minutes. Offers auto-apply at order time, claims settle automatically, and every rupee is tracked back to ROI.",
     stats: [
       { value: 15, suffix: " min", label: "To launch a new scheme" },
       { value: 100, suffix: "%", label: "Auto-applied at order time" },
@@ -438,10 +438,10 @@ export const products: Product[] = [
       { icon: "ShieldCheck", title: "Budget caps & guardrails", text: "Set spend limits and stacking rules so schemes never overrun or double-dip." },
       { icon: "Zap", title: "Auto-apply at order", text: "Reps and dealers see applicable schemes and the exact benefit right in the cart." },
       { icon: "FileCheck", title: "Claims & settlement", text: "Automated claim generation, validation and credit-note settlement with distributors." },
-      { icon: "Gift", title: "Rewards on top", text: "Add BudgeTree vouchers, gift cards or UPI cash tokens as retailer loyalty incentives." },
+      { icon: "Gift", title: "Rewards on top", text: "Add Budgetree vouchers, gift cards or UPI cash tokens as retailer loyalty incentives." },
     ],
     steps: [
-      { title: "Design", text: "Pick a scheme type, products, slabs, benefit and validity — with live preview." },
+      { title: "Design", text: "Pick a scheme type, products, slabs, benefit and validity - with live preview." },
       { title: "Target", text: "Select the regions, outlets and channels that should see the offer." },
       { title: "Publish", text: "Push to field app, dealer portal and OMS in one click." },
       { title: "Auto-apply", text: "Eligible orders get the benefit automatically, with stacking rules honoured." },
@@ -457,10 +457,10 @@ export const products: Product[] = [
     ],
     related: ["pricing-management", "order-management", "incentive-management"],
     faqs: [
-      { q: "Can multiple schemes apply to one order?", a: "Yes, based on stacking rules you control — exclusive, additive or best-benefit-wins." },
+      { q: "Can multiple schemes apply to one order?", a: "Yes, based on stacking rules you control - exclusive, additive or best-benefit-wins." },
       { q: "How are claims settled?", a: "The system computes eligible benefit per distributor from actual invoices and generates claims or credit notes automatically." },
       { q: "Can schemes be limited by budget?", a: "Absolutely. Set caps by scheme, region or period; the engine stops applying benefit when the cap is reached." },
-      { q: "Can we reward retailers with UPI cash or vouchers?", a: "Yes — scheme achievement can trigger BudgeTree UPI cash tokens, gift cards or loyalty points automatically." },
+      { q: "Can we reward retailers with UPI cash or vouchers?", a: "Yes - scheme achievement can trigger Budgetree UPI cash tokens, gift cards or loyalty points automatically." },
     ],
   },
 
@@ -477,7 +477,7 @@ export const products: Product[] = [
     headline: { a: "Price with", em: "confidence", b: "across every channel and region." },
     tagline: "Multi-level price lists, margin guardrails and effective-dated changes.",
     description:
-      "Manage MRP, PTR, PTD and customer-specific prices from one place. BudgeTree Pricing applies the right price by region, channel and customer group, protects margin with guardrails and shows exactly where value leaks in the price waterfall.",
+      "Manage MRP, PTR, PTD and customer-specific prices from one place. Budgetree Pricing applies the right price by region, channel and customer group, protects margin with guardrails and shows exactly where value leaks in the price waterfall.",
     stats: [
       { value: 1, label: "Price engine for every channel" },
       { value: 3, suffix: "%", label: "Typical margin leakage recovered" },
@@ -497,7 +497,7 @@ export const products: Product[] = [
       { title: "Model", text: "Define price structures and margin rules for each channel and region." },
       { title: "Upload or sync", text: "Bulk update from Excel or ERP; preview impact before publishing." },
       { title: "Approve", text: "Route changes and exceptions through configurable approvals." },
-      { title: "Publish", text: "Prices reach SFA, dealer portal and OMS instantly — on the effective date." },
+      { title: "Publish", text: "Prices reach SFA, dealer portal and OMS instantly - on the effective date." },
       { title: "Analyse", text: "Track realisation, discount leakage and competitive position over time." },
     ],
     benefits: [
@@ -528,30 +528,30 @@ export const products: Product[] = [
     visual: "incentive",
     eyebrow: "Incentive Management",
     headline: { a: "Incentives that motivate,", em: "calculate themselves", b: "& pay instantly." },
-    tagline: "Plan, compute and pay sales incentives — powered by BudgeTree payouts.",
+    tagline: "Plan, compute and pay sales incentives - powered by Budgetree payouts.",
     description:
-      "Design slab, accelerator and team-based plans, compute earnings automatically from live sales, target and SFA data, and disburse instantly via UPI, bank transfer or gift cards using BudgeTree Payouts — with every rupee audit-ready.",
+      "Design slab, accelerator and team-based plans, compute earnings automatically from live sales, target and SFA data, and disburse instantly via UPI, bank transfer or gift cards using Budgetree Payouts - with every rupee audit-ready.",
     stats: [
       { value: 90, suffix: "%", label: "Less time spent on payout calculation" },
       { value: 24, prefix: "<", suffix: "h", label: "From period close to payout" },
       { value: 99.99, suffix: "%", decimals: 2, label: "Payout platform uptime" },
       { value: 0, label: "Disputes from opaque calculations" },
     ],
-    outcomesNote: "Platform uptime reflects BudgeTree payouts; other outcomes are typical for automated incentive programs.",
+    outcomesNote: "Platform uptime reflects Budgetree payouts; other outcomes are typical for automated incentive programs.",
     features: [
-      { icon: "Calculator", title: "Flexible plan builder", text: "Slabs, accelerators, multipliers, caps, gates and team splits — configured without code." },
+      { icon: "Calculator", title: "Flexible plan builder", text: "Slabs, accelerators, multipliers, caps, gates and team splits - configured without code." },
       { icon: "RefreshCw", title: "Auto-calculation", text: "Earnings computed from live OMS, SFA, target and collection data. No spreadsheets." },
       { icon: "Trophy", title: "Leaderboards & gamification", text: "Live rankings, badges and contests keep teams motivated all month, not just at the end." },
       { icon: "Siren", title: "Disputes & adjustments", text: "Raise, review and resolve queries in-app with a full audit trail and approvals." },
-      { icon: "Wallet", title: "Instant payouts", text: "Pay via UPI, bank, wallet or gift cards using BudgeTree Payouts — one rep or thousands." },
+      { icon: "Wallet", title: "Instant payouts", text: "Pay via UPI, bank, wallet or gift cards using Budgetree Payouts - one rep or thousands." },
       { icon: "ShieldCheck", title: "Audit-ready & compliant", text: "Role-based access, versioned plans and reconciled payout reports for finance." },
     ],
     steps: [
-      { title: "Design the plan", text: "Build slabs and rules per role — rep, ASM, distributor salesman or retailer." },
+      { title: "Design the plan", text: "Build slabs and rules per role - rep, ASM, distributor salesman or retailer." },
       { title: "Ingest KPIs", text: "Sales, targets, coverage and collections stream in from the suite." },
       { title: "Calculate", text: "Earnings and projections update daily, visible to the rep on their app." },
       { title: "Approve", text: "Managers review exceptions and adjustments before release." },
-      { title: "Pay", text: "Bulk payout to UPI, bank or gift cards — reconciled automatically." },
+      { title: "Pay", text: "Bulk payout to UPI, bank or gift cards - reconciled automatically." },
     ],
     benefits: [
       "Reps see projected earnings every day",
@@ -563,10 +563,10 @@ export const products: Product[] = [
     ],
     related: ["target-management", "sales-force-automation", "scheme-and-offers"],
     faqs: [
-      { q: "How are incentives paid out?", a: "Through BudgeTree Payouts — instant UPI, bank transfer, wallet or gift cards, with bulk upload or fully automated runs." },
+      { q: "How are incentives paid out?", a: "Through Budgetree Payouts - instant UPI, bank transfer, wallet or gift cards, with bulk upload or fully automated runs." },
       { q: "Can we run different plans for different roles?", a: "Yes. Every role, geography or cohort can have its own plan, with effective dates and versioning." },
       { q: "Can reps see their earnings?", a: "Yes. Rep and manager apps show projected incentives and what it takes to reach the next slab." },
-      { q: "Is the process auditable?", a: "Every calculation, adjustment and payout is logged and reconciled — ready for finance and internal audit." },
+      { q: "Is the process auditable?", a: "Every calculation, adjustment and payout is logged and reconciled - ready for finance and internal audit." },
     ],
   },
 ];
@@ -576,9 +576,9 @@ export function getProduct(slug: string) {
 }
 
 export const rewardProducts = [
-  { name: "RewardX", text: "Recognise. Reward. Repeat — instant employee & partner rewards.", href: "https://budgetree.in/product-reward" },
+  { name: "RewardX", text: "Recognise. Reward. Repeat - instant employee & partner rewards.", href: "https://budgetree.in/product-reward" },
   { name: "LoyaltyX", text: "Smart, white-labelled loyalty with a dynamic rewards catalogue.", href: "https://budgetree.in/product-loyaltyx" },
-  { name: "UPI Rewards", text: "Instant cash tokens straight to bank — no app, no sign-up.", href: "https://budgetree.in/product-upireward" },
+  { name: "UPI Rewards", text: "Instant cash tokens straight to bank - no app, no sign-up.", href: "https://budgetree.in/product-upireward" },
   { name: "Payouts", text: "Fast, secure bulk and individual payouts with full compliance.", href: "https://budgetree.in/product-payout" },
   { name: "Gift Card API", text: "350+ digital gift cards with up to 54% discounts, delivered in 24h.", href: "https://budgetree.in/gift-card-api" },
 ];

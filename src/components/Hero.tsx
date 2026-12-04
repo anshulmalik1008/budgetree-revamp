@@ -227,7 +227,7 @@ type FeedItem = { id: number; icon: FeedIcon; title: string; sub: string };
 const POOL: Array<Omit<FeedItem, "id">> = [
   { icon: "payout", title: "Payout sent · ₹5,000", sub: "Riya S. · UPI · just now" },
   { icon: "gift", title: "Gift card redeemed", sub: "Amazon ₹2,000 · Arjun M." },
-  { icon: "points", title: "+2,400 pts earned", sub: "LoyaltyX · Gold tier" },
+  { icon: "points", title: "+2,400 pts earned", sub: "VyapaarX · Gold tier" },
   { icon: "payout", title: "Bulk payout · 1,200 people", sub: "Diwali Gifting · done" },
   { icon: "gift", title: "Reward delivered", sub: "Myntra ₹1,000 · via SMS" },
   { icon: "points", title: "NPS reward claimed", sub: "Survey · ₹500 UPI cash" },
@@ -241,7 +241,7 @@ const FEED_ICONS: Record<FeedIcon, typeof Wallet> = {
 
 const STATS = [
   { end: 10, suffix: "M+", label: "Rewards marketplace" },
-  { end: 99.99, decimals: 2, suffix: "%", label: "Enterprise uptime" },
+  { end: 500, decimals: 0, suffix: "+", label: "Gift card brands" },
   { end: 24, prefix: "<", suffix: "h", label: "Campaign go-live" },
   
 ];
@@ -485,7 +485,7 @@ export default function Hero() {
             className="mt-6 max-w-xl text-base leading-relaxed text-fg/70 sm:text-lg"
           >
             One platform for campaigns, incentives, UPI rewards, payouts and
-            ROI — launch in under 24 hours and watch engagement compound.
+            ROI - launch in under 24 hours and watch engagement compound.
           </motion.p>
 
           <motion.div
@@ -531,7 +531,7 @@ export default function Hero() {
               {sim === "idle" && (
                 <>
                   <Zap className="h-4 w-4 transition-transform group-hover:scale-125" />
-                  Try it live — send ₹1,000 to the phone
+                  Try it live - send ₹1,000 to the phone
                 </>
               )}
               {sim === "sending" && (
@@ -543,7 +543,7 @@ export default function Hero() {
               {sim === "done" && (
                 <>
                   <Check className="h-4 w-4" />
-                  Delivered in 3s — check the phone
+                  Delivered in 3s - check the phone
                 </>
               )}
             </button>
@@ -668,7 +668,7 @@ export default function Hero() {
             </motion.div>
           </motion.div>
 
-          {/* Floating card A — reward delivered */}
+          {/* Floating card A - reward delivered */}
           <motion.div
             style={{ x: nearX, y: nearY }}
             className="absolute -right-2 -top-4 animate-float sm:right-0"
@@ -687,7 +687,7 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          {/* Floating card B — UPI ring */}
+          {/* Floating card B - UPI ring */}
           <motion.div
             style={{ x: farX, y: farY }}
             className="absolute -left-2 top-2 hidden animate-float2 md:block lg:left-2"
@@ -713,7 +713,7 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          {/* Floating card C — SPIF approval */}
+          {/* Floating card C - SPIF approval */}
           <motion.div
             style={{ x: farX, y: nearY }}
             className="absolute -left-3 bottom-28 hidden animate-float sm:block lg:-left-8"
@@ -744,7 +744,7 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          {/* Floating card D — leaderboard */}
+          {/* Floating card D - leaderboard */}
           <motion.div
             style={{ x: nearX, y: farY }}
             className="absolute -bottom-2 right-0 animate-float2"

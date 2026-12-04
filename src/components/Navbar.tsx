@@ -9,6 +9,7 @@ import {
 import {
   ArrowRight,
   ArrowUpRight,
+  ChevronDown,
   Gift,
   Boxes,
   Truck,
@@ -31,63 +32,15 @@ import { useEffect, useState } from "react";
 import { EASE, Magnetic, cn } from "./ui";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
+import { MenuPanel, type MenuKey } from "./portfolio/MegaMenu";
+import { CATEGORIES, offeringHref } from "@/data/portfolio";
 
-const PRODUCTS = [
-  {
-    icon: Gift,
-    name: "RewardX",
-    slug: "rewardx",
-    desc: "Recognize teams & customers instantly",
-    color: "bg-acc/15 text-acc",
-  },
-  {
-    icon: Sparkles,
-    name: "LoyaltyX",
-    slug: "loyaltyx",
-    desc: "AI-powered loyalty & redemption",
-    color: "bg-grape/15 text-grape",
-  },
-  {
-    icon: Zap,
-    name: "UPI Rewards",
-    slug: "upi-rewards",
-    desc: "Cash tokens straight to bank accounts",
-    color: "bg-honey/15 text-honey",
-  },
-  {
-    icon: Wallet,
-    name: "Payouts",
-    slug: "payouts",
-    desc: "Bulk disbursements at scale",
-    color: "bg-jade/15 text-jade",
-  },
-  {
-    icon: Receipt,
-    name: "Bill Payments",
-    slug: "bill-payments",
-    desc: "Utilities & bills in one flow",
-    color: "bg-azure/15 text-azure",
-  },
-];
-
-const SUITE_PRODUCTS = [
-  { icon: Truck, name: "Warehouse Management", slug: "warehouse-management", desc: "Manage warehouse operations", color: "bg-azure/15 text-azure" },
-  { icon: Boxes, name: "Sales Force Automation", slug: "sales-force-automation", desc: "Empower your sales teams", color: "bg-jade/15 text-jade" },
-  { icon: ClipboardList, name: "Order Management System", slug: "order-management", desc: "Track orders from start to finish", color: "bg-honey/15 text-honey" },
-  { icon: Database, name: "Product Information Management", slug: "product-information-management", desc: "Keep product data organized", color: "bg-grape/15 text-grape" },
-  { icon: PackageCheck, name: "Inventory Management", slug: "inventory-management", desc: "Control stock across locations", color: "bg-acc/15 text-acc" },
-  { icon: Target, name: "Target Management", slug: "target-management", desc: "Set and monitor team targets", color: "bg-azure/15 text-azure" },
-  { icon: Tags, name: "Scheme & Offers", slug: "scheme-and-offers", desc: "Manage promotions and schemes", color: "bg-jade/15 text-jade" },
-  { icon: BadgeIndianRupee, name: "Pricing Management", slug: "pricing-management", desc: "Manage pricing with confidence", color: "bg-honey/15 text-honey" },
-  { icon: Trophy, name: "Incentive Management", slug: "incentive-management", desc: "Reward sales performance", color: "bg-grape/15 text-grape" },
-];
-
-const LINKS = [
-  { label: "The Advantage", href: "/#why" },
-  { label: "Products", href: "/#products", dropdown: true },
-  { label: "Impact Hub", href: "/solutions" },
-  { label: "Insights", href: "/blog" },
-  { label: "Our Story", href: "/about" },
+const LINKS: Array<{ label: string; href: string; menu?: MenuKey }> = [
+  { label: "Products", href: "/platform", menu: "products" },
+  { label: "Solutions", href: "/solutions", menu: "solutions" },
+  { label: "Developers", href: "/developers/docs", menu: "developers" },
+  { label: "Company", href: "/about", menu: "company" },
+  { label: "Pricing", href: "/pricing" },
 ];
 
 const SEARCH_TERMS = [
@@ -144,7 +97,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
-  const [drop, setDrop] = useState(false);
+  const [drop, setDrop] = useState<MenuKey | null>(null);
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
   const { scrollY } = useScroll();
 
@@ -175,12 +128,12 @@ export default function Navbar() {
           className="overflow-hidden bg-volt text-coal"
         >
           <a
-            href="/#products"
+            href="/platform/rewards/reward-store"
             className="mx-auto flex max-w-7xl items-center justify-center gap-2 px-4 py-1.5 text-center text-[11px] font-bold uppercase tracking-[0.18em] sm:text-xs"
           >
             <Sparkles className="h-3.5 w-3.5" />
             <span className="truncate">
-              New · UPI Cash Tokens 2.0 is live — instant, app-free rewards
+              New · Launch your own reward store at zero setup cost
             </span>
             <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
           </a>
@@ -195,80 +148,47 @@ export default function Navbar() {
               : "border-b border-transparent bg-transparent"
           )}
         >
-          <nav className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 py-3 sm:px-6 xl:gap-4">
-            <a href="/" aria-label="BudgeTree home">
+          <nav className="relative mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 py-3 sm:px-6 xl:gap-4">
+            <a href="/" aria-label="Budgetree home">
               <Logo />
             </a>
 
             {/* Desktop links */}
-            <div className="hidden shrink-0 items-center gap-0.5 xl:flex">
-              {LINKS.map((l) =>
-                l.dropdown ? (
-                  <div
-                    key={l.label}
-                    className="relative shrink-0"
-                    onMouseEnter={() => setDrop(true)}
-                    onMouseLeave={() => setDrop(false)}
-                  >
-                    <a
-                      href={l.href}
-                      className="inline-flex items-center whitespace-nowrap rounded-full px-2 py-2 text-[13px] font-medium text-fg/75 transition hover:bg-line/10 hover:text-fg 2xl:px-3 2xl:text-sm"
-                    >
-                      {l.label}
-                    </a>
-                    <AnimatePresence>
-                      {drop && (
-                        <motion.div
-                          initial={{ opacity: 0, y: 12, scale: 0.97 }}
-                          animate={{ opacity: 1, y: 0, scale: 1 }}
-                          exit={{ opacity: 0, y: 8, scale: 0.97 }}
-                          transition={{ duration: 0.22, ease: EASE }}
-                          className="absolute left-1/2 top-full w-[380px] -translate-x-1/2 pt-3"
-                        >
-                                                     <div className="max-h-[min(75vh,640px)] overflow-y-auto rounded-2xl border border-line/10 bg-raise p-2 shadow-card">
-                             <p className="px-3 pb-1 pt-2 text-[10px] font-bold uppercase tracking-widest text-fg/45">Rewards & Payments</p>
-                             {PRODUCTS.map((p, i) => (
-                               <motion.a
-                                 key={p.slug}
-                                 href={`/products/${p.slug}`}
-                                 initial={{ opacity: 0, x: -10 }}
-                                 animate={{ opacity: 1, x: 0 }}
-                                 transition={{ delay: i * 0.025 }}
-                                 onClick={() => setDrop(false)}
-                                 className="group flex items-center gap-3 rounded-xl p-2.5 transition hover:bg-line/5"
-                               >
-                                 <span className={cn("grid h-9 w-9 shrink-0 place-items-center rounded-xl", p.color)}><p.icon className="h-4 w-4" /></span>
-                                 <span><span className="flex items-center gap-1.5 text-sm font-semibold text-fg">{p.name}<ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition group-hover:opacity-100" /></span><span className="block text-xs text-fg/55">{p.desc}</span></span>
-                               </motion.a>
-                             ))}
-                             <div className="my-2 border-t border-line/10" />
-                             <p className="px-3 pb-1 pt-2 text-[10px] font-bold uppercase tracking-widest text-fg/45">Management Suite</p>
-                             {SUITE_PRODUCTS.map((p) => (
-                               <a
-                                 key={p.slug}
-                                 href={`/products/suite/${p.slug}`}
-                                 onClick={() => setDrop(false)}
-                                 className="group flex items-center gap-3 rounded-xl p-2.5 transition hover:bg-line/5"
-                               >
-                                 <span className={cn("grid h-9 w-9 shrink-0 place-items-center rounded-xl", p.color)}><p.icon className="h-4 w-4" /></span>
-                                 <span><span className="flex items-center gap-1.5 text-sm font-semibold text-fg">{p.name}<ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition group-hover:opacity-100" /></span><span className="block text-xs text-fg/55">{p.desc}</span></span>
-                               </a>
-                             ))}
-                           </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                ) : (
+            <div className="hidden shrink-0 items-center gap-0.5 xl:flex" onMouseLeave={() => setDrop(null)}>
+              {LINKS.map((l) => (
+                <div key={l.label} className="relative shrink-0" onMouseEnter={() => setDrop(l.menu ?? null)}>
                   <a
-                    key={l.label}
                     href={l.href}
-                    className="inline-flex items-center whitespace-nowrap rounded-full px-2 py-2 text-[13px] font-medium text-fg/75 transition hover:bg-line/10 hover:text-fg 2xl:px-3 2xl:text-sm"
+                    className={cn(
+                      "inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition hover:bg-line/10 hover:text-fg",
+                      drop === l.menu && l.menu ? "bg-line/10 text-fg" : "text-fg/75"
+                    )}
                   >
                     {l.label}
+                    {l.menu && (
+                      <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", drop === l.menu && "rotate-180")} />
+                    )}
                   </a>
-                )
-              )}
+                </div>
+              ))}
+              <AnimatePresence>
+                {drop && (
+                  <motion.div
+                    key="mega"
+                    initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                    transition={{ duration: 0.2, ease: EASE }}
+                    className="absolute left-1/2 top-full -translate-x-1/2 pt-2"
+                  >
+                    <AnimatePresence mode="wait">
+                      <motion.div key={drop} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }}>
+                        <MenuPanel which={drop} onNavigate={() => setDrop(null)} />
+                      </motion.div>
+                    </AnimatePresence>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
 
             <div className="hidden shrink-0 items-center gap-1.5 xl:flex 2xl:gap-2">
@@ -284,12 +204,6 @@ export default function Navbar() {
                 <span className="hidden rounded-md border border-line/15 px-1.5 py-0.5 text-[10px] font-medium opacity-60 min-[1600px]:inline">⌘K</span>
               </button>
               <ThemeToggle />
-              <a
-                href="/pricing"
-                className="shrink-0 whitespace-nowrap rounded-full px-2 py-2 text-[13px] font-medium text-fg/75 transition hover:text-fg 2xl:px-3 2xl:text-sm"
-              >
-                Pricing
-              </a>
               <a
                 href="/contact"
                 className="rounded-full px-3 py-2 text-sm font-medium text-fg/75 transition hover:text-fg xl:px-4"
@@ -343,7 +257,9 @@ export default function Navbar() {
             <div className="mt-auto space-y-1">
               {[
                 { label: "Home", href: "/" },
-                ...LINKS.filter((l) => !l.dropdown),
+                { label: "Solutions", href: "/solutions" },
+                { label: "Developers", href: "/developers/docs" },
+                { label: "About", href: "/about" },
                 { label: "Pricing", href: "/pricing" },
                 { label: "Contact", href: "/contact" },
               ].map((l, i) => (
@@ -368,22 +284,32 @@ export default function Navbar() {
               >
                 Products <span className="text-xl text-acc">{mobileProductsOpen ? "−" : "+"}</span>
               </button>
-              {mobileProductsOpen && (
-                <div className="space-y-1 py-3">
-                  <p className="px-2 py-2 text-xs font-bold uppercase tracking-widest text-fg/50">Rewards & Payments</p>
-                  {PRODUCTS.map((p) => (
-                    <a key={p.slug} href={`/products/${p.slug}`} onClick={() => setOpen(false)} className="flex items-center gap-3 rounded-xl px-2 py-3 text-sm text-fg/85 hover:bg-line/5">
-                      <p.icon className="h-5 w-5 text-acc" /> {p.name}
-                    </a>
-                  ))}
-                  <p className="px-2 pb-2 pt-4 text-xs font-bold uppercase tracking-widest text-fg/50">Management Suite</p>
-                  {SUITE_PRODUCTS.map((p) => (
-                    <a key={p.slug} href={`/products/suite/${p.slug}`} onClick={() => setOpen(false)} className="flex items-center gap-3 rounded-xl px-2 py-3 text-sm text-fg/85 hover:bg-line/5">
-                      <p.icon className="h-5 w-5 text-acc" /> {p.name}
-                    </a>
-                  ))}
-                </div>
-              )}
+              <AnimatePresence initial={false}>
+                {mobileProductsOpen && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.35, ease: EASE }}
+                    className="overflow-hidden"
+                  >
+                    <div className="space-y-4 py-3">
+                      {CATEGORIES.map((c) => (
+                        <div key={c.slug}>
+                          <a href={`/platform/${c.slug}`} onClick={() => setOpen(false)} className="flex items-center gap-2 px-2 py-1 text-xs font-bold uppercase tracking-widest text-fg/50">
+                            <c.icon className="h-3.5 w-3.5 text-acc" /> {c.name}
+                          </a>
+                          {c.offerings.map((o) => (
+                            <a key={o.slug} href={offeringHref(c.slug, o.slug)} onClick={() => setOpen(false)} className="flex items-center gap-3 rounded-xl px-2 py-2.5 text-sm text-fg/85 hover:bg-line/5">
+                              <o.icon className="h-4 w-4 text-acc" /> {o.name}
+                            </a>
+                          ))}
+                        </div>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
             <motion.a
               href="/demo"

@@ -80,7 +80,7 @@ body {
   color: transparent;
 }
 
-/* Cheap "glow" blobs — radial gradients instead of expensive blur() filters.
+/* Cheap "glow" blobs - radial gradients instead of expensive blur() filters.
    blur() layers force large GPU paints; gradients composite almost for free. */
 .glow-volt {
   background: radial-gradient(circle, rgba(205, 251, 71, 0.16) 0%, rgba(205, 251, 71, 0.05) 45%, transparent 72%);

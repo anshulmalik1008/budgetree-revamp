@@ -21,7 +21,7 @@ export default function LegalPage() {
             {LEGAL.map((l) => (
               <a
                 key={l.slug}
-                href={`/legal/${l.slug}`}
+                href={`/${l.slug.replace(/-/g, "")}`}
                 className="rounded-full border border-line/15 px-4 py-2 text-sm font-semibold text-fg/70 transition hover:border-acc/60 hover:text-fg"
               >
                 {l.title}
@@ -74,7 +74,7 @@ export default function LegalPage() {
                 {LEGAL.map((l) => (
                   <a
                     key={l.slug}
-                    href={`/legal/${l.slug}`}
+                    href={`/${l.slug.replace(/-/g, "")}`}
                     className={cn(
                       "rounded-full border px-4 py-2 text-xs font-bold transition",
                       l.slug === doc.slug
@@ -110,14 +110,14 @@ export default function LegalPage() {
                   <a href="mailto:legal@budgetree.in" className="font-semibold text-acc">
                     legal@budgetree.in
                   </a>{" "}
-                  — we&apos;re happy to clarify anything before you sign up.
+                  - we&apos;re happy to clarify anything before you sign up.
                 </p>
               </Reveal>
               <a
                 href="/demo"
                 className="inline-flex items-center gap-2 rounded-full bg-volt px-6 py-3 font-display text-sm font-bold text-coal shadow-glow transition hover:bg-paper"
               >
-                <ArrowLeft className="h-4 w-4 rotate-180" /> Ready when you are — book a demo
+                <ArrowLeft className="h-4 w-4 rotate-180" /> Ready when you are - book a demo
               </a>
             </div>
           </div>

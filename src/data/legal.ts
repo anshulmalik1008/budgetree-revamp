@@ -12,7 +12,7 @@ export const LEGAL: LegalDoc[] = [
     title: "Privacy Policy",
     updated: "Last updated: 1 September 2026",
     intro:
-      "Budgetree Technology Pvt. Ltd. (\"Budgetree\", \"we\") respects your privacy. This policy explains what we collect, why we collect it, and the choices you have — across our websites, dashboards and reward programs.",
+      "Budgetree Technology Pvt. Ltd. (\"Budgetree\", \"we\") respects your privacy. This policy explains what we collect, why we collect it, and the choices you have - across our websites, dashboards and reward programs.",
     sections: [
       {
         h: "1. Information we collect",
@@ -33,7 +33,7 @@ export const LEGAL: LegalDoc[] = [
       {
         h: "3. Sharing & processors",
         body: [
-          "We share data only with regulated partners required to run the service — payment rails, banks, gift-card brands, SMS/email delivery — under contract, and with authorities where law demands.",
+          "We share data only with regulated partners required to run the service - payment rails, banks, gift-card brands, SMS/email delivery - under contract, and with authorities where law demands.",
           "We never sell personal data. Recipient data belongs to you; we process it strictly on your instructions.",
         ],
       },
@@ -118,8 +118,8 @@ export const LEGAL: LegalDoc[] = [
       {
         h: "2. Loaded reward value",
         body: [
-          "Unclaimed value (rewards never delivered or links expired) is refundable to your original payment method within 7–10 business days of request.",
-          "Delivered rewards — redeemed gift cards, settled UPI cash, dispatched physical gifts — cannot be reversed or refunded, except where a delivery failure is proven on our side.",
+          "Unclaimed value (rewards never delivered or links expired) is refundable to your original payment method within 7-10 business days of request.",
+          "Delivered rewards - redeemed gift cards, settled UPI cash, dispatched physical gifts - cannot be reversed or refunded, except where a delivery failure is proven on our side.",
         ],
       },
       {
@@ -131,7 +131,7 @@ export const LEGAL: LegalDoc[] = [
       {
         h: "4. How to request",
         body: [
-          "Email billing@budgetree.in from your registered address with the invoice or campaign ID. Refunds are processed to the original payment method within 7–10 business days after approval.",
+          "Email billing@budgetree.in from your registered address with the invoice or campaign ID. Refunds are processed to the original payment method within 7-10 business days after approval.",
         ],
       },
     ],
@@ -146,7 +146,7 @@ export const LEGAL: LegalDoc[] = [
       {
         h: "1. General information",
         body: [
-          "Content on this site — including ROI calculators, benchmarks and blog articles — is provided for general information only and does not constitute financial, legal or tax advice. Evaluate outcomes with your own advisors.",
+          "Content on this site - including ROI calculators, benchmarks and blog articles - is provided for general information only and does not constitute financial, legal or tax advice. Evaluate outcomes with your own advisors.",
         ],
       },
       {

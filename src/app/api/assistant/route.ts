@@ -43,8 +43,8 @@ const docs: Document[] = [
     description: s.desc,
     details: [s.tagline, ...s.features.map((f) => f.title + ": " + f.desc),
       ...s.steps.map((x) => x.title + ": " + x.desc)],
-    keywords: [s.slug, "service"], href: "/services/" + s.slug,
-    source: "/services/" + s.slug,
+    keywords: [s.slug, "service"], href: "/" + s.slug,
+    source: "/" + s.slug,
   })),
   ...POSTS.map((p) => ({
     name: p.title, aliases: [p.slug.replace(/-/g, " ")],
@@ -57,8 +57,8 @@ const docs: Document[] = [
     name: p.title, aliases: [p.slug.replace(/-/g, " ")],
     description: p.intro,
     details: p.sections.map((section) => section.h + ": " + section.body.join(" ")),
-    keywords: ["legal", p.slug], href: "/legal/" + p.slug,
-    source: "/legal/" + p.slug,
+    keywords: ["legal", p.slug], href: "/" + p.slug.replace(/-/g, ""),
+    source: "/" + p.slug.replace(/-/g, ""),
   })),
 ];
 

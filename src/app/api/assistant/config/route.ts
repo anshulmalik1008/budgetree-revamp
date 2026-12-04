@@ -10,7 +10,7 @@ export async function GET() {
     phone: process.env.ASSISTANT_SALES_PHONE || "+91 91939 11100",
     email: process.env.ASSISTANT_SALES_EMAIL || "sales@budgetree.in",
     whatsapp: process.env.ASSISTANT_WHATSAPP_NUMBER || "",
-    privacyUrl: "/legal/privacy-policy",
+    privacyUrl: "/privacypolicy",
     demoUrl: "/demo"
   }, { headers: { "Cache-Control": "no-store" } });
 }

@@ -26,7 +26,7 @@ export default function PricingVisual() {
   const ok = margin >= 22;
 
   return (
-    <Frame title="BudgeTree Pricing · Price waterfall · SKU-DT-1000">
+    <Frame title="Budgetree Pricing · Price waterfall · SKU-DT-1000">
       <div className="p-3 sm:p-4">
         <div className="rounded-xl border border-line/10 bg-sunken/40 p-3">
           <div className="flex items-center justify-between">
@@ -74,7 +74,7 @@ export default function PricingVisual() {
                 <span className="flex items-center gap-2 font-display font-semibold">
                   <AnimNum value={l.base + (i === hi ? 1.8 : 0)} prefix="₹" decimals={2} />
                   <span className="text-[9px]" style={{ color: i === hi ? col("jade") : col("fg", 0.3) }}>
-                    {i === hi ? "▲ 2.5%" : "—"}
+                    {i === hi ? "▲ 2.5%" : " - "}
                   </span>
                 </span>
               </div>

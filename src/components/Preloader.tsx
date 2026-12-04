@@ -47,7 +47,7 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
           <Logo />
         </motion.div>
         <span className="hidden text-[11px] font-semibold uppercase tracking-[0.28em] text-paper/50 sm:block">
-          Est. India · 2024
+          Since 2019 · India
         </span>
       </div>
 

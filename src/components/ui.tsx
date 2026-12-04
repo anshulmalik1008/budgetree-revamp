@@ -45,7 +45,7 @@ export function Reveal({
   );
 }
 
-/* Numbered eyebrow like "01 — Why teams switch" */
+/* Numbered eyebrow like "01 - Why teams switch" */
 export function SectionTag({
   index,
   label,

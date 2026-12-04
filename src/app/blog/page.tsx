@@ -43,7 +43,7 @@ export default function BlogPage() {
             transition={{ duration: 0.7, delay: 0.2, ease: EASE }}
             className="mt-5 max-w-xl text-base leading-relaxed text-fg/60 sm:text-lg"
           >
-            Practical perspectives on rewards, loyalty, digital payments and customer engagement — ideas for smarter business growth.
+            Practical perspectives on rewards, loyalty, digital payments and customer engagement - ideas for smarter business growth.
           </motion.p>
 
           <div className="mt-8 flex max-w-xl items-center gap-3 rounded-2xl border border-line/15 bg-raise px-4 py-3 shadow-sm transition focus-within:border-acc/50">

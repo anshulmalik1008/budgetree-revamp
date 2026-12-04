@@ -4,7 +4,7 @@ export const dynamic = "force-dynamic";
 const yes = (ok: boolean) => ok ? "Configured" : "Not configured";
 export default function Health() {
   const items = [
-    ["Chat & site knowledge", "Ready — available without an AI key"],
+    ["Chat & site knowledge", "Ready - available without an AI key"],
     ["Gemini free-tier AI", yes(Boolean(process.env.GEMINI_API_KEY || process.env.GOOGLE_GENERATIVE_AI_API_KEY))],
     ["OpenAI optional AI", yes(Boolean(process.env.OPENAI_API_KEY))],
     ["Azure Indian female speech", yes(Boolean(process.env.AZURE_SPEECH_KEY && process.env.AZURE_SPEECH_REGION))],

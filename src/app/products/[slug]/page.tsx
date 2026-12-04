@@ -28,7 +28,7 @@ export default function ProductPage() {
             Product not found
           </h1>
           <p className="mt-2 text-fg/60">
-            That product doesn&apos;t exist — but these do.
+            That product doesn&apos;t exist - but these do.
           </p>
           <a
             href="/#products"
@@ -307,7 +307,7 @@ export default function ProductPage() {
                         <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-paper/10">
                           <Check className="h-3.5 w-3.5 text-volt" />
                         </span>
-                        {f.title} — {f.desc.split(".")[0]}.
+                        {f.title} - {f.desc.split(".")[0]}.
                       </li>
                     ))}
                   </ul>

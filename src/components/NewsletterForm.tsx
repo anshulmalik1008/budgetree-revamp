@@ -77,7 +77,7 @@ export default function NewsletterForm() {
       </AnimatePresence>
       {status === "error" && (
         <p className="mt-2 text-xs font-semibold text-honey">
-          That email looks off — please check and retry.
+          That email looks off - please check and retry.
         </p>
       )}
     </div>

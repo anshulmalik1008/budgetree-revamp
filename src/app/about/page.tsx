@@ -32,16 +32,16 @@ const STORY = [
   {
     year: "2026", number: "04", label: "An expanding platform",
     title: "Seven years in. More connected than ever.",
-    text: "Our portfolio now spans RewardX, LoyaltyX, payouts, gift-card APIs and enterprise operations. Alongside our established rewards products, we're developing connected experiences across Dealer One, VyapaarX, Omnism and our DMS offering.",
+    text: "Our portfolio now spans channel loyalty on VyapaarX, the Redemption Portal, QR Cashtoken, Payouts, HRMS, Verification APIs, Card Issuance and custom fintech and business software built by our in-house team.",
     tags: ["7 years", "Gift Card API", "Enterprise platforms"],
   },
 ];
 
 const CAPABILITIES = [
-  { icon: Gift, label: "Rewards & Gifting", title: "RewardX", detail: "Digital rewards, points, links, codes and experiences that make recognition easier.", href: "/products/rewardx", number: "01" },
-  { icon: Users, label: "Engagement", title: "LoyaltyX", detail: "Dealer, distributor, retail, customer and employee loyalty programs designed around performance.", href: "/products/loyaltyx", number: "02" },
-  { icon: Zap, label: "Instant incentives", title: "UPI Rewards", detail: "Payment-linked cashback, QR-driven campaigns and direct incentive journeys.", href: "/products/upi-rewards", number: "03" },
-  { icon: Wallet, label: "Business payments", title: "Payouts", detail: "Business disbursements, incentives, vendor payments and operational reconciliation.", href: "/products/payouts", number: "04" },
+  { icon: Gift, label: "Rewards & Gifting", title: "Redemption Portal", detail: "Gift cards of 500+ brands, merchandise, travel, gold and bills - plugged into any app via SDK or API.", href: "/platform/rewards/reward-store", number: "01" },
+  { icon: Users, label: "Engagement", title: "VyapaarX", detail: "Dealer, distributor, retailer and influencer loyalty with sales force automation built in.", href: "/platform/loyalty/channel-loyalty", number: "02" },
+  { icon: Zap, label: "Instant incentives", title: "QR Cashtoken", detail: "Instant cashback through a QR, paid from your own bank account - RBI compliant.", href: "/platform/rewards/qr-cashtoken", number: "03" },
+  { icon: Wallet, label: "Business payments", title: "Payouts", detail: "Business disbursements, incentives, vendor payments and operational reconciliation.", href: "/platform/payments/payouts", number: "04" },
   { icon: CreditCard, label: "Digital marketplace", title: "SiriPay", detail: "Gift cards and gifting experiences across leading consumer categories.", href: "https://siripay.co/", number: "05" },
   { icon: Layers3, label: "Enterprise operations", title: "Management Suite", detail: "Connected workflows for sales, inventory, orders, pricing, targets and incentives.", href: "/#management-suite", number: "06" },
 ];
@@ -156,7 +156,7 @@ export default function AboutPage() {
         <div className="pointer-events-none absolute -right-24 top-4 h-[480px] w-[480px] glow-volt" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.06fr_0.94fr]">
           <div>
-            <SectionTag index="2019 — 2026" label="Our story · Seven years" />
+            <SectionTag index="2019 - 2026" label="Our story · Seven years" />
             <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, ease: EASE }}
               className="mt-7 max-w-3xl font-display text-[clamp(3.15rem,6.1vw,6.4rem)] font-bold leading-[0.99] tracking-[-0.055em] text-fg">
@@ -251,7 +251,7 @@ export default function AboutPage() {
                 <div className="flex items-center gap-2">{STORY.map((x, i) => (
                   <button type="button" key={x.year} onClick={() => setSelectedYear(i)} aria-label={"View " + x.year} className={cn("h-1.5 rounded-full transition-all", i===selectedYear ? "w-8 bg-acc" : "w-2 bg-line/25")} />
                 ))}</div>
-                <span className="text-xs font-semibold text-fg/50">2019 — 2026</span>
+                <span className="text-xs font-semibold text-fg/50">2019 - 2026</span>
               </div>
             </div>
           </div>
@@ -324,7 +324,7 @@ export default function AboutPage() {
           <SectionTag index="04" label="Inside the platform" />
           <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
             <h2 className="max-w-3xl font-display text-4xl font-bold leading-tight text-fg sm:text-5xl">A closer look at <span className="font-serifit font-normal italic text-acc">what we actually build.</span></h2>
-            <p className="max-w-xs text-sm leading-[1.85] text-fg/65">Product interface previews from the Budgetree ecosystem—not generic stock photography.</p>
+            <p className="max-w-xs text-sm leading-[1.85] text-fg/65">Product interface previews from the Budgetree ecosystem - not generic stock photography.</p>
           </div>
           <div className="mt-10"><PortalShowcase /></div>
         </div>

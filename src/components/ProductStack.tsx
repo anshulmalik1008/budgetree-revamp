@@ -238,7 +238,7 @@ const PRODUCTS = [
     id: "rewardx",
     name: "RewardX",
     tagline: "Recognize. Reward. Repeat.",
-    desc: "Effortless employee & customer recognition — auto-linked to email or phone, delivered instantly via email or SMS.",
+    desc: "Effortless employee & customer recognition - auto-linked to email or phone, delivered instantly via email or SMS.",
     features: ["Auto-linked rewards", "Split, stack or redeem", "Instant delivery"],
     bg: "bg-gradient-to-br from-[#1E3527] via-[#14231B] to-[#0C1512]",
     glow: "glow-volt",
@@ -250,7 +250,7 @@ const PRODUCTS = [
     id: "loyaltyx",
     name: "LoyaltyX",
     tagline: "Smart loyalty. Instant rewards.",
-    desc: "AI-powered redemption tailored for every customer, every time — fully white-labeled for your brand.",
+    desc: "AI-powered redemption tailored for every customer, every time - fully white-labeled for your brand.",
     features: ["Plug & play integration", "White-labeled experience", "Dynamic rewards catalog"],
     bg: "bg-gradient-to-br from-[#2A2145] via-[#1C1830] to-[#0C1512]",
     glow: "glow-lilac",
@@ -262,7 +262,7 @@ const PRODUCTS = [
     id: "upi-rewards",
     name: "UPI Rewards",
     tagline: "Instant. Effortless. Secure.",
-    desc: "Cash rewards via UPI in seconds — one link, no app or sign-up. Straight to any bank account.",
+    desc: "Cash rewards via UPI in seconds - one link, no app or sign-up. Straight to any bank account.",
     features: ["Instant UPI transfers", "Frictionless redemption", "Trusted & secure"],
     bg: "bg-gradient-to-br from-[#3A2E14] via-[#241D0E] to-[#0C1512]",
     glow: "glow-gold",
@@ -274,7 +274,7 @@ const PRODUCTS = [
     id: "payouts",
     name: "Payouts",
     tagline: "Fast. Flexible. Trusted.",
-    desc: "Bulk and individual payouts to bank, UPI or wallet — encrypted, compliant and fully transparent.",
+    desc: "Bulk and individual payouts to bank, UPI or wallet - encrypted, compliant and fully transparent.",
     features: ["Lightning-fast disbursal", "UPI · bank · wallet", "Secure & compliant"],
     bg: "bg-gradient-to-br from-[#123527] via-[#0E231C] to-[#0C1512]",
     glow: "glow-mint",
@@ -286,7 +286,7 @@ const PRODUCTS = [
     id: "bill-payments",
     name: "Bill Payments",
     tagline: "Every bill. One flow.",
-    desc: "Utilities, mobile and broadband in a single dashboard — pay your way with UPI, cards or net banking.",
+    desc: "Utilities, mobile and broadband in a single dashboard - pay your way with UPI, cards or net banking.",
     features: ["One-tap bill pay", "Every payment mode", "Real-time tracking"],
     bg: "bg-gradient-to-br from-[#173042] via-[#101F2B] to-[#0C1512]",
     glow: "glow-sky",
@@ -312,13 +312,13 @@ export default function ProductStack() {
           </Reveal>
           <Reveal delay={0.12}>
             <p className="mt-5 text-base leading-relaxed text-fg/60 sm:text-lg">
-              Scroll through the suite — every product shares one dashboard,
+              Scroll through the suite - every product shares one dashboard,
               one API and one catalog. Keep scrolling, they stack.
             </p>
           </Reveal>
         </div>
 
-        {/* Sticky stacking cards — Pine Labs style */}
+        {/* Sticky stacking cards - Pine Labs style */}
         <div className="mt-14 space-y-8 pb-8">
           {PRODUCTS.map((p, i) => (
             <div

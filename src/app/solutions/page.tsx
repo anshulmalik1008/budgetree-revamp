@@ -174,7 +174,7 @@ export default function SolutionsPage() {
                   <div>
                     <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-fg/45">
                       <Sparkles className="h-4 w-4 text-acc" />
-                      How BudgeTree makes it effortless
+                      How Budgetree makes it effortless
                     </p>
                     <div className="mt-4 space-y-3">
                       {sol.how.map((h, i) => (

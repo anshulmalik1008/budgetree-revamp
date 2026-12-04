@@ -204,7 +204,7 @@ export const SOLUTIONS: Solution[] = [
     id: "consumer",
     label: "Consumer Goods",
     icon: Package,
-    intro: "See your end consumer — and reward every pack.",
+    intro: "See your end consumer - and reward every pack.",
     bullets: [
       "Pack-to-consumer QR cashback",
       "Retailer & distributor tiers",

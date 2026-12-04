@@ -8,19 +8,19 @@ import { EASE, Reveal, SectionTag, cn } from "./ui";
 const FAQS = [
   {
     q: "How fast can we actually launch?",
-    a: "Most teams go live in under 24 hours. Pick a pre-built template, connect your HRMS or CRM, load funds — and your first campaign is out the same day. Enterprise onboarding with SSO and custom workflows takes 3–5 days.",
+    a: "Most teams go live in under 24 hours. Pick a pre-built template, connect your HRMS or CRM, load funds - and your first campaign is out the same day. Enterprise onboarding with SSO and custom workflows takes 3-5 days.",
   },
   {
     q: "Do reward recipients need to install an app?",
-    a: "No. UPI cash tokens arrive as a secure link over SMS, email or WhatsApp. Recipients tap, verify and receive money straight in their bank account. Gift cards work the same way — zero downloads, zero sign-ups.",
+    a: "No. UPI cash tokens arrive as a secure link over SMS, email or WhatsApp. Recipients tap, verify and receive money straight in their bank account. Gift cards work the same way - zero downloads, zero sign-ups.",
   },
   {
-    q: "Is BudgeTree compliant for Indian enterprises?",
+    q: "Is Budgetree compliant for Indian enterprises?",
     a: "Yes. We handle TDS deduction, GST invoicing, PAN verification and audit trails out of the box. Payouts run over RBI-compliant rails with bank-level encryption, and you get 99.99% uptime SLAs.",
   },
   {
     q: "Can we white-label the experience?",
-    a: "Completely. Your logo, brand colors, custom domains and email templates — recipients only ever see your brand. LoyaltyX even supports fully native in-app redemption SDKs.",
+    a: "Completely. Your logo, brand colors, custom domains and email templates - recipients only ever see your brand. The Redemption Portal even plugs into your app through a native SDK.",
   },
   {
     q: "What does pricing look like?",
@@ -28,7 +28,7 @@ const FAQS = [
   },
   {
     q: "Which tools does it integrate with?",
-    a: "30+ native integrations including HubSpot, Salesforce, Zoho, Workday, BambooHR, Typeform and Google Sheets — plus a full REST API, webhooks and Zapier/Make connectors for anything custom.",
+    a: "30+ native integrations including HubSpot, Salesforce, Zoho, Workday, BambooHR, Typeform and Google Sheets - plus a full REST API, webhooks and Zapier/Make connectors for anything custom.",
   },
 ];
 
@@ -39,7 +39,7 @@ export default function Faq() {
     <section id="faq" className="relative bg-base pb-24 sm:pb-32">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
-          <SectionTag index="08" label="FAQ" />
+          <SectionTag index="09" label="FAQ" />
           <Reveal delay={0.05}>
             <h2 className="mt-5 font-display text-4xl font-bold leading-[1.02] tracking-tight text-fg sm:text-5xl">
               Questions?{" "}
@@ -51,7 +51,7 @@ export default function Faq() {
           <Reveal delay={0.12}>
             <p className="mt-5 max-w-sm leading-relaxed text-fg/60">
               Everything teams usually ask before switching. Still curious?
-              Talk to a human — we reply within hours, not days.
+              Talk to a human - we reply within hours, not days.
             </p>
           </Reveal>
           <Reveal delay={0.16}>

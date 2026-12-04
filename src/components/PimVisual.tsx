@@ -55,7 +55,7 @@ export default function PimVisual() {
   const cycle = useTick(CYCLE_MS, 1000);
 
   return (
-    <Frame title="BudgeTree PIM · Product master · SKU-DT-1000">
+    <Frame title="Budgetree PIM · Product master · SKU-DT-1000">
       <div key={cycle} className="grid gap-3 p-3 sm:grid-cols-[1.25fr_1fr] sm:p-4">
         {/* product card */}
         <div className="rounded-xl border border-line/10 bg-sunken/40 p-3">

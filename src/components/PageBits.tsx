@@ -20,7 +20,7 @@ export function CtaBand() {
               </span>
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-fg/60 sm:text-lg">
-              Book a 15-minute demo or talk to our team — most clients go live
+              Book a 15-minute demo or talk to our team - most clients go live
               in under 24 hours.
             </p>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-4">

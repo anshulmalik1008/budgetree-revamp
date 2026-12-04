@@ -26,7 +26,7 @@ export default function InventoryVisual() {
   const lowIdx = lv.findIndex((v) => v < THRESHOLD);
 
   return (
-    <Frame title="BudgeTree Inventory · Network stock · SKU-DT-1000">
+    <Frame title="Budgetree Inventory · Network stock · SKU-DT-1000">
       <div className="p-3 sm:p-4">
         <div className="rounded-xl border border-line/10 bg-sunken/40 p-3">
           <div className="flex items-center justify-between">
