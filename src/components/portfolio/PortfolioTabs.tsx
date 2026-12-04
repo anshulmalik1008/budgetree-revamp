@@ -58,7 +58,7 @@ export default function PortfolioTabs() {
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <p className="max-w-md text-base text-fg/65">
+            <p className="max-w-md text-[15px] text-fg/65">
               Nine product lines, built to work alone or together. Pick what your business needs today and plug in more when you grow.
             </p>
           </Reveal>

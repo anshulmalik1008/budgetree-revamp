@@ -68,7 +68,7 @@ export function SectionHead({ eyebrow, title, desc, tone, center }: { eyebrow: s
       </Reveal>
       {desc && (
         <Reveal delay={0.1}>
-          <p className="mt-4 text-base leading-relaxed text-fg/60">{desc}</p>
+          <p className="mt-4 text-[15px] leading-relaxed text-fg/60">{desc}</p>
         </Reveal>
       )}
     </div>
@@ -175,7 +175,7 @@ export function FaqList({ items, tone }: { items: Faq[]; tone: string }) {
               aria-expanded={on}
               className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left transition hover:bg-line/[0.03]"
             >
-              <span className="text-base font-semibold text-fg">{f.q}</span>
+              <span className="text-[15px] font-semibold text-fg">{f.q}</span>
               <span
                 className="grid h-8 w-8 shrink-0 place-items-center rounded-full transition"
                 style={{ background: on ? bright(tone) : col("line", 0.08), color: on ? "#0B0F0E" : col("fg", 0.6) }}
@@ -334,7 +334,7 @@ export function Stepper({ steps, tone }: { steps: Array<{ title: string; desc: s
             className="relative"
           >
             <span
-              className="relative z-10 grid h-12 w-12 place-items-center rounded-2xl text-base font-bold text-coal shadow-card"
+              className="relative z-10 grid h-12 w-12 place-items-center rounded-2xl text-[15px] font-bold text-coal shadow-card"
               style={{ background: bright(tone) }}
             >
               {i + 1}

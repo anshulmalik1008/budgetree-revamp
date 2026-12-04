@@ -12,6 +12,34 @@ import { CtaBand } from "../PageBits";
 import CategoryVisual from "./CategoryVisual";
 import { CATEGORY_FAQS, INDUSTRY_LIST, PROGRAM_TYPES, getDetails } from "@/data/portfolioDetails";
 import { CapabilityCloud, FaqList, LeadForm, SectionHead, StatsRow, Stepper, SubNav, UseCaseCards } from "./PageKit";
+import { ScreenGallery, screensFor } from "./ProductScreens";
+import Scene3D from "./Scene3D";
+import { ALL_OFFERINGS } from "@/data/portfolio";
+import { bright } from "../shared";
+
+const DELIVERED: Record<string, string[]> = {
+  loyalty: ["Admin console", "Branded member app", "WhatsApp & web", "SDK for your app"],
+  rewards: ["Campaign console", "Email, SMS & WhatsApp", "Claim links & QR", "API & SDK"],
+  payments: ["Payout console", "Bulk file upload", "REST API", "Webhooks"],
+  apis: ["REST APIs", "Sandbox", "Webhooks", "SDKs"],
+  "sales-distribution": ["Manager dashboard", "Android field app", "Works offline", "ERP & DMS sync"],
+  "supply-chain": ["Operations dashboard", "RF & Android handhelds", "ERP sync", "Live reports"],
+  hr: ["HR console", "Employee app", "Email & WhatsApp", "Payroll via Payouts"],
+  gifting: ["Curated catalogue", "Branded packaging", "Pan-India delivery", "One GST invoice"],
+  development: ["Android & iOS", "Web & admin panel", "Indian cloud hosting", "VAPT on request"],
+};
+
+const CONNECTS: Record<string, string[]> = {
+  loyalty: ["reward-store", "qr-cashtoken", "payouts", "verification-apis"],
+  rewards: ["gift-card-api", "payouts", "customer-loyalty", "hrms"],
+  payments: ["verification-apis", "qr-cashtoken", "payroll", "bill-payments"],
+  apis: ["reward-store", "fintech-app", "payouts", "customer-loyalty"],
+  "sales-distribution": ["channel-loyalty", "payouts", "inventory-management", "order-management"],
+  "supply-chain": ["sales-force-automation", "channel-loyalty", "order-management", "erp"],
+  hr: ["rewardx", "payouts", "reward-store", "corporate-gifting"],
+  gifting: ["supergift", "self-serve-portal", "employee-rewards", "rewardx"],
+  development: ["bill-payments", "travel-api", "gift-card-api", "payouts"],
+};
 
 /* ---------------- shared bits ---------------- */
 
@@ -166,7 +194,7 @@ export function CategoryView({ slug }: { slug: string }) {
   const others = CATEGORIES.filter((x) => x.slug !== c.slug);
 
   return (
-    <main className="relative overflow-hidden">
+    <main className="relative overflow-x-clip">
       <section ref={ref} className="relative pb-20 pt-36">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-[700px] dot-grid opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
         <div
@@ -365,8 +393,16 @@ export function OfferingView({ category, slug }: { category: string; slug: strin
   const faqs = d.faqs?.length ? d.faqs : CATEGORY_FAQS[c.slug] ?? [];
   const siblings = c.offerings.filter((x) => x.slug !== o.slug);
   const tone = c.tone;
+  const screens = screensFor(c, o, d);
+  const connects = (CONNECTS[c.slug] ?? [])
+    .filter((x) => x !== o.slug)
+    .map((slug) => ALL_OFFERINGS.find((x) => x.slug === slug))
+    .filter(Boolean)
+    .slice(0, 4) as typeof ALL_OFFERINGS;
 
   const nav = [
+    { id: "overview", label: "Overview" },
+    { id: "screens", label: "Screens" },
     { id: "features", label: "Features" },
     ...(d.useCases?.length ? [{ id: "use-cases", label: "Use cases" }] : []),
     { id: "how-it-works", label: "How it works" },
@@ -375,7 +411,7 @@ export function OfferingView({ category, slug }: { category: string; slug: strin
   ];
 
   return (
-    <main className="relative">
+    <main className="relative overflow-x-clip">
       {/* HERO */}
       <section className="relative overflow-hidden pb-16 pt-32 sm:pt-36">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-[700px] dot-grid opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
@@ -420,8 +456,22 @@ export function OfferingView({ category, slug }: { category: string; slug: strin
             <HeroCtas />
             <TrustRow />
           </div>
-          <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3, duration: 0.8, ease: EASE }}>
-            <CategoryVisual slug={c.slug} offering={o.slug} />
+          <motion.div
+            initial={{ opacity: 0, x: 30, rotateY: -8 }}
+            animate={{ opacity: 1, x: 0, rotateY: 0 }}
+            transition={{ delay: 0.3, duration: 0.9, ease: EASE }}
+            style={{ transformPerspective: 1400 }}
+            className="relative"
+          >
+            <div className="pointer-events-none absolute -inset-8 rounded-full blur-3xl" style={{ background: col(tone, 0.16) }} />
+            <div className="relative">{screens[0].render()}</div>
+            <motion.div
+              className="absolute -bottom-6 -left-6 hidden h-24 w-36 overflow-hidden rounded-2xl border border-line/10 bg-[#F7F6F1] shadow-card sm:block"
+              animate={{ y: [0, -6, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <Scene3D slug={o.slug} tone={tone} />
+            </motion.div>
           </motion.div>
         </div>
         {d.stats && (
@@ -432,6 +482,84 @@ export function OfferingView({ category, slug }: { category: string; slug: strin
       </section>
 
       <SubNav items={nav} tone={tone} />
+
+      {/* OVERVIEW - at a glance */}
+      <section id="overview" className="scroll-mt-32 py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <SectionHead eyebrow="At a glance" title={`${o.name} in one look`} desc={o.short + "."} tone={tone} />
+          <div className="mt-12 grid gap-5 lg:grid-cols-[1.05fr_1fr]">
+            <Reveal>
+              <div className="relative h-[360px] overflow-hidden rounded-[2rem] border border-line/10 bg-[#F7F6F1]">
+                <div className="absolute inset-0 scale-[1.35]">
+                  <Scene3D slug={o.slug} tone={tone} />
+                </div>
+                <span className="absolute bottom-4 left-4 rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#0B0F0E] shadow-sm">
+                  {o.name}
+                </span>
+              </div>
+            </Reveal>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {[
+                { t: "What it is", body: <p className="text-sm leading-relaxed text-fg/65">{o.headline}</p> },
+                {
+                  t: "Who it's for",
+                  body: (
+                    <div className="flex flex-wrap gap-1.5">
+                      {o.who.slice(0, 5).map((w) => (
+                        <span key={w} className="rounded-full px-2.5 py-1 text-xs font-medium" style={{ background: col(tone, 0.12), color: col(tone) }}>
+                          {w}
+                        </span>
+                      ))}
+                    </div>
+                  ),
+                },
+                {
+                  t: "How you get it",
+                  body: (
+                    <ul className="space-y-1.5">
+                      {(DELIVERED[c.slug] ?? []).map((x) => (
+                        <li key={x} className="flex items-center gap-2 text-sm text-fg/70">
+                          <span className="h-1.5 w-1.5 rounded-full" style={{ background: col(tone) }} /> {x}
+                        </li>
+                      ))}
+                    </ul>
+                  ),
+                },
+                {
+                  t: "Works with",
+                  body: (
+                    <div className="space-y-1.5">
+                      {connects.map((x) => (
+                        <a key={x.slug} href={offeringHref(x.category.slug, x.slug)} className="group flex items-center gap-2 text-sm font-medium text-fg/75 hover:text-fg">
+                          <x.icon className="h-4 w-4" style={{ color: col(x.category.tone) }} /> {x.name}
+                          <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition group-hover:opacity-100" />
+                        </a>
+                      ))}
+                    </div>
+                  ),
+                },
+              ].map((b, i) => (
+                <Reveal key={b.t} delay={i * 0.07}>
+                  <div className="h-full rounded-3xl border border-line/10 bg-raise p-6 transition hover:-translate-y-1 hover:shadow-card">
+                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-fg/45">{b.t}</p>
+                    <div className="mt-3">{b.body}</div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SCREENS */}
+      <section id="screens" className="scroll-mt-32 bg-raise/40 py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <SectionHead eyebrow="Product screens" title={`See ${o.name} in action`} desc="The screens your team and your users work with every day." tone={tone} />
+          <div className="mt-12">
+            <ScreenGallery screens={screens} tone={tone} />
+          </div>
+        </div>
+      </section>
 
       {/* FEATURES */}
       <section id="features" className="scroll-mt-32 py-20 sm:py-24">
@@ -466,7 +594,7 @@ export function OfferingView({ category, slug }: { category: string; slug: strin
                     })()}
                   </span>
                   <h3 className={cn("relative mt-5 font-semibold text-fg", i === 0 ? "text-2xl" : "text-lg")}>{f.title}</h3>
-                  <p className={cn("relative mt-2 leading-relaxed text-fg/60", i === 0 ? "max-w-md text-base" : "text-sm")}>{f.desc}</p>
+                  <p className={cn("relative mt-2 leading-relaxed text-fg/60", i === 0 ? "max-w-md text-[15px]" : "text-sm")}>{f.desc}</p>
                   <motion.span
                     className="absolute bottom-0 left-0 h-1"
                     style={{ background: col(tone) }}
@@ -531,27 +659,6 @@ export function OfferingView({ category, slug }: { category: string; slug: strin
           <SectionHead eyebrow="How it works" title="From first call to live in four steps" tone={tone} />
           <div className="mt-14">
             <Stepper steps={o.steps} tone={tone} />
-          </div>
-          <div className="mt-16 grid gap-6 rounded-3xl border border-line/10 bg-base/60 p-7 sm:p-10 lg:grid-cols-[260px_1fr] lg:items-center">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-fg/45">Built for</p>
-              <p className="mt-2 text-xl font-semibold text-fg">Teams that use {o.name}</p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {o.who.map((w, i) => (
-                <motion.span
-                  key={w}
-                  initial={{ opacity: 0, x: -10 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.06 }}
-                  className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium"
-                  style={{ background: col(tone, 0.1), color: col(tone) }}
-                >
-                  <Check className="h-3.5 w-3.5" /> {w}
-                </motion.span>
-              ))}
-            </div>
           </div>
         </div>
       </section>

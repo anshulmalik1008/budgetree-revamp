@@ -46,6 +46,7 @@ html {
 
 body {
   @apply bg-base font-body text-fg antialiased overflow-x-hidden;
+  overflow-x: clip; /* stops decorative glows widening the page without creating a scroll container */
   transition: background-color 0.35s ease, color 0.35s ease;
 }
 

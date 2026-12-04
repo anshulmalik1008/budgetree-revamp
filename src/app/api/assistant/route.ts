@@ -39,7 +39,7 @@ const EXTRA_ALIASES: Record<string, string[]> = {
   "payment-gateway": ["payment gateway", "pg", "collect payments", "payin", "pay in"],
   "recharge": ["mobile recharge", "dth", "रिचार्ज"],
   "gift-card-api": ["gift card api", "giftcard api", "voucher api"],
-  "travel-api": ["travel api", "flight api", "hotel api", "flights", "hotels", "cleartrip"],
+  "travel-api": ["travel api", "flight api", "hotel api", "bus api", "train api", "holiday api", "experience api", "flights", "hotels", "buses", "bus", "train", "trains", "holiday", "holiday packages", "experiences", "cleartrip"],
   "gold-silver-api": ["gold", "silver", "digital gold", "गोल्ड"],
   "merchandise-api": ["merchandise", "products catalogue", "bike", "car", "two wheeler", "four wheeler"],
   "bbps-api": ["bill payment api", "recharge api", "bbps api"],

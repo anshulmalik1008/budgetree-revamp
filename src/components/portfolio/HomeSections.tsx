@@ -64,7 +64,7 @@ export function PlatformOrbit() {
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <p className="mt-6 max-w-lg text-base leading-relaxed text-fg/65">
+            <p className="mt-6 max-w-lg text-[15px] leading-relaxed text-fg/65">
               Your loyalty program, the rewards catalogue, the payouts that settle it, the APIs your app needs and the software your sales team runs on - built by one team, so everything talks to everything.
             </p>
           </Reveal>

@@ -371,7 +371,20 @@ export const DETAILS: Record<string, OfferingDetails> = {
       { title: "Fintech & marketplaces", desc: "Gift cards as perks, referral rewards or a cashback alternative.", tag: "Fintech" },
     ],
   },
-  "travel-api": { capabilities: ["Flight search", "Fare rules", "Booking", "Cancellation", "Hotel availability", "Points + pay"] },
+  "travel-api": {
+    stats: [
+      { value: "6", label: "Travel APIs in one stack" },
+      { value: "Points + pay", label: "Mix points and money" },
+      { value: "Sandbox", label: "Test before you sign" },
+    ],
+    capabilities: ["Flights API", "Bus API", "Train API", "Hotels API", "Holiday packages API", "Experiences API", "Fare rules", "Cancellations & refunds", "Points + pay", "Booking webhooks"],
+    useCases: [
+      { title: "Redeem points on travel", desc: "Let members book flights, hotels and holidays with points.", tag: "Loyalty" },
+      { title: "Travel in your super-app", desc: "Add buses, trains and flights to a payments app.", tag: "Fintech" },
+      { title: "Incentive trips", desc: "Holiday packages and experiences for top performers.", tag: "Sales" },
+      { title: "Corporate travel desk", desc: "Book and manage employee travel from one place.", tag: "Enterprise" },
+    ],
+  },
   "gold-silver-api": { capabilities: ["Live rates", "Buy", "Sell", "Gift", "Points to gold"] },
   "merchandise-api": { capabilities: ["Kitchenware", "Home", "Electronics", "Tech", "Two-wheelers", "Four-wheelers", "Order webhooks"] },
   "bbps-api": { capabilities: ["Bill fetch", "Bill pay", "Recharge", "DTH", "FASTag", "Auto refunds"] },

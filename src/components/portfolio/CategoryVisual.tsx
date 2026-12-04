@@ -101,7 +101,7 @@ function RewardsVisual() {
       <div className="p-4 sm:p-5">
         <div className="mb-3 flex items-center justify-between rounded-xl bg-sunken/70 px-3 py-2">
           <span className="text-xs text-fg/60">Your balance</span>
-          <span className="font-display text-base font-semibold text-grape">
+          <span className="font-display text-[15px] font-semibold text-grape">
             <AnimNum value={48250 - (t % 9) * 1250} /> pts
           </span>
         </div>
@@ -166,13 +166,13 @@ function PaymentsVisual() {
         <div className="mb-3 grid grid-cols-2 gap-2">
           <div className="rounded-xl bg-sunken/70 px-3 py-2">
             <p className="text-[10px] uppercase tracking-wider text-fg/45">Paid today</p>
-            <p className="font-display text-base font-semibold text-jade">
+            <p className="font-display text-[15px] font-semibold text-jade">
               <AnimNum value={1284500 + t * 8350} prefix="₹" />
             </p>
           </div>
           <div className="rounded-xl bg-sunken/70 px-3 py-2">
             <p className="text-[10px] uppercase tracking-wider text-fg/45">Approvals</p>
-            <p className="font-display text-base font-semibold text-fg">Maker-checker</p>
+            <p className="font-display text-[15px] font-semibold text-fg">Maker-checker</p>
           </div>
         </div>
         <div className="space-y-2">
