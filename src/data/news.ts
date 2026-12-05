@@ -1,4 +1,5 @@
 export type Release = {
+  slug: string;
   tag: string;
   title: string;
   summary: string;
@@ -8,7 +9,8 @@ export type Release = {
 };
 
 export const FEATURED_RELEASE: Release = {
-  tag: "Product Launch",
+  slug: "budgetree-launches-14th-edition-employee-engagement-platform",
+    tag: "Product Launch",
   title:
     "Budgetree Launches 14th Edition: One Platform for Employee Rewards, Vouchers & Engagement",
   summary:
@@ -20,6 +22,7 @@ export const FEATURED_RELEASE: Release = {
 
 export const RELEASES: Release[] = [
   {
+    slug: "budgetree-unveils-gift-card-api-350-brands",
     tag: "Product Launch",
     title: "Budgetree Unveils Gift Card API to Issue Digital Gift Cards from 350+ Brands",
     summary:
@@ -29,6 +32,7 @@ export const RELEASES: Release[] = [
     image: "/images/live/news-api.jpg",
   },
   {
+    slug: "budgetree-expands-siripay-global-marketplace-gifting",
     tag: "Company News",
     title: "Budgetree Expands Siripay Gift Cards and Launches Global Marketplace for Corporate Gifting",
     summary:
@@ -38,6 +42,7 @@ export const RELEASES: Release[] = [
     image: "/images/live/news-marketplace.jpg",
   },
   {
+    slug: "budgetree-powers-automobile-loyalty-with-upi-rewards",
     tag: "Industry",
     title: "Budgetree Powers Automobile Customer Loyalty with Instant UPI Rewards",
     summary:
@@ -47,6 +52,7 @@ export const RELEASES: Release[] = [
     image: "/images/live/news-auto.jpg",
   },
   {
+    slug: "budgetree-insights-digital-corporate-gifting-incentives-2025",
     tag: "Insights",
     title: "Budgetree Insights: Digital Rewards and Real-Time Payouts Redefine Corporate Gifting in 2025",
     summary:
@@ -58,3 +64,7 @@ export const RELEASES: Release[] = [
 ];
 
 export const PRESS_EMAIL = "sales@budgetree.in";
+
+
+export const ALL_RELEASES: Release[] = [FEATURED_RELEASE, ...RELEASES];
+export const getRelease = (slug: string) => ALL_RELEASES.find((r) => r.slug === slug);

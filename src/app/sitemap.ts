@@ -1,3 +1,4 @@
+import { ALL_RELEASES } from "@/data/news";
 import type { MetadataRoute } from "next";
 import { INDUSTRIES_FULL } from "@/data/industries";
 import { CATEGORIES } from "@/data/portfolio";
@@ -29,6 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/blog", 0.8, "weekly"),
     ...POSTS.map((p) => page(`/blog/${p.slug}`, 0.6)),
     page("/news-page", 0.5),
+    ...ALL_RELEASES.map((r) => page(`/news-page/${r.slug}`, 0.5)),
     page("/developers/docs", 0.6),
     page("/developers/api-reference", 0.6),
     page("/developers/integration", 0.5),

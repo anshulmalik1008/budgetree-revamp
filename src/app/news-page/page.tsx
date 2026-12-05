@@ -45,7 +45,7 @@ export default function NewsPage() {
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-fg/45">
               Featured release
             </p>
-            <article className="group mt-4 grid overflow-hidden rounded-[2rem] border border-line/10 bg-raise transition hover:border-acc/40 lg:grid-cols-[1.1fr_0.9fr]">
+            <a href={`/news-page/${FEATURED_RELEASE.slug}`} className="block"><article className="group mt-4 grid overflow-hidden rounded-[2rem] border border-line/10 bg-raise transition hover:border-acc/40 lg:grid-cols-[1.1fr_0.9fr]">
               <div className="relative min-h-[260px] overflow-hidden">
                 <img
                   src={FEATURED_RELEASE.image}
@@ -73,7 +73,7 @@ export default function NewsPage() {
                   </span>
                 </p>
               </div>
-            </article>
+            </article></a>
           </Reveal>
         </div>
       </section>
@@ -89,7 +89,7 @@ export default function NewsPage() {
           <div className="mt-4 grid gap-5 sm:grid-cols-2">
             {RELEASES.map((r, i) => (
               <Reveal key={r.title} delay={(i % 2) * 0.08}>
-                <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line/10 bg-raise transition-all duration-300 hover:-translate-y-1.5 hover:border-acc/40">
+                <a href={`/news-page/${r.slug}`} className="block h-full"><article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line/10 bg-raise transition-all duration-300 hover:-translate-y-1.5 hover:border-acc/40">
                   <div className="relative h-48 overflow-hidden">
                     <img
                       src={r.image}
@@ -116,7 +116,7 @@ export default function NewsPage() {
                       </span>
                     </p>
                   </div>
-                </article>
+                </article></a>
               </Reveal>
             ))}
           </div>
