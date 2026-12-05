@@ -14,7 +14,8 @@ import {
   Webhook,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { CATEGORIES, COMPANY_STATS, INDUSTRIES } from "@/data/portfolio";
+import { CATEGORIES, COMPANY_STATS } from "@/data/portfolio";
+import { INDUSTRIES_FULL, productRef } from "@/data/industries";
 import { CountUp, EASE, Reveal, SectionTag, Tilt, cn } from "../ui";
 import { col } from "../shared";
 import Logo from "../Logo";
@@ -177,41 +178,112 @@ export function PlatformOrbit() {
 /* Industries                                                            */
 /* ------------------------------------------------------------------ */
 export function Industries() {
+  const [active, setActive] = useState(INDUSTRIES_FULL[0].slug);
+  const ind = INDUSTRIES_FULL.find((x) => x.slug === active)!;
+  const rail = useRef<HTMLDivElement>(null);
   return (
     <section className="relative py-24 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionTag index="04" label="Industries" />
         <div className="mt-6 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <Reveal>
-            <h2 className="max-w-2xl font-display text-4xl font-bold leading-[1.05] tracking-tight text-fg sm:text-5xl">
-              Built for how <span className="bt-grad-text">your industry</span> sells.
+            <h2 className="max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-tight text-fg sm:text-5xl">
+              Every product works in <span className="bt-grad-text">every industry.</span>
             </h2>
+            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-fg/60">
+              Pick yours to see how loyalty, rewards, payouts, APIs and software come together for it.
+            </p>
           </Reveal>
           <Reveal delay={0.1}>
             <a href="/solutions" className="group inline-flex items-center gap-2 text-sm font-semibold text-fg/75 hover:text-fg">
-              See all solutions <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              All {INDUSTRIES_FULL.length} industries <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
           </Reveal>
         </div>
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {INDUSTRIES.map((ind, i) => (
-            <Reveal key={ind.name} delay={i * 0.06}>
-              <Tilt max={6}>
-                <a
-                  href="/solutions"
-                  className="group relative block h-full overflow-hidden rounded-3xl border border-line/10 bg-raise p-6 transition hover:border-acc/40"
+
+        <div className="mt-10 grid gap-5 lg:grid-cols-[300px_1fr]">
+          {/* industry rail: horizontal chips on phones, list on desktop */}
+          <div ref={rail} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] lg:mx-0 lg:max-h-[560px] lg:flex-col lg:overflow-y-auto lg:px-0 lg:pb-0 lg:pr-2">
+            {INDUSTRIES_FULL.map((x) => {
+              const on = x.slug === active;
+              return (
+                <button
+                  key={x.slug}
+                  type="button"
+                  onClick={(e) => {
+                    setActive(x.slug);
+                    if (window.innerWidth < 1024) e.currentTarget.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+                  }}
+                  className={cn(
+                    "flex shrink-0 items-center gap-2.5 rounded-2xl border px-3.5 py-2.5 text-left text-sm font-medium transition lg:w-full",
+                    on ? "border-transparent text-fg shadow-sm" : "border-line/10 text-fg/60 hover:border-line/25 hover:text-fg"
+                  )}
+                  style={on ? { background: col(x.tone, 0.14), boxShadow: `inset 0 0 0 1px ${col(x.tone, 0.35)}` } : undefined}
                 >
-                  <span className="absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-0 transition duration-500 group-hover:opacity-100 glow-volt" />
-                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-acc/10 text-acc transition group-hover:scale-110 group-hover:bg-volt group-hover:text-coal">
-                    <ind.icon className="h-5 w-5" />
-                  </span>
-                  <p className="mt-5 font-display text-xl font-semibold text-fg">{ind.name}</p>
-                  <p className="mt-2 text-sm text-fg/60">{ind.desc}</p>
-                  <ArrowUpRight className="absolute right-6 top-6 h-5 w-5 text-fg/30 transition group-hover:rotate-45 group-hover:text-acc" />
+                  <x.icon className="h-4 w-4 shrink-0" style={{ color: on ? col(x.tone) : undefined }} />
+                  <span className="whitespace-nowrap lg:whitespace-normal">{x.name}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* active industry */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={ind.slug}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.35, ease: EASE }}
+              className="overflow-hidden rounded-[1.75rem] border p-5 sm:p-8"
+              style={{ background: `linear-gradient(160deg, ${col(ind.tone, 0.12)}, ${col(ind.tone, 0.02)} 60%)`, borderColor: col(ind.tone, 0.2) }}
+            >
+              <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em]" style={{ color: col(ind.tone) }}>
+                    {ind.group}
+                  </p>
+                  <h3 className="mt-2 max-w-xl font-display text-2xl font-bold leading-tight text-fg sm:text-[1.75rem]">{ind.headline}</h3>
+                </div>
+                <a href={`/solutions/${ind.slug}`} className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-fg px-4 py-2 text-sm font-semibold text-base transition hover:bg-volt hover:text-coal">
+                  All {ind.plays.length} use cases <ArrowUpRight className="h-4 w-4" />
                 </a>
-              </Tilt>
-            </Reveal>
-          ))}
+              </div>
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {ind.audiences.map((a) => (
+                  <span key={a} className="rounded-full border border-line/10 bg-raise/60 px-2.5 py-1 text-[11px] font-medium text-fg/70">
+                    {a}
+                  </span>
+                ))}
+              </div>
+              <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                {ind.plays.slice(0, 6).map((p, i) => {
+                  const ref = productRef(p.product)!;
+                  return (
+                    <motion.a
+                      key={p.title}
+                      href={ref.href}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.05 + i * 0.05 }}
+                      className="group flex gap-3 rounded-2xl border border-line/10 bg-raise/80 p-4 transition hover:border-line/25"
+                    >
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl" style={{ background: col(ref.cat.tone, 0.14), color: col(ref.cat.tone) }}>
+                        <ref.offering.icon className="h-[18px] w-[18px]" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-[15px] font-semibold leading-snug text-fg">{p.title}</span>
+                        <span className="mt-1 block text-[13px] leading-relaxed text-fg/55">{p.desc}</span>
+                        <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold" style={{ color: col(ref.cat.tone) }}>
+                          {ref.offering.name} <ArrowRight className="h-3 w-3 transition group-hover:translate-x-0.5" />
+                        </span>
+                      </span>
+                    </motion.a>
+                  );
+                })}
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </section>

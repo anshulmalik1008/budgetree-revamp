@@ -407,3 +407,8 @@ body.bt-loading #budgetree-assistant {
 .bt-on-dark .bt-grad-text {
   background-image: linear-gradient(95deg, #6e9bff 0%, #3ed4e0 45%, #cdfb47 100%);
 }
+/* Grid children may shrink below their content width - stops long words,
+   code samples or wide visuals from pushing a column off small screens */
+main .grid > * {
+  min-width: 0;
+}

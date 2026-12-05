@@ -10,7 +10,8 @@ import { EASE, Magnetic, Reveal, Tilt, cn } from "../ui";
 import { col } from "../shared";
 import { CtaBand } from "../PageBits";
 import CategoryVisual from "./CategoryVisual";
-import { CATEGORY_FAQS, INDUSTRY_LIST, PROGRAM_TYPES, getDetails } from "@/data/portfolioDetails";
+import { CATEGORY_FAQS, PROGRAM_TYPES, getDetails } from "@/data/portfolioDetails";
+import { INDUSTRIES_FULL } from "@/data/industries";
 import { CapabilityCloud, FaqList, LeadForm, SectionHead, StatsRow, Stepper, SubNav, UseCaseCards } from "./PageKit";
 import { ScreenGallery, screensFor } from "./ProductScreens";
 import Scene3D from "./Scene3D";
@@ -202,7 +203,7 @@ export function CategoryView({ slug }: { slug: string }) {
           style={{ background: `radial-gradient(circle, ${col(c.tone, 0.2)} 0%, transparent 70%)` }}
         />
         <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.1fr_1fr]">
-          <div>
+          <div className="min-w-0">
             <Crumbs items={[{ label: "Home", href: "/" }, { label: "Products", href: "/platform" }, { label: c.name }]} />
             <span
               className="mt-6 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] sm:text-[11px]"
@@ -303,7 +304,13 @@ export function CategoryView({ slug }: { slug: string }) {
             <Reveal>
               <p className="mb-4 text-sm font-semibold text-fg/50">Industries we serve</p>
             </Reveal>
-            <CapabilityCloud items={INDUSTRY_LIST} tone={c.tone} />
+            <div className="flex flex-wrap gap-2">
+              {INDUSTRIES_FULL.filter((ind) => ind.plays.some((p) => c.offerings.some((o) => o.slug === p.product))).map((ind) => (
+                <a key={ind.slug} href={`/solutions/${ind.slug}`} className="inline-flex items-center gap-1.5 rounded-full border border-line/15 bg-raise px-3 py-1.5 text-sm text-fg/75 transition hover:border-line/30 hover:text-fg">
+                  <ind.icon className="h-3.5 w-3.5" style={{ color: col(ind.tone) }} /> {ind.name}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -433,7 +440,7 @@ export function OfferingView({ category, slug }: { category: string; slug: strin
           transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
         />
         <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.1fr_1fr]">
-          <div>
+          <div className="min-w-0">
             <Crumbs
               items={[
                 { label: "Home", href: "/" },
@@ -472,7 +479,7 @@ export function OfferingView({ category, slug }: { category: string; slug: strin
             animate={{ opacity: 1, x: 0, rotateY: 0 }}
             transition={{ delay: 0.3, duration: 0.9, ease: EASE }}
             style={{ transformPerspective: 1400 }}
-            className="relative"
+            className="relative min-w-0"
           >
             <div className="pointer-events-none absolute -inset-8 rounded-full blur-3xl" style={{ background: col(tone, 0.16) }} />
             <div className="relative">{screens[0].render()}</div>
@@ -663,6 +670,35 @@ export function OfferingView({ category, slug }: { category: string; slug: strin
           </div>
         </section>
       )}
+
+      {/* INDUSTRY USE CASES - from the industry solutions */}
+      {(() => {
+        const inds = INDUSTRIES_FULL.flatMap((ind) => ind.plays.filter((p) => p.product === o.slug).map((p) => ({ ind, p })));
+        if (!inds.length) return null;
+        return (
+          <section className="py-16 sm:py-20">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6">
+              <SectionHead eyebrow="By industry" title={`${o.name} across industries`} desc="How different industries use it - open an industry for its full playbook." tone={tone} />
+              <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {inds.map(({ ind, p }, i) => (
+                  <Reveal key={ind.slug + p.title} delay={(i % 3) * 0.06}>
+                    <a href={`/solutions/${ind.slug}`} className="group flex h-full gap-3 rounded-2xl border border-line/10 bg-raise p-4 transition hover:border-line/25">
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl" style={{ background: col(ind.tone, 0.14), color: col(ind.tone) }}>
+                        <ind.icon className="h-[18px] w-[18px]" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-[11px] font-semibold uppercase tracking-[0.12em]" style={{ color: col(ind.tone) }}>{ind.name}</span>
+                        <span className="mt-1 block font-semibold leading-snug text-fg">{p.title}</span>
+                        <span className="mt-1 block text-[13px] leading-relaxed text-fg/55">{p.desc}</span>
+                      </span>
+                    </a>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+      })()}
 
       {/* HOW IT WORKS + BUILT FOR */}
       <section id="how-it-works" className="bt-anchor bg-raise/40 py-20 sm:py-24">

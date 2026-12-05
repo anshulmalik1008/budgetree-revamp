@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { INDUSTRIES_FULL } from "@/data/industries";
 import { CATEGORIES } from "@/data/portfolio";
 import { POSTS } from "@/data/blog";
 import { SERVICES } from "@/data/services";
@@ -19,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/", 1, "weekly"),
     page("/platform", 0.9, "weekly"),
     ...CATEGORIES.map((c) => page(`/platform/${c.slug}`, 0.9)),
+    ...INDUSTRIES_FULL.map((i) => page(`/solutions/${i.slug}`, 0.8)),
     ...CATEGORIES.flatMap((c) => c.offerings.map((o) => page(`/platform/${c.slug}/${o.slug}`, 0.8))),
     ...SERVICES.map((s) => page(`/${s.slug}`, 0.8)),
     ...SUITE.map((p) => page(`/products/suite/${p.slug}`, 0.6)),
