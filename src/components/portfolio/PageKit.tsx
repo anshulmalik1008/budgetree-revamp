@@ -6,6 +6,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import type { Faq, Stat, UseCase } from "@/data/portfolioDetails";
 import { EASE, Reveal, cn } from "../ui";
 import { bright, col } from "../shared";
+import { Field, ROLES, SelectField, fieldCls, phoneError } from "@/components/LeadKit";
 
 /* Building blocks shared by the /platform pages */
 
@@ -224,15 +225,25 @@ export function FaqList({ items, tone }: { items: Faq[]; tone: string }) {
   );
 }
 
-/* Hubble-style inline "Talk to us" form, posts to /api/contact */
+/* Inline "Talk to us" form used on every product and industry page, posts to /api/contact */
 export function LeadForm({ product, tone }: { product: string; tone: string }) {
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [err, setErr] = useState("");
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [role, setRole] = useState("");
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     if (fd.get("website")) return; // honeypot
+    const v = (k: string) => String(fd.get(k) || "").trim();
+    const errs: Record<string, string> = {};
+    if (v("name").length < 2) errs.name = "Please share your name.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email"))) errs.email = "Please enter a valid email.";
+    const pe = phoneError(v("phone"));
+    if (pe) errs.phone = pe;
+    setErrors(errs);
+    if (Object.keys(errs).length) return;
     setState("sending");
     setErr("");
     try {
@@ -240,12 +251,14 @@ export function LeadForm({ product, tone }: { product: string; tone: string }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: fd.get("name"),
-          email: fd.get("email"),
-          phone: fd.get("phone"),
-          company: fd.get("company"),
+          name: v("name"),
+          email: v("email"),
+          phone: v("phone"),
+          company: v("company"),
+          role,
+          topic: "Sales enquiry",
           solution: product,
-          message: `${fd.get("message") || "Interested in " + product}${fd.get("company") ? " - " + fd.get("company") : ""}`,
+          message: v("message") || `Interested in ${product}`,
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -257,13 +270,10 @@ export function LeadForm({ product, tone }: { product: string; tone: string }) {
     }
   }
 
-  const input =
-    "w-full rounded-xl border border-line/15 bg-base/60 px-4 py-3 text-sm text-fg outline-none transition placeholder:text-fg/35 focus:border-transparent focus:ring-2";
-
   return (
     <div className="relative overflow-hidden rounded-[2rem] border border-line/10 bg-raise">
       <div className="grid lg:grid-cols-[1fr_1.15fr]">
-        <div className="relative overflow-hidden p-8 sm:p-10" style={{ background: col(tone, 0.1) }}>
+        <div className="relative overflow-hidden p-7 sm:p-10" style={{ background: col(tone, 0.1) }}>
           <motion.div
             className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full"
             style={{ background: `radial-gradient(circle, ${col(tone, 0.35)}, transparent 70%)` }}
@@ -275,17 +285,20 @@ export function LeadForm({ product, tone }: { product: string; tone: string }) {
           </p>
           <h2 className="relative mt-3 text-3xl font-bold leading-tight text-fg">Let&apos;s plan your {product} rollout.</h2>
           <ul className="relative mt-6 space-y-3 text-sm text-fg/70">
-            {["A product specialist replies within one business day", "Walkthrough tailored to your industry", "Sandbox and documentation on request"].map((t) => (
+            {["A product specialist replies within one business day", "Walkthrough set up for your industry", "Sandbox, API docs or a proposal on request"].map((t) => (
               <li key={t} className="flex gap-2.5">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" style={{ color: col(tone) }} /> {t}
               </li>
             ))}
           </ul>
-          <p className="relative mt-8 text-sm text-fg/55">
-            Prefer email? <a href="mailto:sales@budgetree.in" className="font-semibold text-fg underline-offset-4 hover:underline">sales@budgetree.in</a>
-          </p>
+          <div className="relative mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-fg/60">
+            <a href={`/demo?product=${encodeURIComponent(product)}`} className="inline-flex items-center gap-1.5 font-semibold text-fg underline-offset-4 hover:underline">
+              Book a live demo instead <ArrowRight className="h-3.5 w-3.5" />
+            </a>
+            <a href="mailto:sales@budgetree.in" className="font-semibold text-fg/70 underline-offset-4 hover:underline">sales@budgetree.in</a>
+          </div>
         </div>
-        <div className="p-8 sm:p-10">
+        <div className="p-5 sm:p-10">
           <AnimatePresence mode="wait">
             {state === "done" ? (
               <motion.div key="ok" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="flex h-full flex-col items-center justify-center py-10 text-center">
@@ -302,23 +315,34 @@ export function LeadForm({ product, tone }: { product: string; tone: string }) {
                 <p className="mt-2 text-sm text-fg/55">Our team will reach out within one business day.</p>
               </motion.div>
             ) : (
-              <motion.form key="form" onSubmit={submit} className="grid gap-3 sm:grid-cols-2" style={{ ["--tw-ring-color" as string]: col(tone, 0.6) }}>
-                <input name="name" required minLength={2} placeholder="Full name" className={input} />
-                <input name="email" type="email" required placeholder="Work email" className={input} />
-                <input name="phone" type="tel" placeholder="Phone" className={input} />
-                <input name="company" placeholder="Company" className={input} />
-                <textarea name="message" rows={4} placeholder="What would you like to launch?" className={cn(input, "sm:col-span-2")} />
+              <motion.form key="form" onSubmit={submit} noValidate className="grid gap-3.5 sm:grid-cols-2">
+                <Field label="Full name" error={errors.name}>
+                  <input name="name" autoComplete="name" placeholder="Full name" className={fieldCls} />
+                </Field>
+                <Field label="Work email" error={errors.email}>
+                  <input name="email" type="email" autoComplete="email" placeholder="you@company.com" className={fieldCls} />
+                </Field>
+                <Field label="Mobile" error={errors.phone}>
+                  <input name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="+91 98765 43210" className={fieldCls} />
+                </Field>
+                <Field label="Company">
+                  <input name="company" autoComplete="organization" placeholder="Company" className={fieldCls} />
+                </Field>
+                <SelectField label="Your role" value={role} onChange={setRole} options={ROLES} placeholder="Select your role" className="sm:col-span-2" />
+                <Field label="What would you like to launch? (optional)" className="sm:col-span-2">
+                  <textarea name="message" rows={3} placeholder="Audience, scale, timeline..." className={cn(fieldCls, "resize-none pt-7 placeholder:text-fg/30")} />
+                </Field>
                 <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
-                {err && <p className="text-sm text-red-500 sm:col-span-2">{err}</p>}
+                {err && <p className="text-sm font-semibold text-red-500 sm:col-span-2">{err}</p>}
                 <button
                   disabled={state === "sending"}
-                  className="group inline-flex items-center justify-center gap-2 rounded-full bg-volt px-6 py-3.5 text-sm font-bold text-coal shadow-glow transition hover:bg-paper disabled:opacity-60 sm:col-span-2"
+                  className="group inline-flex h-[52px] items-center justify-center gap-2 rounded-full bg-volt px-6 text-sm font-bold text-coal shadow-glow transition hover:brightness-95 disabled:opacity-60 sm:col-span-2"
                 >
                   {state === "sending" ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                   {state === "sending" ? "Sending..." : "Request a callback"}
                   {state !== "sending" && <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />}
                 </button>
-                <p className="text-xs text-fg/40 sm:col-span-2">
+                <p className="text-xs text-fg/45 sm:col-span-2">
                   By submitting, you agree to be contacted by the Budgetree team. See our{" "}
                   <a href="/privacypolicy" className="underline">privacy policy</a>.
                 </p>

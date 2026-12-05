@@ -16,6 +16,9 @@ export async function POST(req: Request) {
       solution,
       message,
       company,
+      role,
+      industry,
+      topic,
     } = body as Record<string, unknown>;
 
     if (!name || typeof name !== "string" || name.trim().length < 2) {
@@ -44,6 +47,9 @@ export async function POST(req: Request) {
       country: typeof country === "string" ? country : "",
       phone: typeof phone === "string" ? phone : "",
       company: typeof company === "string" ? company : "",
+      role: typeof role === "string" ? role.slice(0, 60) : "",
+      industry: typeof industry === "string" ? industry.slice(0, 80) : "",
+      topic: typeof topic === "string" ? topic.slice(0, 60) : "",
       users: typeof users === "string" ? users : "",
       solution: typeof solution === "string" ? solution : "",
       message: message.trim(),

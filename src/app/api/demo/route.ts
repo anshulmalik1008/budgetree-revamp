@@ -6,7 +6,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export async function POST(req: Request) {
   try {
     const body = await req.json().catch(() => ({}));
-    const { name, email, company, size, interests, date, slot, notes } =
+    const { name, email, phone, company, role, industry, size, interests, date, slot, notes } =
       body as Record<string, unknown>;
 
     if (!name || typeof name !== "string" || name.trim().length < 2) {
@@ -37,12 +37,16 @@ export async function POST(req: Request) {
     const saved = await saveSubmission("demo", {
       name: name.trim(),
       email: email.trim(),
+      phone: typeof phone === "string" ? phone.trim().slice(0, 20) : "",
       company: company.trim(),
+      role: typeof role === "string" ? role.slice(0, 60) : "",
+      industry: typeof industry === "string" ? industry.slice(0, 80) : "",
       size: typeof size === "string" ? size : "",
-      interests: Array.isArray(interests) ? interests : [],
+      interests: Array.isArray(interests) ? interests.filter((x) => typeof x === "string").slice(0, 12) : [],
       date,
       slot,
-      notes: typeof notes === "string" ? notes.trim() : "",
+      notes: typeof notes === "string" ? notes.trim().slice(0, 2000) : "",
+      page: req.headers.get("referer") || "",
     });
     if (!saved.ok) {
       return NextResponse.json({ ok: false, error: SAVE_FAILED_MESSAGE }, { status: 503 });

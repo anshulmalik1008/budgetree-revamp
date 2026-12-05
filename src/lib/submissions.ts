@@ -21,7 +21,17 @@ export async function saveSubmission(kind: "contact" | "demo" | "newsletter", fi
     flat[k] = Array.isArray(v) ? v.join(", ") : String(v ?? "").slice(0, 2000);
   }
   // Admin table reads "need" - fill it with the most useful text
-  if (!flat.need) flat.need = flat.message || flat.notes || flat.interests || kind;
+  if (!flat.need) {
+    const meta = [
+      flat.date && flat.slot ? `Demo slot: ${flat.date} ${flat.slot} IST` : "",
+      flat.topic ? `Topic: ${flat.topic}` : "",
+      flat.interests ? `Interests: ${flat.interests}` : flat.solution ? `Interest: ${flat.solution}` : "",
+      flat.industry ? `Industry: ${flat.industry}` : "",
+      flat.role ? `Role: ${flat.role}` : "",
+      flat.size || flat.users ? `Size: ${flat.size || flat.users}` : "",
+    ].filter(Boolean);
+    flat.need = [flat.message || flat.notes, meta.join(" · ")].filter(Boolean).join("\n") || kind;
+  }
 
   if (storageConfigured()) {
     try {
