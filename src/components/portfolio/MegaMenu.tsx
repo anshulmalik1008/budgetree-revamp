@@ -43,7 +43,7 @@ import { EASE, cn } from "../ui";
 import { col } from "../shared";
 import Scene3D from "./Scene3D";
 
-export type MenuKey = "products" | "solutions" | "developers" | "resources" | "about";
+export type MenuKey = "products" | "solutions" | "services" | "developers" | "resources" | "about";
 
 /* Hubble-style menu building blocks:
    a small grey section label, a two-column grid of rows (icon tile + title
@@ -547,36 +547,73 @@ function DevelopersPanel({ onNavigate }: { onNavigate: () => void }) {
 
 /* ---------------- Resources: blog, newsroom, services ---------------- */
 
-function ResourcesPanel({ onNavigate }: { onNavigate: () => void }) {
-  const latest = POSTS.slice(0, 2);
+function ServicesPanel({ onNavigate }: { onNavigate: () => void }) {
   return (
-    <Panel className="flex w-[min(900px,96vw)]">
+    <Panel className="flex w-[min(860px,96vw)]">
       <div className="flex-1 p-3">
-        <SectionLabel>Learn</SectionLabel>
-        <RowGrid
-          onNavigate={onNavigate}
-          rows={[
-            { icon: BookOpen, label: "Blog", desc: "Loyalty, rewards & payouts insights", href: "/blog" },
-            { icon: Newspaper, label: "Newsroom", desc: "Launches & announcements", href: "/news-page" },
-          ]}
-        />
-        <Divider />
         <SectionLabel>Services</SectionLabel>
         <RowGrid
           onNavigate={onNavigate}
           rows={[
             { icon: Gift, label: "SuperGift Card", desc: "One gift, many brands", href: "/supergift" },
-            { icon: ShoppingBag, label: "Corporate Gifts", desc: "Curated gifts, delivered", href: "/corporate-gifts" },
-            { icon: QrCode, label: "Digital QR", desc: "QR campaigns & cashback", href: "/digital-qr" },
+            { icon: ShoppingBag, label: "Corporate Gifts", desc: "Gift cards, hampers & merchandise", href: "/corporate-gifts" },
+            { icon: QrCode, label: "Digital QR", desc: "QR cashback straight to UPI", href: "/digital-qr" },
             { icon: Code2, label: "Gift Card API", desc: "500+ brands, one API", href: "/gift-card-api" },
-            { icon: Sparkles, label: "Digital Marketing", desc: "Campaigns that convert", href: "/digital-marketing" },
-            { icon: Workflow, label: "Software Services", desc: "Built to your scope", href: "/software-services" },
+            { icon: Sparkles, label: "Digital Marketing", desc: "SEO, ads, social & content", href: "/digital-marketing" },
+            { icon: Workflow, label: "Software Services", desc: "Apps, APIs, cloud & integrations", href: "/software-services" },
           ]}
         />
       </div>
-      <div className="hidden w-[330px] shrink-0 border-l border-line/10 bg-sunken/20 p-4 md:block">
+      <a
+        href="/supergift"
+        onClick={onNavigate}
+        className="group relative hidden w-[300px] shrink-0 overflow-hidden border-l border-line/10 bg-black p-5 text-white md:block"
+      >
+        <span className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-white/10 blur-3xl" />
+        <span className="relative text-[10.5px] font-semibold uppercase tracking-[0.16em] text-white/50">Featured</span>
+        <span className="relative mt-3 flex h-[118px] items-center justify-center">
+          {[-14, 6].map((r, i) => (
+            <motion.span
+              key={r}
+              initial={{ rotate: 0, y: 8, opacity: 0 }}
+              animate={{ rotate: r, y: 0, opacity: 1 }}
+              transition={{ delay: 0.05 + i * 0.08, type: "spring", stiffness: 160, damping: 16 }}
+              className="absolute h-[104px] w-[72px] rounded-[10px] border border-white/15 bg-gradient-to-br from-zinc-800 to-black shadow-xl transition-transform duration-500 group-hover:scale-105"
+              style={{ left: `calc(50% - ${i ? 6 : 66}px)` }}
+            >
+              <span className="absolute left-2 top-2 font-display text-[17px] font-black leading-none text-zinc-400 [writing-mode:vertical-rl] rotate-180">SUPER</span>
+            </motion.span>
+          ))}
+        </span>
+        <span className="relative mt-3 block font-display text-lg font-bold">SuperGift Card</span>
+        <span className="relative mt-1 block text-[13px] leading-snug text-white/60">One card, 19+ partner brands. Physical & digital, redeemable pan-India.</span>
+        <span className="relative mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-white">
+          Explore SuperGift <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+        </span>
+      </a>
+    </Panel>
+  );
+}
+
+function ResourcesPanel({ onNavigate }: { onNavigate: () => void }) {
+  const latest = POSTS.slice(0, 2);
+  return (
+    <Panel className="flex w-[min(720px,96vw)]">
+      <div className="w-[300px] shrink-0 p-3">
+        <SectionLabel>Resources</SectionLabel>
+        <div className="grid gap-0.5 [&>div]:grid-cols-1">
+          <RowGrid
+            onNavigate={onNavigate}
+            rows={[
+              { icon: BookOpen, label: "Blog", desc: "Loyalty, rewards & payouts insights", href: "/blog" },
+              { icon: Newspaper, label: "Newsroom", desc: "Launches & announcements", href: "/news-page" },
+            ]}
+          />
+        </div>
+      </div>
+      <div className="hidden flex-1 border-l border-line/10 bg-sunken/20 p-4 md:block">
         <p className="px-1 pb-2 text-xs font-medium text-fg/45">Latest from the blog</p>
-        <div className="space-y-2.5">
+        <div className="grid grid-cols-2 gap-2.5">
           {latest.map((p, i) => (
             <motion.a key={p.slug} href={`/blog/${p.slug}`} onClick={onNavigate} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 + i * 0.08 }} className="group block overflow-hidden rounded-2xl border border-line/10 bg-raise transition hover:border-line/25">
               <div className="h-24 overflow-hidden bg-sunken">
@@ -667,5 +704,6 @@ export function MenuPanel({ which, onNavigate }: { which: MenuKey; onNavigate: (
   if (which === "solutions") return <SolutionsPanel onNavigate={onNavigate} />;
   if (which === "developers") return <DevelopersPanel onNavigate={onNavigate} />;
   if (which === "about") return <AboutPanel onNavigate={onNavigate} />;
+  if (which === "services") return <ServicesPanel onNavigate={onNavigate} />;
   return <ResourcesPanel onNavigate={onNavigate} />;
 }

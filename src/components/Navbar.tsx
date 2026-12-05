@@ -42,6 +42,7 @@ import { INDUSTRIES_FULL, INDUSTRY_GROUPS } from "@/data/industries";
 const LINKS: Array<{ label: string; href: string; menu?: MenuKey }> = [
   { label: "Products", href: "/platform", menu: "products" },
   { label: "Solutions", href: "/solutions", menu: "solutions" },
+  { label: "Services", href: "/supergift", menu: "services" },
   { label: "Developers", href: "/developers/docs", menu: "developers" },
   { label: "Resources", href: "/blog", menu: "resources" },
   { label: "About", href: "/about", menu: "about" },
@@ -356,6 +357,19 @@ export default function Navbar() {
                   </a>
                 </div>
               </MobileSection>
+              <MobileSection title="Services" open={mob === "services"} onToggle={() => setMob(mob === "services" ? null : "services")}>
+                <MobileLinks
+                  close={() => setOpen(false)}
+                  links={[
+                    ["SuperGift Card", "/supergift"],
+                    ["Corporate Gifts", "/corporate-gifts"],
+                    ["Digital QR", "/digital-qr"],
+                    ["Gift Card API", "/gift-card-api"],
+                    ["Digital Marketing", "/digital-marketing"],
+                    ["Software Services", "/software-services"],
+                  ]}
+                />
+              </MobileSection>
               <MobileSection title="Developers" open={mob === "developers"} onToggle={() => setMob(mob === "developers" ? null : "developers")}>
                 <MobileLinks
                   close={() => setOpen(false)}
@@ -374,12 +388,6 @@ export default function Navbar() {
                   links={[
                     ["Blog", "/blog"],
                     ["Newsroom", "/news-page"],
-                    ["SuperGift Card", "/supergift"],
-                    ["Corporate Gifts", "/corporate-gifts"],
-                    ["Digital QR", "/digital-qr"],
-                    ["Gift Card API", "/gift-card-api"],
-                    ["Digital Marketing", "/digital-marketing"],
-                    ["Software Services", "/software-services"],
                   ]}
                 />
               </MobileSection>
