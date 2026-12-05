@@ -50,7 +50,7 @@ export function CtaBand() {
               transition={{ delay: 0.3 }}
               className="mt-6 text-sm text-fg/45"
             >
-              Response within one business day · No setup fees · Cancel anytime
+              Response within one business day · ISO/IEC 27001:2022 certified · FACE member
             </motion.p>
           </div>
         </div>

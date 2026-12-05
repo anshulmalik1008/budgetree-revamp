@@ -121,6 +121,45 @@ export default function NewsPage() {
             ))}
           </div>
 
+          {/* Awards & events */}
+          <Reveal delay={0.05}>
+            <p className="mt-16 text-xs font-bold uppercase tracking-[0.2em] text-fg/45">Awards & events</p>
+          </Reveal>
+          <div className="mt-5 grid gap-5 md:grid-cols-2">
+            {[
+              {
+                img: "/images/recognition/award-ceremony.webp",
+                tag: "Award",
+                title: "Outlook Business Spotlight - Indo Global Awards",
+                desc: "Recognised for Excellence in Employee & Customer Engagement Solutions.",
+                contain: false,
+                more: "Also: Indo Global Business Excellence Awards 2024 · CHRO Employers of the Future 2024 · ET Now Tech Awards 2025",
+              },
+              {
+                img: "/images/recognition/iitf-2026.webp",
+                tag: "Event",
+                title: "Budgetree at IITF 2026, Bharat Mandapam",
+                desc: "Showcasing our rewards, loyalty, payouts and gifting platform at the India International Trade Fair, organised by ITPO in New Delhi.",
+                more: "13-27 November 2026 · Theme: Vikas aur Virasat",
+                contain: true,
+              },
+            ].map((x, i) => (
+              <Reveal key={x.title} delay={i * 0.08}>
+                <article className="group h-full overflow-hidden rounded-3xl border border-line/10 bg-raise">
+                  <div className={`relative aspect-[21/9] overflow-hidden ${x.contain ? "bg-white" : "bg-sunken"}`}>
+                    <img src={x.img} alt={x.title} loading="lazy" className={`h-full w-full transition duration-700 group-hover:scale-[1.03] ${x.contain ? "object-contain p-4" : "object-cover"}`} />
+                  </div>
+                  <div className="p-6">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-electric">{x.tag}</span>
+                    <h3 className="mt-1.5 font-display text-lg font-bold leading-snug text-fg">{x.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-fg/60">{x.desc}</p>
+                    {x.more && <p className="mt-3 text-xs font-semibold leading-relaxed text-fg/50">{x.more}</p>}
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+
           {/* Media inquiries */}
           <Reveal delay={0.1}>
             <div className="mt-10 flex flex-col items-start justify-between gap-6 rounded-3xl border border-line/10 bg-sunken/60 p-7 sm:flex-row sm:items-center sm:p-8">
