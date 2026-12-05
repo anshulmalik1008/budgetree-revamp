@@ -2,48 +2,67 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  ArrowRight, ArrowUpRight, BadgeCheck, Building2, ChevronLeft, ChevronRight,
-  CircleHelp, Code2, Compass, CreditCard, Gift, Layers3, Network, Package,
-  Play, Plus, ShieldCheck, Sparkles, Target, TrendingUp, Users, Wallet, Zap
+  ArrowRight, ArrowUpRight, Award, BadgeCheck, CalendarCheck, ChevronLeft, ChevronRight,
+  Compass, FileCheck2, KeyRound, Landmark, Layers3, Mail, MapPin, Phone, Plus,
+  Scale, ShieldCheck, Target, TrendingUp, Trophy, UserCheck
 } from "lucide-react";
 import { useState } from "react";
-import { CtaBand } from "@/components/PageBits";
-import { EASE, Reveal, SectionTag, cn } from "@/components/ui";
+import { EASE, Magnetic, Reveal, SectionTag, cn } from "@/components/ui";
+import { LogoMarquee } from "@/components/Marquee";
+import { CATEGORIES, COMPANY_STATS } from "@/data/portfolio";
+import { CountUp } from "@/components/ui";
+
+/* Facts on this page come from Budgetree's Product Portfolio 2026. */
 
 const STORY = [
   {
-    year: "2019", number: "01", label: "The beginning",
-    title: "An idea that started with a real business problem.",
-    text: "Budgetree began in 2019 with a focus on making enterprise rewards and partner incentives easier to deliver, track and manage. One of our earliest areas of work was UPI-linked channel loyalty, developed with a partner bank.",
-    tags: ["Founded in India", "B2B loyalty", "UPI-linked incentives"],
+    year: "2019", label: "The beginning", title: "It started with gift cards.",
+    text: "Budgetree began in 2019 with digital gift cards for businesses - helping companies reward and gift their people, partners and customers with brands they love.",
+    tags: ["Founded in India", "Digital gift cards", "Corporate gifting"],
   },
   {
-    year: "2024", number: "02", label: "A broader rewards universe",
-    title: "From digital incentives to meaningful choice.",
-    text: "Our offering grew across corporate gifting and digital rewards. SiriPay's gift-card marketplace and our work on employee, customer and channel engagement expanded the ways businesses could recognize the people who move them forward.",
-    tags: ["SiriPay", "Corporate gifting", "Digital gift cards"],
+    year: "2024", label: "Rewards, loyalty and payments", title: "From gifts to full programmes.",
+    text: "We moved into rewards and loyalty - channel loyalty for dealers, distributors and retailers, customer and employee programmes, and the redemption store that ties them together.",
+    tags: ["Channel loyalty", "Redemption Portal", "SiriPay"],
   },
   {
-    year: "2025", number: "03", label: "Rewards meet real-time payments",
-    title: "Connecting the moment of action with the moment of reward.",
-    text: "We continued building cashback and loyalty experiences for trade partners and enterprise campaigns, including UPI-based rewards in industries such as automotive. The focus stayed on faster, simpler and more measurable engagement.",
-    tags: ["QR campaigns", "UPI rewards", "Channel engagement"],
+    year: "2025", label: "Payments", title: "Rewards meet real-time money.",
+    text: "Payouts and UPI joined the platform - bulk payouts from a client's own bank account through connected banking, and instant cashback through QR Cashtoken.",
+    tags: ["Payouts", "UPI", "QR Cashtoken"],
   },
   {
-    year: "2026", number: "04", label: "An expanding platform",
-    title: "Seven years in. More connected than ever.",
-    text: "Our portfolio now spans channel loyalty on VyapaarX, the Redemption Portal, QR Cashtoken, Payouts, HRMS, Verification APIs, Card Issuance and custom fintech and business software built by our in-house team.",
-    tags: ["7 years", "Gift Card API", "Enterprise platforms"],
+    year: "2026", label: "Full platform", title: "Ten solutions. One ecosystem.",
+    text: "Today Budgetree runs loyalty, rewards, gifting, payouts, APIs, business software, HR and custom development - use one product, or all of them.",
+    tags: ["10 solutions", "SDK + API", "Built in-house"],
   },
 ];
 
-const CAPABILITIES = [
-  { icon: Gift, label: "Rewards & Gifting", title: "Redemption Portal", detail: "Gift cards of 500+ brands, merchandise, travel, gold and bills - plugged into any app via SDK or API.", href: "/platform/rewards/reward-store", number: "01" },
-  { icon: Users, label: "Engagement", title: "VyapaarX", detail: "Dealer, distributor, retailer and influencer loyalty with sales force automation built in.", href: "/platform/loyalty/channel-loyalty", number: "02" },
-  { icon: Zap, label: "Instant incentives", title: "QR Cashtoken", detail: "Instant cashback through a QR, paid from your own bank account - RBI compliant.", href: "/platform/rewards/qr-cashtoken", number: "03" },
-  { icon: Wallet, label: "Business payments", title: "Payouts", detail: "Business disbursements, incentives, vendor payments and operational reconciliation.", href: "/platform/payments/payouts", number: "04" },
-  { icon: CreditCard, label: "Digital marketplace", title: "SiriPay", detail: "Gift cards and gifting experiences across leading consumer categories.", href: "https://siripay.co/", number: "05" },
-  { icon: Layers3, label: "Enterprise operations", title: "Management Suite", detail: "Connected workflows for sales, inventory, orders, pricing, targets and incentives.", href: "/platform/sales-distribution", number: "06" },
+const AWARDS = [
+  {
+    title: "Outlook Business Spotlight",
+    sub: "Indo Global Awards - Excellence in Employee & Customer Engagement Solutions",
+    img: "/images/recognition/outlook-award.webp",
+  },
+  { title: "Indo Global Business Excellence Awards", sub: "2024" },
+  { title: "CHRO Employers of the Future", sub: "2024" },
+  { title: "ET Now Tech Awards", sub: "2025" },
+];
+
+const CERTS = [
+  { img: "/images/recognition/iso-27001-certificate.webp", title: "ISO/IEC 27001:2022", sub: "Certified information security management", wide: true },
+  { img: "/images/recognition/face-member.webp", title: "FACE member", sub: "Member of the RBI-recognised self-regulatory organisation for fintech" },
+  { img: "/images/recognition/dpiit.webp", title: "DPIIT recognised", sub: "Startup recognised by the Government of India" },
+];
+
+const CONTROLS = [
+  { icon: KeyRound, t: "Signed API requests with key rotation" },
+  { icon: UserCheck, t: "Maker-checker approvals on payouts" },
+  { icon: Scale, t: "Per-client limits with automatic hold" },
+  { icon: FileCheck2, t: "Auto-reconciliation and full audit trail" },
+  { icon: ShieldCheck, t: "RBI-compliant payout flows" },
+  { icon: Landmark, t: "Integrated with multiple banking partners" },
+  { icon: BadgeCheck, t: "Cards issued on partner PPI licences" },
+  { icon: UserCheck, t: "Verified onboarding with KYC APIs" },
 ];
 
 const PLATFORMS = [
@@ -64,13 +83,6 @@ const PLATFORMS = [
     points: ["Connected experiences", "Product innovation", "AI-first thinking"] },
 ];
 
-const OPERATIONS = [
-  { icon: Network, name: "Dealer One", tag: "Dealer portal", copy: "A dedicated direction for dealer relationships and partner engagement." },
-  { icon: Building2, name: "DMS", tag: "Distribution Management", copy: "Supporting connected distribution workflows and operational coordination." },
-  { icon: Package, name: "Enterprise Suite", tag: "Business operations", copy: "Warehouse, order, inventory, target, pricing, schemes and incentive management." },
-  { icon: Code2, name: "APIs & Integration", tag: "Developer-ready", copy: "Building bridges between enterprise platforms, digital rewards and payouts." },
-];
-
 const PRINCIPLES = [
   { num: "01", icon: Compass, title: "Start with the real problem", copy: "Every product should solve a genuine challenge for a customer, a partner or an enterprise team." },
   { num: "02", icon: ShieldCheck, title: "Build for trust", copy: "Thoughtful controls, visibility, responsible data handling and reliable business processes matter." },
@@ -79,11 +91,11 @@ const PRINCIPLES = [
 ];
 
 const FAQS = [
-  { q: "When was Budgetree founded?", a: "Budgetree was founded in 2019. In 2026, we marked seven years of work across loyalty, rewards, payments and enterprise technology." },
-  { q: "What does Budgetree do?", a: "We help enterprises design and manage rewards, loyalty programs, cashback campaigns, payouts, gift-card solutions and connected business workflows." },
-  { q: "Who uses Budgetree solutions?", a: "Our solutions serve enterprises working with employees, customers, dealers, distributors, retailers and other channel partners, including organizations across BFSI, retail, FMCG, automotive and related industries." },
-  { q: "What are Dealer One, VyapaarX, Omnism and DMS?", a: "These are parts of Budgetree's evolving dealer, trade, loyalty and distribution technology portfolio. Exact features and availability vary by platform and implementation; our team can walk you through the right solution." },
-  { q: "How can a company start working with Budgetree?", a: "Explore the relevant product, discuss your use case with our team and book a tailored demo. Implementation scope, commercials and timelines depend on the solution." },
+  { q: "When was Budgetree founded?", a: "Budgetree was founded in 2019. It started with digital gift cards, moved into rewards, loyalty and payments in 2024, added payouts and UPI in 2025, and became a full platform of ten solutions in 2026." },
+  { q: "What is the difference between Budgetree and SiriPay?", a: "Budgetree Technology Pvt. Ltd. is the company. SiriPay is our brand - used across our portals, cards and apps." },
+  { q: "What does Budgetree do?", a: "We help enterprises run loyalty programmes, rewards and redemption, corporate gifting, payouts, APIs, business software and HR - and we build custom apps and platforms to a client's brief." },
+  { q: "Who uses Budgetree?", a: "250+ enterprises across banking and fintech, FMCG, building materials, automotive, retail, manufacturing, technology and more, reaching their employees, customers, dealers, distributors, retailers and influencers." },
+  { q: "How can a company start working with Budgetree?", a: "Book a demo. We start with a discovery call, show a personalised demo for your use case, then share a clear proposal and go live with dedicated support." },
 ];
 
 function PortalShowcase() {
@@ -144,147 +156,140 @@ function PortalShowcase() {
 }
 
 export default function AboutPage() {
-  const [selectedYear, setSelectedYear] = useState(3);
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [selectedYear, setSelectedYear] = useState(STORY.length - 1);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
   const selected = STORY[selectedYear];
 
   return (
-    <main className="overflow-hidden bg-base">
-      {/* Hero: typography and an editorial 7-year graphic replace stock character artwork. */}
+    <main className="overflow-x-clip bg-base">
+      {/* ---------- HERO ---------- */}
       <section className="relative isolate overflow-hidden pb-20 pt-36 sm:pb-24 sm:pt-44">
-        <div className="pointer-events-none absolute inset-0 dot-grid opacity-35 [mask-image:radial-gradient(ellipse_80%_70%_at_50%_20%,black,transparent)]" />
-        <div className="pointer-events-none absolute -right-24 top-4 h-[480px] w-[480px] glow-volt" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.06fr_0.94fr]">
+        <div className="pointer-events-none absolute inset-0 dot-grid [mask-image:radial-gradient(ellipse_80%_70%_at_50%_20%,black,transparent)]" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
-            <SectionTag index="2019 - 2026" label="Our story · Seven years" />
-            <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, ease: EASE }}
-              className="mt-7 max-w-3xl font-display text-[clamp(3.15rem,6.1vw,6.4rem)] font-bold leading-[0.99] tracking-[-0.055em] text-fg">
-              Seven years of <span className="bt-grad-text">building what matters.</span>
+            <SectionTag index="" label="About Budgetree" />
+            <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.75, ease: EASE }}
+              className="mt-6 max-w-3xl font-display text-[clamp(2.6rem,5.6vw,5rem)] font-bold leading-[1.02] tracking-[-0.035em] text-fg">
+              Seven years of <span className="bt-grad-text">rewarding India.</span>
             </motion.h1>
-            <motion.p initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.16, duration: 0.65 }}
-              className="mt-7 max-w-xl text-base leading-[1.85] text-fg/70 sm:text-lg">
-              From our early work in UPI-linked loyalty to a connected world of rewards, payouts,
-              digital gifting and enterprise technology. Our journey is shaped by the businesses
-              we work with and the challenges we help them solve.
+            <motion.p initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15, duration: 0.65 }}
+              className="mt-6 max-w-xl text-[15px] leading-relaxed text-fg/65 sm:text-lg">
+              We empower businesses with innovative, scalable technology across loyalty, rewards, fintech, workforce management and channel engagement - designed to improve efficiency, drive engagement and accelerate growth.
             </motion.p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href="#journey" className="group inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-volt px-6 py-3.5 text-sm font-bold text-coal shadow-glow transition hover:scale-[1.02]">
-                Explore our journey <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            <p className="mt-4 text-sm text-fg/55">
+              <b className="text-fg/80">Budgetree</b> is our company. <b className="text-fg/80">SiriPay</b> is our brand - across our portals, cards and apps.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="#story" className="group inline-flex items-center gap-2 rounded-full bg-volt px-6 py-3.5 text-sm font-bold text-coal transition hover:scale-[1.02]">
+                Our story <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </a>
-              <a href="#ecosystem" className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-line/20 px-6 py-3.5 text-sm font-semibold text-fg transition hover:border-acc/55">
-                Our ecosystem <ArrowUpRight className="h-4 w-4 text-acc" />
+              <a href="#contact" className="bt-grad-border inline-flex items-center gap-2 rounded-full bg-raise/50 px-6 py-3.5 text-sm font-semibold text-fg">
+                Contact us <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
-            <div className="mt-10 flex flex-wrap gap-x-7 gap-y-4 border-t border-line/15 pt-6">
-              {["Founded 2019", "Loyalty · Rewards · Payments", "Built for enterprise"].map((tag) => (
-                <span key={tag} className="inline-flex items-center gap-2 text-xs font-semibold text-fg/65">
-                  <BadgeCheck className="h-4 w-4 shrink-0 text-acc" /> {tag}
-                </span>
+            <dl className="mt-10 grid max-w-xl grid-cols-2 gap-4 border-t border-line/10 pt-6 sm:grid-cols-4">
+              {COMPANY_STATS.map((s) => (
+                <div key={s.label}>
+                  <dd className="font-display text-2xl font-bold tracking-tight text-fg sm:text-3xl">
+                    {s.plain ? s.value : <CountUp end={s.value} suffix={s.suffix} />}
+                  </dd>
+                  <dt className="mt-1 text-xs text-fg/50">{s.label}</dt>
+                </div>
               ))}
-            </div>
+            </dl>
           </div>
-          <motion.div initial={{ opacity: 0, x: 20, scale: 0.96 }} animate={{ opacity: 1, x: 0, scale: 1 }}
-            transition={{ delay: 0.15, duration: 0.8, ease: EASE }} className="relative">
-            <div className="relative overflow-hidden rounded-[2rem] border border-line/15 bg-raise p-6 shadow-card sm:p-9">
-              <div className="absolute right-0 top-0 h-60 w-60 rounded-full bg-acc/10 blur-[65px]" />
-              <div className="relative flex items-start justify-between gap-3">
-                <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-fg/55">The Budgetree journey</span>
-                <span className="rounded-full border border-acc/25 bg-acc/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-acc">Since 2019</span>
-              </div>
-              <div className="relative mt-10 flex items-end gap-2">
-                <span className="font-display text-[clamp(8rem,16vw,13rem)] font-black leading-[0.75] tracking-[-0.11em] text-fg">07</span>
-                <div className="pb-1 sm:pb-3"><p className="font-display text-xl font-extrabold uppercase leading-tight tracking-tight text-acc sm:text-2xl">Years</p><p className="mt-2 text-xs font-medium text-fg/55">Of building trust</p></div>
-              </div>
-              <div className="relative mt-11 grid grid-cols-3 gap-2 border-t border-line/15 pt-7">
-                {[{ title: "Rewards", icon: Gift }, { title: "Loyalty", icon: Users }, { title: "Payments", icon: Wallet }].map((x) => (
-                  <div key={x.title} className="rounded-xl border border-line/10 bg-sunken/40 px-2 py-4 text-center">
-                    <x.icon className="mx-auto h-5 w-5 text-acc" />
-                    <p className="mt-2 text-xs font-bold text-fg">{x.title}</p>
-                  </div>
-                ))}
-              </div>
-              <div className="relative mt-6 flex items-center justify-between gap-3 rounded-2xl bg-sunken/50 p-4">
-                <p className="max-w-[230px] text-sm font-medium leading-snug text-fg/75">Built in India. Growing with the businesses we serve.</p>
-                <Sparkles className="h-7 w-7 shrink-0 text-acc" />
+
+          {/* award spotlight */}
+          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2, duration: 0.8, ease: EASE }} className="relative mx-auto w-full max-w-[560px]">
+            <div className="overflow-hidden rounded-[2rem] border border-line/10 bg-raise shadow-[0_40px_100px_-40px_rgba(0,0,0,0.5)]">
+              <img src="/images/recognition/award-ceremony.webp" alt="Budgetree receiving the Excellence in Employee & Customer Engagement Solutions award" className="block h-auto w-full" />
+              <div className="flex items-center gap-4 p-5">
+                <img src="/images/recognition/outlook-award.webp" alt="" className="h-16 w-16 shrink-0 object-contain" />
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-electric">Award winner</p>
+                  <p className="mt-1 font-display font-bold leading-snug text-fg">Excellence in Employee & Customer Engagement Solutions</p>
+                  <p className="text-sm text-fg/55">Outlook Business Spotlight - Indo Global Awards</p>
+                </div>
               </div>
             </div>
+            <motion.div animate={{ y: [0, -8, 0] }} transition={{ duration: 4, repeat: Infinity }} className="absolute -left-4 -top-5 hidden rounded-2xl bg-white p-2 shadow-xl sm:block">
+              <img src="/images/recognition/face-member.webp" alt="FACE member" className="h-16 w-16" />
+            </motion.div>
           </motion.div>
         </div>
       </section>
 
-      {/* Story / grounded milestones. */}
-      <section id="journey" className="bt-anchor-plain border-y border-line/10 bg-raise/50 py-24 sm:py-28">
+      {/* ---------- STORY ---------- */}
+      <section id="story" className="bt-anchor-plain border-y border-line/10 bg-raise/50 py-24 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <SectionTag index="01" label="The journey" />
-          <div className="mt-5 flex flex-wrap items-end justify-between gap-6">
-            <h2 className="max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-tight text-fg sm:text-5xl">
-              Every chapter built <span className="bt-grad-text">on the last.</span>
+          <SectionTag index="" label="Our story" />
+          <Reveal>
+            <h2 className="mt-5 max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-tight text-fg sm:text-5xl">
+              From gift cards to <span className="bt-grad-text">one ecosystem.</span>
             </h2>
-            <p className="max-w-sm text-sm leading-relaxed text-fg/65">A look at the milestones that shaped the platform we are building today.</p>
-          </div>
-          <div className="mt-12 grid gap-8 lg:grid-cols-[0.38fr_0.62fr]">
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2">
-              {STORY.map((year, i) => (
-                <button key={year.year} type="button" onClick={() => setSelectedYear(i)} aria-pressed={i===selectedYear}
-                  className={cn("rounded-2xl border px-5 py-5 text-left transition-all sm:py-6",
-                    i===selectedYear ? "border-acc/45 bg-acc/10 shadow-[inset_0_0_0_1px_rgba(150,200,40,.08)]" : "border-line/15 bg-base/60 hover:border-acc/30")}>
-                  <span className={cn("block font-display text-3xl font-extrabold", i===selectedYear ? "text-acc" : "text-fg")}>{year.year}</span>
-                  <span className="mt-2 block text-[11px] font-semibold text-fg/60">{year.label}</span>
+          </Reveal>
+          {/* timeline rail */}
+          <div className="relative mt-12">
+            <div className="absolute left-0 right-0 top-[22px] h-[2px] bg-line/10" />
+            <motion.div className="absolute left-0 top-[22px] h-[2px] bg-gradient-to-r from-electric via-cyan to-acc" animate={{ width: `${(selectedYear / (STORY.length - 1)) * 100}%` }} transition={{ duration: 0.6, ease: EASE }} />
+            <div className="relative grid grid-cols-4">
+              {STORY.map((st, i) => (
+                <button key={st.year} type="button" onClick={() => setSelectedYear(i)} className="group flex flex-col items-start text-left">
+                  <span className={cn("grid h-11 w-11 place-items-center rounded-full border-2 text-xs font-bold transition", i <= selectedYear ? "border-transparent bg-fg text-base" : "border-line/20 bg-base text-fg/50 group-hover:border-line/40")}>
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className={cn("mt-3 font-display text-xl font-bold sm:text-3xl", i === selectedYear ? "text-fg" : "text-fg/40")}>{st.year}</span>
+                  <span className="mt-1 hidden text-xs text-fg/50 sm:block">{st.label}</span>
                 </button>
               ))}
             </div>
-            <div className="relative flex min-h-[355px] flex-col justify-between overflow-hidden rounded-[2rem] border border-line/15 bg-base p-7 shadow-card sm:min-h-[380px] sm:p-10">
-              <div className="pointer-events-none absolute -right-10 -top-12 select-none font-display text-[160px] font-black leading-none text-acc/[0.07]">{selected.number}</div>
-              <AnimatePresence mode="wait">
-                <motion.div key={selected.year} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.25 }} className="relative">
-                  <span className="text-xs font-bold uppercase tracking-[0.17em] text-acc">{selected.year} / {selected.label}</span>
-                  <h3 className="mt-6 max-w-xl font-display text-3xl font-bold leading-tight tracking-tight text-fg sm:text-4xl">{selected.title}</h3>
-                  <p className="mt-5 max-w-2xl text-base leading-[1.85] text-fg/70">{selected.text}</p>
-                  <div className="mt-8 flex flex-wrap gap-2">{selected.tags.map((tag) => (
-                    <span key={tag} className="rounded-full border border-line/15 bg-raise px-3 py-2 text-xs font-semibold text-fg/75">{tag}</span>
-                  ))}</div>
-                </motion.div>
-              </AnimatePresence>
-              <div className="relative mt-9 flex items-center justify-between border-t border-line/15 pt-5">
-                <div className="flex items-center gap-2">{STORY.map((x, i) => (
-                  <button type="button" key={x.year} onClick={() => setSelectedYear(i)} aria-label={"View " + x.year} className={cn("h-1.5 rounded-full transition-all", i===selectedYear ? "w-8 bg-acc" : "w-2 bg-line/25")} />
-                ))}</div>
-                <span className="text-xs font-semibold text-fg/50">2019 - 2026</span>
-              </div>
-            </div>
           </div>
-          <p className="mt-5 text-xs leading-relaxed text-fg/45">Milestones summarize publicly described initiatives and our product journey; not every launch is tied to an independently verified exact date.</p>
+          <AnimatePresence mode="wait">
+            <motion.div key={selected.year} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.35, ease: EASE }}
+              className="mt-10 grid gap-8 rounded-[2rem] border border-line/10 bg-raise p-7 sm:p-10 lg:grid-cols-[0.4fr_0.6fr]">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-electric">{selected.label}</p>
+                <p className="mt-3 font-display text-6xl font-black tracking-tight text-fg sm:text-7xl">{selected.year}</p>
+              </div>
+              <div>
+                <h3 className="font-display text-2xl font-bold text-fg sm:text-3xl">{selected.title}</h3>
+                <p className="mt-4 leading-relaxed text-fg/65">{selected.text}</p>
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {selected.tags.map((t) => (
+                    <span key={t} className="rounded-full border border-line/15 bg-sunken/40 px-3 py-1.5 text-xs font-medium text-fg/75">{t}</span>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </section>
 
-      {/* Why we are here */}
-      <section className="py-24 sm:py-28">
-        <div className="mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-[0.55fr_0.45fr]">
-          <div>
-            <SectionTag index="02" label="The idea behind Budgetree" />
-            <Reveal><h2 className="mt-6 max-w-2xl font-display text-4xl font-bold leading-[1.08] tracking-tight text-fg sm:text-5xl">
-              The reward should be simple. <span className="bt-grad-text">The technology behind it doesn't have to be.</span>
-            </h2></Reveal>
-            <Reveal delay={0.1}><p className="mt-7 max-w-2xl text-base leading-[1.95] text-fg/70">
-              We saw how much time businesses spent coordinating incentive campaigns, gift-card vendors,
-              partner lists, payments and reporting. Rather than asking teams to manage disconnected
-              systems, we chose to build technology that brings these experiences closer together.
-            </p></Reveal>
-            <Reveal delay={0.16}><p className="mt-4 max-w-2xl text-base leading-[1.95] text-fg/70">
-              Today, that thinking extends from an individual reward all the way to the trade,
-              distribution and enterprise workflows around it. Seven years later, our direction is
-              still the same: build practical products, learn from our customers and earn their trust.
-            </p></Reveal>
-          </div>
-          <div className="grid gap-3 sm:grid-cols-2 lg:pt-7">
-            {PRINCIPLES.map((p) => (
-              <Reveal key={p.num}>
-                <div className="h-full rounded-2xl border border-line/15 bg-raise p-5 transition hover:border-acc/35 sm:p-6">
-                  <div className="flex items-center justify-between"><p.icon className="h-6 w-6 text-acc" /><span className="text-xs font-bold text-fg/35">{p.num}</span></div>
-                  <h3 className="mt-5 font-display text-lg font-bold text-fg">{p.title}</h3>
-                  <p className="mt-3 text-sm leading-[1.75] text-fg/65">{p.copy}</p>
+      {/* ---------- AWARDS ---------- */}
+      <section id="awards" className="bt-anchor-plain py-24 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <SectionTag index="" label="Awards & recognition" />
+          <Reveal>
+            <h2 className="mt-5 max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-tight text-fg sm:text-5xl">
+              Recognised for <span className="bt-grad-text">engagement that works.</span>
+            </h2>
+          </Reveal>
+          <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {AWARDS.map((a, i) => (
+              <Reveal key={a.title} delay={i * 0.07}>
+                <div className={cn("group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border p-6 transition hover:-translate-y-1", i === 0 ? "border-honey/30" : "border-line/10")}
+                  style={{ background: i === 0 ? "linear-gradient(160deg, rgb(var(--c-honey) / 0.18), rgb(var(--c-honey) / 0.03))" : undefined }}>
+                  <div className="grid h-24 place-items-center">
+                    {a.img ? (
+                      <motion.img src={a.img} alt="" className="h-24 w-24 object-contain drop-shadow-xl" animate={{ y: [0, -6, 0] }} transition={{ duration: 4, repeat: Infinity }} />
+                    ) : (
+                      <span className="grid h-20 w-20 place-items-center rounded-full bg-gradient-to-br from-[#FFE08A] to-[#E0A21B] shadow-lg transition group-hover:scale-105">
+                        <Trophy className="h-9 w-9 text-[#7a4b00]" />
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-6 font-display text-lg font-bold leading-snug text-fg">{a.title}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-fg/55">{a.sub}</p>
                 </div>
               </Reveal>
             ))}
@@ -292,122 +297,181 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Solutions */}
-      <section id="ecosystem" className="bt-anchor-plain border-y border-line/10 bg-raise/40 py-24 sm:py-28">
+      {/* ---------- TRUST ---------- */}
+      <section id="trust" className="bt-anchor-plain border-y border-line/10 bg-raise/40 py-24 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <SectionTag index="03" label="What we build" />
-          <div className="mt-5 flex flex-wrap items-end justify-between gap-5">
-            <h2 className="max-w-2xl font-display text-4xl font-bold leading-tight text-fg sm:text-5xl">One ecosystem. <span className="bt-grad-text">Many ways to grow.</span></h2>
-            <p className="max-w-xs text-sm leading-relaxed text-fg/60">Explore the products that connect business engagement with reward delivery.</p>
+          <SectionTag index="" label="Certifications & trust" />
+          <Reveal>
+            <h2 className="mt-5 max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-tight text-fg sm:text-5xl">
+              Built on <span className="bt-grad-text">trust.</span>
+            </h2>
+            <p className="mt-4 max-w-2xl text-fg/60">Rewards and payouts move real money. Our platform is built with the security, compliance and controls that enterprises and banks expect.</p>
+          </Reveal>
+          <div className="mt-12 grid gap-4 lg:grid-cols-3">
+            {CERTS.map((c, i) => (
+              <Reveal key={c.title} delay={i * 0.08}>
+                <div className="flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-line/10 bg-raise">
+                  <div className="grid h-56 place-items-center bg-white p-5">
+                    <img src={c.img} alt={c.title} className={cn("max-h-full object-contain", c.wide ? "h-full rounded-md shadow-lg" : "w-40")} />
+                  </div>
+                  <div className="p-6">
+                    <p className="flex items-center gap-2 font-display text-lg font-bold text-fg"><BadgeCheck className="h-5 w-5 text-jade" /> {c.title}</p>
+                    <p className="mt-1.5 text-sm leading-relaxed text-fg/60">{c.sub}</p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
           </div>
-          <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {CAPABILITIES.map((p) => (
-              <Reveal key={p.title}>
-                <a href={p.href} target={p.href.startsWith("http") ? "_blank" : undefined}
-                  rel={p.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="group relative flex h-full min-h-[280px] flex-col overflow-hidden rounded-3xl border border-line/15 bg-base p-7 transition-all duration-300 hover:-translate-y-1 hover:border-acc/40 hover:shadow-card">
-                  <div className="flex items-center justify-between"><span className="grid h-12 w-12 place-items-center rounded-2xl bg-acc/10 text-acc"><p.icon className="h-6 w-6" /></span><span className="font-display text-sm font-bold text-fg/30">{p.number}</span></div>
-                  <span className="mt-7 text-[10px] font-bold uppercase tracking-[0.16em] text-acc">{p.label}</span>
-                  <h3 className="mt-2 font-display text-2xl font-bold text-fg">{p.title}</h3>
-                  <p className="mt-3 text-sm leading-[1.8] text-fg/65">{p.detail}</p>
-                  <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-bold text-acc">Discover more <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></span>
+          <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {CONTROLS.map((c, i) => (
+              <Reveal key={c.t} delay={(i % 4) * 0.05}>
+                <div className="flex h-full items-start gap-3 rounded-2xl border border-line/10 bg-raise p-4">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-electric/10 text-electric"><c.icon className="h-[18px] w-[18px]" /></span>
+                  <span className="text-sm font-medium leading-snug text-fg/80">{c.t}</span>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- WHAT WE BUILD ---------- */}
+      <section id="ecosystem" className="bt-anchor-plain py-24 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <SectionTag index="" label="What we build" />
+          <Reveal>
+            <h2 className="mt-5 max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-tight text-fg sm:text-5xl">
+              One partner. <span className="bt-grad-text">Every product.</span>
+            </h2>
+          </Reveal>
+          <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {CATEGORIES.map((c, i) => (
+              <Reveal key={c.slug} delay={(i % 3) * 0.06}>
+                <a href={`/platform/${c.slug}`} className="group flex h-full items-start gap-4 rounded-2xl border border-line/10 bg-raise p-5 transition hover:border-line/25">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl" style={{ background: `rgb(var(--c-${c.tone}) / 0.14)`, color: `rgb(var(--c-${c.tone}))` }}>
+                    <c.icon className="h-5 w-5" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-semibold text-fg">{c.name}</span>
+                    <span className="mt-1 block text-sm leading-relaxed text-fg/55">{c.headline}</span>
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-fg/30 transition group-hover:text-fg" />
                 </a>
               </Reveal>
             ))}
           </div>
+          <div className="mt-12">
+            <PortalShowcase />
+          </div>
         </div>
       </section>
 
-      {/* Product visuals instead of oversized stock characters. */}
+      {/* ---------- NETWORK ---------- */}
+      <div id="network" className="bt-anchor-plain border-y border-line/10 bg-raise/30">
+        <LogoMarquee />
+      </div>
+
+      {/* ---------- PRINCIPLES ---------- */}
       <section className="py-24 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <SectionTag index="04" label="Inside the platform" />
-          <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
-            <h2 className="max-w-3xl font-display text-4xl font-bold leading-tight text-fg sm:text-5xl">A closer look at <span className="bt-grad-text">what we actually build.</span></h2>
-            <p className="max-w-xs text-sm leading-[1.85] text-fg/65">Product interface previews from the Budgetree ecosystem - not generic stock photography.</p>
-          </div>
-          <div className="mt-10"><PortalShowcase /></div>
-        </div>
-      </section>
-
-      {/* Dealer / distribution direction */}
-      <section className="border-y border-line/10 bg-raise/40 py-24 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <SectionTag index="05" label="Beyond rewards" />
-          <div className="mt-6 grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
-            <div>
-              <h2 className="max-w-lg font-display text-4xl font-bold leading-[1.08] text-fg sm:text-5xl">
-                From the reward <span className="bt-grad-text">to the entire workflow.</span>
-              </h2>
-              <p className="mt-5 max-w-md text-base leading-[1.85] text-fg/70">
-                Loyalty doesn't operate in isolation. Dealer activity, sales, distribution,
-                campaign operations and fulfilment all matter. Our expanding platform portfolio
-                reflects that bigger picture.
-              </p>
-              <a href="/solutions" className="mt-7 inline-flex items-center gap-2 font-bold text-acc">View enterprise solutions <ArrowRight className="h-4 w-4" /></a>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {OPERATIONS.map((op) => (
-                <Reveal key={op.name}>
-                  <div className="h-full rounded-2xl border border-line/15 bg-base p-6 transition hover:border-acc/35">
-                    <op.icon className="h-6 w-6 text-acc" />
-                    <p className="mt-5 text-[10px] font-bold uppercase tracking-[0.16em] text-acc">{op.tag}</p>
-                    <h3 className="mt-2 font-display text-xl font-bold text-fg">{op.name}</h3>
-                    <p className="mt-3 text-sm leading-[1.8] text-fg/65">{op.copy}</p>
+          <SectionTag index="" label="How we work" />
+          <Reveal>
+            <h2 className="mt-5 max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-tight text-fg sm:text-5xl">
+              Principles that <span className="bt-grad-text">guide us.</span>
+            </h2>
+          </Reveal>
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {PRINCIPLES.map((p, i) => (
+              <Reveal key={p.title} delay={i * 0.07}>
+                <div className="h-full rounded-[1.75rem] border border-line/10 bg-raise p-6">
+                  <div className="flex items-center justify-between">
+                    <span className="grid h-11 w-11 place-items-center rounded-xl bg-acc/10 text-acc"><p.icon className="h-5 w-5" /></span>
+                    <span className="font-display text-sm font-bold text-fg/30">{p.num}</span>
                   </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Next chapter */}
-      <section className="py-24 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="relative overflow-hidden rounded-[2.5rem] border border-line/15 bg-sunken/40 p-8 shadow-card sm:p-12 lg:p-16">
-            <div className="pointer-events-none absolute -right-28 top-0 h-96 w-96 glow-volt" />
-            <div className="relative grid items-center gap-8 lg:grid-cols-[1fr_auto]">
-              <div><span className="text-[11px] font-bold uppercase tracking-[0.2em] text-acc">The next chapter</span>
-                <h2 className="mt-4 max-w-3xl font-display text-4xl font-bold leading-[1.1] text-fg sm:text-5xl">Seven years completed. <span className="bt-grad-text">Still just getting started.</span></h2>
-                <p className="mt-6 max-w-2xl text-base leading-[1.85] text-fg/70">What matters most is not a milestone on a calendar. It's the relationships we've built and the trust placed in our team. Our next chapter is about better technology, connected enterprise products and more useful experiences for the businesses we serve.</p>
-              </div>
-              <a href="/contact" className="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-volt px-7 py-4 font-display text-sm font-bold text-coal">Build with us <ArrowRight className="h-4 w-4" /></a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Honest FAQ */}
-      <section className="border-t border-line/10 bg-raise/45 py-24 sm:py-28">
-        <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr]">
-          <div>
-            <SectionTag index="06" label="Good to know" />
-            <h2 className="mt-5 max-w-md font-display text-4xl font-bold leading-tight text-fg sm:text-5xl">Questions about <span className="bt-grad-text">our journey.</span></h2>
-            <p className="mt-5 max-w-sm text-sm leading-[1.9] text-fg/65">A few answers about Budgetree and the work we do today.</p>
-          </div>
-          <div className="space-y-3">
-            {FAQS.map((f, i) => {
-              const expanded = openFaq === i;
-              return (
-                <div key={f.q} className={cn("overflow-hidden rounded-2xl border transition-colors", expanded ? "border-acc/40 bg-sunken/45" : "border-line/15 bg-base/50 hover:border-acc/25")}>
-                  <button type="button" aria-expanded={expanded} onClick={() => setOpenFaq(expanded ? null : i)}
-                    className="flex w-full items-center justify-between gap-4 p-5 text-left sm:p-6">
-                    <span className="font-display text-base font-bold text-fg sm:text-lg">{f.q}</span>
-                    <motion.span animate={{ rotate: expanded ? 45 : 0 }} className={cn("grid h-9 w-9 shrink-0 place-items-center rounded-full", expanded ? "bg-volt text-coal" : "bg-line/10 text-fg")}><Plus className="h-4 w-4" /></motion.span>
-                  </button>
-                  <AnimatePresence initial={false}>{expanded && (
-                    <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.25 }}>
-                      <p className="px-5 pb-6 text-sm leading-[1.9] text-fg/70 sm:px-6">{f.a}</p>
-                    </motion.div>
-                  )}</AnimatePresence>
+                  <p className="mt-6 font-display text-lg font-bold text-fg">{p.title}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-fg/60">{p.copy}</p>
                 </div>
-              );
-            })}
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
-      <CtaBand />
+
+      {/* ---------- CONTACT ---------- */}
+      <section id="contact" className="bt-anchor-plain px-4 pb-24 sm:px-6">
+        <div className="bt-on-dark relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-white/10 bg-[#070B10] text-white">
+          <div className="pointer-events-none absolute left-1/2 top-[calc(100%-120px)] aspect-square w-[260%] -translate-x-1/2 rounded-full border-t-2 border-[#6E9BFF]/60 shadow-[0_-40px_140px_-10px_rgba(70,120,255,0.5)] sm:w-[170%] lg:w-[130%]" />
+          <div className="relative grid gap-10 p-8 sm:p-12 lg:grid-cols-[1.1fr_0.9fr] lg:p-16">
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#6E9BFF]/30 bg-[#6E9BFF]/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9DB9FF]">
+                <span className="h-1.5 w-1.5 rounded-full bg-current" /> Contact us
+              </span>
+              <h2 className="mt-5 font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl">
+                Let&apos;s build your <span className="bt-grad-text">next programme.</span>
+              </h2>
+              <p className="mt-4 max-w-md text-white/60">Ready-to-deploy or fully custom - tell us what you want to achieve and we will show you exactly how Budgetree gets you there.</p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Magnetic>
+                  <a href="/demo" className="flex items-center justify-center gap-2 rounded-full bg-volt px-7 py-4 font-display font-bold text-coal">
+                    <CalendarCheck className="h-5 w-5" /> Book a demo
+                  </a>
+                </Magnetic>
+                <a href="/contact" className="flex items-center justify-center gap-2 rounded-full border border-white/20 px-7 py-4 font-display font-semibold text-white transition hover:bg-white/10">
+                  Contact page <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </div>
+            </div>
+            <div className="space-y-3">
+              {[
+                { icon: Mail, k: "Email", v: "sales@budgetree.in", href: "mailto:sales@budgetree.in" },
+                { icon: Phone, k: "Call", v: "+91 91939 11100", href: "tel:+919193911100" },
+                { icon: MapPin, k: "Office", v: "Greater Noida, Uttar Pradesh, India" },
+                { icon: Award, k: "Website", v: "www.budgetree.in", href: "https://www.budgetree.in" },
+              ].map((c) => {
+                const body = (
+                  <>
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/10 text-[#CDFB47]"><c.icon className="h-5 w-5" /></span>
+                    <span>
+                      <span className="block text-xs uppercase tracking-[0.14em] text-white/45">{c.k}</span>
+                      <span className="block font-semibold">{c.v}</span>
+                    </span>
+                  </>
+                );
+                return c.href ? (
+                  <a key={c.k} href={c.href} className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4 transition hover:bg-white/[0.08]">{body}</a>
+                ) : (
+                  <div key={c.k} className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4">{body}</div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- FAQ ---------- */}
+      <section className="border-t border-line/10 bg-raise/40 py-24 sm:py-28">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <SectionTag index="" label="FAQs" />
+            <h2 className="mt-5 font-display text-4xl font-bold leading-tight text-fg sm:text-5xl">Questions about <span className="bt-grad-text">Budgetree</span></h2>
+          </div>
+          <div className="divide-y divide-line/10 overflow-hidden rounded-3xl border border-line/10 bg-raise">
+            {FAQS.map((f, i) => (
+              <div key={f.q}>
+                <button type="button" onClick={() => setOpenFaq(openFaq === i ? null : i)} aria-expanded={openFaq === i} className="flex w-full items-center justify-between gap-4 p-6 text-left">
+                  <span className="font-semibold text-fg">{f.q}</span>
+                  <Plus className={cn("h-5 w-5 shrink-0 text-fg/50 transition-transform duration-300", openFaq === i && "rotate-45")} />
+                </button>
+                <div className={cn("grid transition-[grid-template-rows] duration-300", openFaq === i ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
+                  <div className="min-h-0 overflow-hidden">
+                    <p className="px-6 pb-6 text-sm leading-relaxed text-fg/65">{f.a}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

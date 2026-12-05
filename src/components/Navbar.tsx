@@ -20,7 +20,11 @@ import {
   Tags,
   BadgeIndianRupee,
   Trophy,
+  Mail,
+  MapPin,
   Menu,
+  Phone,
+  Plus,
   Receipt,
   Search,
   Wallet,
@@ -33,12 +37,14 @@ import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 import { MenuPanel, type MenuKey } from "./portfolio/MegaMenu";
 import { CATEGORIES, offeringHref } from "@/data/portfolio";
+import { INDUSTRIES_FULL, INDUSTRY_GROUPS } from "@/data/industries";
 
 const LINKS: Array<{ label: string; href: string; menu?: MenuKey }> = [
   { label: "Products", href: "/platform", menu: "products" },
   { label: "Solutions", href: "/solutions", menu: "solutions" },
   { label: "Developers", href: "/developers/docs", menu: "developers" },
-  { label: "Company", href: "/about", menu: "company" },
+  { label: "Resources", href: "/blog", menu: "resources" },
+  { label: "About", href: "/about", menu: "about" },
 ];
 
 const SEARCH_TERMS = [
@@ -91,6 +97,37 @@ function RotatingSearchText() {
   );
 }
 
+/* Mobile menu accordion - CSS grid-rows collapse (no framer height:auto) */
+function MobileSection({ title, open, onToggle, children }: { title: string; open: boolean; onToggle: () => void; children: React.ReactNode }) {
+  return (
+    <div className="border-b border-line/10">
+      <button type="button" onClick={onToggle} aria-expanded={open} className="flex w-full items-center justify-between py-4 text-left font-display text-[1.7rem] font-bold text-fg">
+        {title}
+        <span className={cn("grid h-8 w-8 place-items-center rounded-full border border-line/15 text-acc transition-transform duration-300", open && "rotate-45")}>
+          <Plus className="h-4 w-4" />
+        </span>
+      </button>
+      <div className={cn("grid transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]", open ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
+        <div className="min-h-0 overflow-hidden">
+          <div className="pb-4">{children}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function MobileLinks({ links, close }: { links: Array<[string, string]>; close: () => void }) {
+  return (
+    <div>
+      {links.map(([label, href]) => (
+        <a key={href} href={href} onClick={close} className="flex items-center justify-between rounded-xl px-2 py-2.5 text-[15px] text-fg/85 hover:bg-line/5">
+          {label} <ArrowUpRight className="h-4 w-4 text-fg/40" />
+        </a>
+      ))}
+    </div>
+  );
+}
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -111,7 +148,7 @@ export default function Navbar() {
     cancelClose();
     closeTimer.current = window.setTimeout(() => setDropState(null), 1000);
   };
-  const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
+  const [mob, setMob] = useState<string | null>(null);
   // Tara's floating button sits bottom-right; hide it while the full-screen menu is open
   useEffect(() => {
     document.body.classList.toggle("bt-menu-open", open);
@@ -285,61 +322,84 @@ export default function Navbar() {
             className="noise fixed inset-0 z-40 flex flex-col overflow-y-auto bg-raise px-6 pb-10 pt-28 xl:hidden"
           >
             <div className="pointer-events-none absolute -right-24 top-1/3 h-72 w-72 rounded-full glow-volt" />
-            <div className="mt-auto space-y-1">
-              <button
-                type="button"
-                onClick={() => setMobileProductsOpen((v) => !v)}
-                aria-expanded={mobileProductsOpen}
-                className="flex w-full items-center justify-between border-b border-line/10 py-4 text-left font-display text-3xl font-bold text-fg"
-              >
-                Products <span className="text-xl text-acc">{mobileProductsOpen ? "−" : "+"}</span>
-              </button>
-              <AnimatePresence initial={false}>
-                {mobileProductsOpen && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.35, ease: EASE }}
-                    className="overflow-hidden"
-                  >
-                    <div className="space-y-4 py-3">
-                      {CATEGORIES.map((c) => (
-                        <div key={c.slug}>
-                          <a href={`/platform/${c.slug}`} onClick={() => setOpen(false)} className="flex items-center gap-2 px-2 py-1 text-xs font-bold uppercase tracking-widest text-fg/50">
-                            <c.icon className="h-3.5 w-3.5 text-acc" /> {c.name}
-                          </a>
-                          {c.offerings.map((o) => (
-                            <a key={o.slug} href={offeringHref(c.slug, o.slug)} onClick={() => setOpen(false)} className="flex items-center gap-3 rounded-xl px-2 py-2.5 text-sm text-fg/85 hover:bg-line/5">
-                              <o.icon className="h-4 w-4 text-acc" /> {o.name}
-                            </a>
-                          ))}
-                        </div>
+            <div className="mt-auto">
+              <MobileSection title="Products" open={mob === "products"} onToggle={() => setMob(mob === "products" ? null : "products")}>
+                <div className="space-y-4">
+                  {CATEGORIES.map((c) => (
+                    <div key={c.slug}>
+                      <a href={`/platform/${c.slug}`} onClick={() => setOpen(false)} className="flex items-center gap-2 px-2 py-1 text-xs font-bold uppercase tracking-widest text-fg/50">
+                        <c.icon className="h-3.5 w-3.5 text-acc" /> {c.name}
+                      </a>
+                      {c.offerings.map((o) => (
+                        <a key={o.slug} href={offeringHref(c.slug, o.slug)} onClick={() => setOpen(false)} className="flex items-center gap-3 rounded-xl px-2 py-2.5 text-sm text-fg/85 hover:bg-line/5">
+                          <o.icon className="h-4 w-4 text-acc" /> {o.name}
+                        </a>
                       ))}
                     </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-              {[
-                { label: "Home", href: "/" },
-                { label: "Solutions", href: "/solutions" },
-                { label: "Developers", href: "/developers/docs" },
-                { label: "About", href: "/about" },
-                { label: "Contact", href: "/contact" },
-              ].map((l, i) => (
-                <motion.a
-                  key={l.label}
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  initial={{ opacity: 0, y: 26 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.06 * i, duration: 0.45, ease: EASE }}
-                  className="group flex items-center justify-between border-b border-line/10 py-4"
-                >
-                  <span className="font-display text-3xl font-bold text-fg">{l.label}</span>
-                  <ArrowUpRight className="h-6 w-6 text-acc" />
-                </motion.a>
-              ))}
+                  ))}
+                </div>
+              </MobileSection>
+              <MobileSection title="Solutions" open={mob === "solutions"} onToggle={() => setMob(mob === "solutions" ? null : "solutions")}>
+                <div className="space-y-4">
+                  {INDUSTRY_GROUPS.map((g) => (
+                    <div key={g}>
+                      <p className="px-2 py-1 text-xs font-bold uppercase tracking-widest text-fg/50">{g}</p>
+                      {INDUSTRIES_FULL.filter((x) => x.group === g).map((x) => (
+                        <a key={x.slug} href={`/solutions/${x.slug}`} onClick={() => setOpen(false)} className="flex items-center gap-3 rounded-xl px-2 py-2.5 text-sm text-fg/85 hover:bg-line/5">
+                          <x.icon className="h-4 w-4 text-acc" /> {x.name}
+                        </a>
+                      ))}
+                    </div>
+                  ))}
+                  <a href="/solutions" onClick={() => setOpen(false)} className="flex items-center gap-2 px-2 py-2 text-sm font-semibold text-fg">
+                    All industry solutions <ArrowRight className="h-4 w-4" />
+                  </a>
+                </div>
+              </MobileSection>
+              <MobileSection title="Developers" open={mob === "developers"} onToggle={() => setMob(mob === "developers" ? null : "developers")}>
+                <MobileLinks
+                  close={() => setOpen(false)}
+                  links={[
+                    ["Documentation", "/developers/docs"],
+                    ["API reference", "/developers/api-reference"],
+                    ["Integration guide", "/developers/integration"],
+                    ["All APIs & integrations", "/platform/apis"],
+                    ["Get sandbox access", "/demo"],
+                  ]}
+                />
+              </MobileSection>
+              <MobileSection title="Resources" open={mob === "resources"} onToggle={() => setMob(mob === "resources" ? null : "resources")}>
+                <MobileLinks
+                  close={() => setOpen(false)}
+                  links={[
+                    ["Blog", "/blog"],
+                    ["Newsroom", "/news-page"],
+                    ["SuperGift Card", "/supergift"],
+                    ["Corporate Gifts", "/corporate-gifts"],
+                    ["Digital QR", "/digital-qr"],
+                    ["Gift Card API", "/gift-card-api"],
+                    ["Digital Marketing", "/digital-marketing"],
+                    ["Software Services", "/software-services"],
+                  ]}
+                />
+              </MobileSection>
+              <MobileSection title="About" open={mob === "about"} onToggle={() => setMob(mob === "about" ? null : "about")}>
+                <MobileLinks
+                  close={() => setOpen(false)}
+                  links={[
+                    ["Our story", "/about#story"],
+                    ["Awards & recognition", "/about#awards"],
+                    ["Certifications & trust", "/about#trust"],
+                    ["Clients & partners", "/about#network"],
+                    ["Contact", "/contact"],
+                  ]}
+                />
+                <div className="mt-3 space-y-2 rounded-2xl border border-line/10 bg-base/40 p-4 text-sm">
+                  <a href="mailto:sales@budgetree.in" className="flex items-center gap-2.5 text-fg/80"><Mail className="h-4 w-4 text-acc" /> sales@budgetree.in</a>
+                  <a href="tel:+919193911100" className="flex items-center gap-2.5 text-fg/80"><Phone className="h-4 w-4 text-acc" /> +91 91939 11100</a>
+                  <p className="flex items-center gap-2.5 text-fg/80"><MapPin className="h-4 w-4 text-acc" /> Greater Noida, Uttar Pradesh</p>
+                </div>
+              </MobileSection>
             </div>
             <motion.a
               href="/demo"
