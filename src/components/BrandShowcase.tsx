@@ -56,7 +56,9 @@ export default function BrandShowcase({ title = true }: { title?: boolean }) {
     const out: Array<{ b: string; g: string }> = [];
     const max = Math.max(...GIFT_BRAND_GROUPS.map((g) => g.brands.length));
     for (let i = 0; i < max; i++) for (const g of GIFT_BRAND_GROUPS) if (g.brands[i]) out.push({ b: g.brands[i], g: g.label });
-    return out;
+    /* most-recognised brands first */
+    const rank = (b: string) => (POPULAR_BRANDS.includes(b) ? POPULAR_BRANDS.indexOf(b) : 1000);
+    return out.map((x, i) => ({ ...x, i })).sort((a, b) => rank(a.b) - rank(b.b) || a.i - b.i);
   }, []);
   const list = useMemo(() => {
     const s = q.trim().toLowerCase();
