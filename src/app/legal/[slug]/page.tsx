@@ -42,7 +42,7 @@ export default function LegalPage() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: EASE }}
-            className="flex items-center gap-1.5 text-sm text-fg/50"
+            className="flex items-center gap-1.5 text-sm text-fg/65"
           >
             <a href="/" className="transition hover:text-fg">Home</a>
             <ChevronRight className="h-3.5 w-3.5" />
@@ -68,7 +68,7 @@ export default function LegalPage() {
               >
                 {doc.title}
               </motion.h1>
-              <p className="mt-3 text-sm font-semibold text-fg/45">{doc.updated}</p>
+              <p className="mt-3 text-sm font-semibold text-fg/65">{doc.updated}</p>
               <p className="mt-5 max-w-sm leading-relaxed text-fg/65">{doc.intro}</p>
               <div className="mt-7 flex flex-wrap gap-2">
                 {LEGAL.map((l) => (
@@ -105,7 +105,7 @@ export default function LegalPage() {
                 </Reveal>
               ))}
               <Reveal>
-                <p className="rounded-2xl bg-line/5 p-5 text-sm leading-relaxed text-fg/55">
+                <p className="rounded-2xl bg-line/5 p-5 text-sm leading-relaxed text-fg/70">
                   Questions about this document? Write to{" "}
                   <a href="mailto:legal@budgetree.in" className="font-semibold text-acc">
                     legal@budgetree.in

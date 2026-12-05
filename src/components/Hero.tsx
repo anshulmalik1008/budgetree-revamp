@@ -181,7 +181,7 @@ function EngineCanvas({ variant }: { variant: Variant }) {
             <span className="inline-flex rounded-lg bg-white px-2 py-1 shadow-md">
               <img src="/images/budgetree-logo.png" alt="" className="h-[14px] w-auto" draggable={false} />
             </span>
-            <span className="text-[9.5px] font-semibold uppercase tracking-[0.22em] text-fg/55">Engine</span>
+            <span className="text-[9.5px] font-semibold uppercase tracking-[0.22em] text-fg/70">Engine</span>
           </div>
         </div>
       </div>
@@ -222,7 +222,7 @@ function EngineCanvas({ variant }: { variant: Variant }) {
                     animate={{ y: 0, opacity: 1 }}
                     exit={{ y: -12, opacity: 0 }}
                     transition={{ duration: 0.35 }}
-                    className="block truncate text-[11px] leading-[15px] text-fg/55"
+                    className="block truncate text-[11px] leading-[15px] text-fg/70"
                   >
                     {n.events[Math.floor((tick + i) / NODES.length) % n.events.length]}
                   </motion.span>
@@ -310,7 +310,7 @@ function LiveFeed() {
           </span>
           <span className="min-w-0 flex-1">
             <span className="block truncate text-[13px] font-semibold text-fg">{item.title}</span>
-            <span className="block truncate text-[11px] text-fg/55">{item.sub}</span>
+            <span className="block truncate text-[11px] text-fg/70">{item.sub}</span>
           </span>
           <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-jade">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-jade" /> Live
@@ -441,7 +441,7 @@ export default function Hero() {
                 <dd className="font-display text-2xl font-bold tracking-tight text-fg sm:text-3xl">
                   <CountUp end={s.end} suffix={s.suffix} />
                 </dd>
-                <dd className="mt-1 text-[11px] leading-tight text-fg/50 sm:text-xs">{s.label}</dd>
+                <dd className="mt-1 text-[11px] leading-tight text-fg/65 sm:text-xs">{s.label}</dd>
               </div>
             ))}
           </motion.dl>
@@ -460,7 +460,7 @@ export default function Hero() {
                 </span>
                 <span className="text-[11px] leading-tight">
                   <span className="block font-semibold text-fg/85">{t.title}</span>
-                  <span className="block text-fg/45">{t.sub}</span>
+                  <span className="block text-fg/65">{t.sub}</span>
                 </span>
               </li>
             ))}

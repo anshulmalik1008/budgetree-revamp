@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import type { CSSProperties, ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import {
   Award,
   Banknote,
@@ -1893,10 +1893,21 @@ const BY_SLUG: Record<string, SceneFn> = {
 export default function Scene3D({ slug, tone, bare = false }: { slug: string; tone: string; bare?: boolean }) {
   const c = bright(tone);
   const scene = BY_SLUG[slug] ?? ((x: string) => <SceneGift c={x} />);
+  /* only animate while on (or near) screen - keeps long pages smooth on phones */
+  const ref = useRef<HTMLDivElement>(null);
+  const [live, setLive] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (!("IntersectionObserver" in window)) return setLive(true);
+    const io = new IntersectionObserver(([e]) => setLive(e.isIntersecting), { rootMargin: "250px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   return (
-    <div className="pointer-events-none absolute inset-0">
+    <div ref={ref} className="pointer-events-none absolute inset-0">
       {!bare && <div className="absolute inset-0" style={{ background: `radial-gradient(120% 90% at 50% 0%, ${c}55, ${c}10 60%, transparent)` }} />}
-      {scene(c)}
+      {live && scene(c)}
     </div>
   );
 }

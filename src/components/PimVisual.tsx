@@ -71,7 +71,7 @@ export default function PimVisual() {
             </motion.div>
             <div className="min-w-0 flex-1">
               <p className="truncate font-display text-sm font-semibold">Sunrise Detergent Powder 1kg</p>
-              <p className="font-mono text-[10px] text-fg/45">SKU-DT-1000 · Draft → Live</p>
+              <p className="font-mono text-[10px] text-fg/65">SKU-DT-1000 · Draft → Live</p>
             </div>
             <Ring cycle={cycle} />
           </div>
@@ -85,7 +85,7 @@ export default function PimVisual() {
                 transition={{ delay: 0.35 + i * 0.38, duration: 0.35 }}
                 className="flex items-center justify-between gap-2 rounded-lg bg-raise px-2.5 py-1.5 text-[11px]"
               >
-                <span className="text-fg/45">{k}</span>
+                <span className="text-fg/65">{k}</span>
                 <span className="flex min-w-0 items-center gap-1.5 font-medium">
                   <span className="truncate">{v}</span>
                   <motion.span
@@ -105,7 +105,7 @@ export default function PimVisual() {
 
         {/* syndication */}
         <div className="flex flex-col rounded-xl border border-line/10 bg-sunken/40 p-3">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-fg/45">Channel syndication</p>
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-fg/65">Channel syndication</p>
           <motion.div
             initial={{ opacity: 0.5, scale: 1 }}
             animate={{ opacity: 1, scale: [1, 1, 0.94, 1] }}
@@ -127,7 +127,7 @@ export default function PimVisual() {
                     initial={{ opacity: 1 }}
                     animate={{ opacity: 0 }}
                     transition={{ delay: 3.6 + i * 0.4, duration: 0.2 }}
-                    className="absolute right-0 text-fg/35"
+                    className="absolute right-0 text-fg/70"
                   >
                     Queued
                   </motion.span>

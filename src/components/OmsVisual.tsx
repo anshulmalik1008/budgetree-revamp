@@ -48,7 +48,7 @@ export default function OmsVisual() {
                     <span className="truncate text-[8px] font-bold uppercase tracking-wider sm:text-[9px]" style={{ color: col(stageColor[si], si === 0 ? 0.6 : 1) }}>
                       {s}
                     </span>
-                    <span className="text-[9px] font-semibold text-fg/40">{inCol.length}</span>
+                    <span className="text-[9px] font-semibold text-fg/60">{inCol.length}</span>
                   </div>
                   <div className="min-h-[140px] space-y-1.5 sm:min-h-[168px]">
                     <AnimatePresence initial={false}>
@@ -66,7 +66,7 @@ export default function OmsVisual() {
                         >
                           <p className="font-mono text-[9px] font-semibold text-fg/80">{o.id}</p>
                           <p className="mt-0.5 font-display text-[11px] font-semibold sm:text-xs">{fmt(o.amt)}</p>
-                          <p className="mt-0.5 truncate text-[8px] text-fg/45">{o.ch}</p>
+                          <p className="mt-0.5 truncate text-[8px] text-fg/65">{o.ch}</p>
                         </motion.div>
                       ))}
                     </AnimatePresence>
@@ -78,7 +78,7 @@ export default function OmsVisual() {
         </LayoutGroup>
 
         <div className="mt-3 flex items-center gap-3 rounded-lg border border-line/10 bg-sunken/50 px-3 py-2">
-          <span className="text-[10px] font-semibold uppercase tracking-wider text-fg/45">SLA</span>
+          <span className="text-[10px] font-semibold uppercase tracking-wider text-fg/65">SLA</span>
           <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-line/10">
             <motion.div
               className="h-full rounded-full"
@@ -87,7 +87,7 @@ export default function OmsVisual() {
               transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
             />
           </div>
-          <span className="text-[10px] text-fg/50">Credit ✓ · Price ✓ · Stock ✓</span>
+          <span className="text-[10px] text-fg/65">Credit ✓ · Price ✓ · Stock ✓</span>
         </div>
       </div>
     </Frame>

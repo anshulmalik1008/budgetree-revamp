@@ -79,7 +79,7 @@ export default function ReleasePage({ params }: { params: { slug: string } }) {
       <article className="relative pb-20 pt-36 sm:pt-40">
         <div className="dot-grid pointer-events-none absolute inset-x-0 top-0 h-[480px] [mask-image:radial-gradient(ellipse_65%_60%_at_50%_0%,black,transparent)]" />
         <div className="relative mx-auto max-w-3xl px-4 sm:px-6">
-          <nav className="flex items-center gap-1.5 text-sm text-fg/50">
+          <nav className="flex items-center gap-1.5 text-sm text-fg/65">
             <a href="/" className="hover:text-fg">Home</a>
             <ChevronRight className="h-3.5 w-3.5" />
             <a href="/news-page" className="hover:text-fg">Newsroom</a>
@@ -89,7 +89,7 @@ export default function ReleasePage({ params }: { params: { slug: string } }) {
               <span className="h-1.5 w-1.5 rounded-full bg-current" /> {r.tag}
             </span>
             <h1 className="mt-5 font-display text-[2rem] font-bold leading-[1.1] tracking-[-0.02em] text-fg sm:text-[2.8rem]">{r.title}</h1>
-            <p className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-fg/50">
+            <p className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-fg/65">
               <span className="flex items-center gap-1.5"><CalendarDays className="h-4 w-4" /> {r.date}</span>
               <span className="flex items-center gap-1.5"><Globe2 className="h-4 w-4" /> {r.place}</span>
               <span>Budgetree Technology Pvt. Ltd.</span>
@@ -133,7 +133,7 @@ export default function ReleasePage({ params }: { params: { slug: string } }) {
                 <div className="p-5">
                   <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-electric">{m.tag}</p>
                   <p className="mt-1.5 font-display font-bold leading-snug text-fg">{m.title}</p>
-                  <p className="mt-2 text-xs text-fg/45">{m.date}</p>
+                  <p className="mt-2 text-xs text-fg/65">{m.date}</p>
                 </div>
               </a>
             ))}

@@ -102,14 +102,14 @@ export function Field({
   return (
     <label className={cn("relative block", className)}>
       {children}
-      <span className="pointer-events-none absolute left-4 top-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-fg/45">
+      <span className="pointer-events-none absolute left-4 top-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-fg/65">
         {Icon && <Icon className="h-3 w-3" />}
         {label}
       </span>
       {error ? (
         <span className="mt-1.5 block text-xs font-semibold text-red-500">{error}</span>
       ) : hint ? (
-        <span className="mt-1.5 block text-xs text-fg/45">{hint}</span>
+        <span className="mt-1.5 block text-xs text-fg/65">{hint}</span>
       ) : null}
     </label>
   );
@@ -134,7 +134,7 @@ export function SelectField({
 }) {
   return (
     <Field label={label} className={className}>
-      <select name={name} value={value} onChange={(e) => onChange(e.target.value)} className={cn(fieldCls, "appearance-none pr-10", !value && "text-fg/40")}>
+      <select name={name} value={value} onChange={(e) => onChange(e.target.value)} className={cn(fieldCls, "appearance-none pr-10", !value && "text-fg/60")}>
         {placeholder && (
           <option value="" disabled>
             {placeholder}
@@ -146,7 +146,7 @@ export function SelectField({
           </option>
         ))}
       </select>
-      <ChevronDown className="pointer-events-none absolute right-4 top-[1.35rem] h-4 w-4 text-fg/40" />
+      <ChevronDown className="pointer-events-none absolute right-4 top-[1.35rem] h-4 w-4 text-fg/60" />
     </Field>
   );
 }
@@ -200,7 +200,7 @@ export function TrustRow({ dark = false }: { dark?: boolean }) {
           </span>
           <span className="min-w-0">
             <span className={cn("block text-[13px] font-bold leading-tight", dark ? "text-white" : "text-fg")}>{i.t}</span>
-            <span className={cn("block text-[11px] leading-snug", dark ? "text-white/55" : "text-fg/50")}>{i.s}</span>
+            <span className={cn("block text-[11px] leading-snug", dark ? "text-white/55" : "text-fg/65")}>{i.s}</span>
           </span>
         </div>
       ))}
@@ -225,7 +225,7 @@ export function ContactLines({ dark = false }: { dark?: boolean }) {
             </span>
             <span className="min-w-0">
               <span className={cn("block truncate text-sm font-bold", dark ? "text-white" : "text-fg")}>{r.t}</span>
-              <span className={cn("block text-xs", dark ? "text-white/55" : "text-fg/50")}>{r.s}</span>
+              <span className={cn("block text-xs", dark ? "text-white/55" : "text-fg/65")}>{r.s}</span>
             </span>
           </>
         );

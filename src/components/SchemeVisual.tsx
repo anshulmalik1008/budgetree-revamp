@@ -27,7 +27,7 @@ export default function SchemeVisual() {
     <Frame title="Budgetree Schemes · Auto-apply engine">
       <div className="grid gap-3 p-3 sm:grid-cols-[1fr_1.05fr] sm:p-4">
         <div className="space-y-2">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-fg/45">Active schemes · North zone</p>
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-fg/65">Active schemes · North zone</p>
           {schemes.map((s, i) => {
             const on = step > i && step <= 5;
             return (
@@ -47,7 +47,7 @@ export default function SchemeVisual() {
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-xs font-semibold">{s.name}</p>
-                  <p className="truncate text-[10px] text-fg/50">{s.sub}</p>
+                  <p className="truncate text-[10px] text-fg/65">{s.sub}</p>
                 </div>
                 <span
                   className="rounded-full px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider"
@@ -61,12 +61,12 @@ export default function SchemeVisual() {
         </div>
 
         <div className="flex flex-col rounded-xl border border-line/10 bg-sunken/40 p-3">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-fg/45">Order #8847 · Sharma General Store</p>
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-fg/65">Order #8847 · Sharma General Store</p>
           <div className="mt-2 space-y-1.5">
             {items.map((it) => (
               <div key={it.n} className="flex items-center justify-between rounded-lg bg-raise px-2.5 py-1.5 text-[11px]">
                 <span className="font-medium">
-                  {it.n} <span className="text-fg/40">{it.q}</span>
+                  {it.n} <span className="text-fg/60">{it.q}</span>
                 </span>
                 <span className="font-semibold">₹{it.amt.toLocaleString("en-IN")}</span>
               </div>
@@ -107,7 +107,7 @@ export default function SchemeVisual() {
 
           <div className="mt-auto pt-3">
             <div className="flex items-end justify-between border-t border-line/10 pt-2">
-              <span className="text-[10px] uppercase tracking-wider text-fg/45">Net payable</span>
+              <span className="text-[10px] uppercase tracking-wider text-fg/65">Net payable</span>
               <span className="font-display text-xl font-bold">
                 <AnimNum value={subtotal - saved} prefix="₹" />
               </span>

@@ -30,7 +30,7 @@ export default function PricingVisual() {
       <div className="p-3 sm:p-4">
         <div className="rounded-xl border border-line/10 bg-sunken/40 p-3">
           <div className="flex items-center justify-between">
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-fg/45">MRP → net realisation (₹ per unit)</p>
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-fg/65">MRP → net realisation (₹ per unit)</p>
             <span className="rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider" style={{ background: col("azure", 0.16), color: col("azure") }}>
               Effective 1 Apr
             </span>
@@ -55,7 +55,7 @@ export default function PricingVisual() {
                     {b.total ? `₹${b.to}` : `−${b.to - b.from}`}
                   </span>
                 </div>
-                <p className="mt-1 text-center text-[9px] font-medium text-fg/50">{b.l}</p>
+                <p className="mt-1 text-center text-[9px] font-medium text-fg/65">{b.l}</p>
               </div>
             ))}
           </div>
@@ -63,7 +63,7 @@ export default function PricingVisual() {
 
         <div className="mt-3 grid gap-3 sm:grid-cols-[1.3fr_1fr]">
           <div className="overflow-hidden rounded-xl border border-line/10">
-            <div className="bg-sunken/60 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-wider text-fg/45">Live price lists</div>
+            <div className="bg-sunken/60 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-wider text-fg/65">Live price lists</div>
             {lists.map((l, i) => (
               <div
                 key={l.z}
@@ -82,7 +82,7 @@ export default function PricingVisual() {
           </div>
 
           <div className="rounded-xl border border-line/10 bg-sunken/40 p-3">
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-fg/45">Margin guardrail</p>
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-fg/65">Margin guardrail</p>
             <p className="mt-1 font-display text-xl font-bold" style={{ color: ok ? col("jade") : col("danger") }}>
               <AnimNum value={margin} decimals={1} suffix="%" />
             </p>

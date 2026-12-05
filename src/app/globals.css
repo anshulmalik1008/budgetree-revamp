@@ -36,7 +36,7 @@
   --c-lift: 241 245 248;
   --c-coal: 11 15 14;
   --c-paper: 244 240 230;
-  --c-acc: 74 124 12;
+  --c-acc: 61 106 10;
   --c-jade: 13 122 77;
   --c-grape: 109 79 196;
   --c-honey: 180 83 9;
@@ -392,7 +392,7 @@ body.bt-loading #budgetree-assistant {
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: rgb(var(--c-electric));
-  background: rgb(var(--c-electric) / 0.1);
+  background: rgb(var(--c-electric) / 0.06);
   border: 1px solid rgb(var(--c-electric) / 0.22);
 }
 @media (min-width: 640px) {

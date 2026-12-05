@@ -138,7 +138,7 @@ export function PlatformOrbit() {
                     <span className="grid h-10 w-10 place-items-center rounded-xl" style={{ background: col(c.tone, 0.16), color: col(c.tone) }}>
                       <c.icon className="h-5 w-5" />
                     </span>
-                    <span className="font-display text-sm font-semibold text-fg/35">{c.index}</span>
+                    <span className="font-display text-sm font-semibold text-fg/70">{c.index}</span>
                   </div>
                   <h3 className={cn("mt-5 font-display font-bold leading-tight tracking-tight text-fg", big || wide ? "text-2xl sm:text-[1.75rem]" : "text-xl")}>
                     {c.name}
@@ -151,7 +151,7 @@ export function PlatformOrbit() {
                       </span>
                     ))}
                     {c.offerings.length > (big || wide ? 4 : 3) && (
-                      <span className="rounded-full px-1.5 py-1 text-[11px] font-medium text-fg/45">+{c.offerings.length - (big || wide ? 4 : 3)} more</span>
+                      <span className="rounded-full px-1.5 py-1 text-[11px] font-medium text-fg/65">+{c.offerings.length - (big || wide ? 4 : 3)} more</span>
                     )}
                   </div>
                 </div>
@@ -273,7 +273,7 @@ export function Industries() {
                       </span>
                       <span className="min-w-0">
                         <span className="block text-[15px] font-semibold leading-snug text-fg">{p.title}</span>
-                        <span className="mt-1 block text-[13px] leading-relaxed text-fg/55">{p.desc}</span>
+                        <span className="mt-1 block text-[13px] leading-relaxed text-fg/70">{p.desc}</span>
                         <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold" style={{ color: col(ref.cat.tone) }}>
                           {ref.offering.name} <ArrowRight className="h-3 w-3 transition group-hover:translate-x-0.5" />
                         </span>
@@ -355,7 +355,7 @@ export function DevSection() {
       <div className="pointer-events-none absolute inset-0 dot-grid-dark opacity-30" />
       <div className="relative mx-auto grid max-w-7xl gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:items-center">
         <div>
-          <SectionTag index="06" label="For developers" />
+          <SectionTag index="05" label="For developers" />
           <Reveal>
             <h2 className="mt-6 font-display text-4xl font-bold leading-[1.05] tracking-tight text-paper sm:text-6xl">
               APIs your developers <span className="bt-grad-text">will enjoy.</span>
@@ -471,7 +471,7 @@ export function TrustBand() {
                   </span>
                   <span>
                     <span className="block text-sm font-semibold text-fg">{it.t}</span>
-                    <span className="mt-0.5 block text-xs leading-snug text-fg/55">{it.d}</span>
+                    <span className="mt-0.5 block text-xs leading-snug text-fg/70">{it.d}</span>
                   </span>
                 </motion.div>
               ))}

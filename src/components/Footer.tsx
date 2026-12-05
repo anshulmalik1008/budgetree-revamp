@@ -95,7 +95,7 @@ function Column({ c }: { c: Col }) {
       </details>
       {/* tablets and up: open column */}
       <div className="hidden min-w-0 md:block">
-        <p className="mb-4 text-xs font-bold uppercase tracking-[0.16em] text-fg/45">{c.head}</p>
+        <p className="mb-4 text-xs font-bold uppercase tracking-[0.16em] text-fg/65">{c.head}</p>
         <LinkList c={c} />
       </div>
     </>
@@ -131,7 +131,7 @@ export default function Footer() {
             </div>
           </div>
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-fg/45">Get growth tactics monthly</p>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-fg/65">Get growth tactics monthly</p>
             <NewsletterForm />
             <div className="mt-6 flex flex-wrap gap-2">
               {[
@@ -161,7 +161,7 @@ export default function Footer() {
           </p>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-line/10 pt-6 text-xs text-fg/45 md:flex-row">
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-line/10 pt-6 text-xs text-fg/65 md:flex-row">
           <p>© {new Date().getFullYear()} Budgetree Technology Pvt. Ltd. All rights reserved.</p>
           <div className="flex flex-wrap justify-center gap-x-5 gap-y-2">
             {LEGAL.map((l) => (

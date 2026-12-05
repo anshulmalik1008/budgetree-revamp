@@ -39,7 +39,7 @@ export default function Faq() {
     <section id="faq" className="relative bg-base pb-24 sm:pb-32">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
-          <SectionTag index="09" label="FAQ" />
+          <SectionTag index="06" label="FAQ" />
           <Reveal delay={0.05}>
             <h2 className="mt-5 font-display text-4xl font-bold leading-[1.02] tracking-tight text-fg sm:text-5xl">
               Questions?{" "}

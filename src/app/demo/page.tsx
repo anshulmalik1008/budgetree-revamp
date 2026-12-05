@@ -76,7 +76,7 @@ function PitchDetails() {
                       ].map(([n, l]) => (
                         <div key={l} className="px-2">
                           <p className="font-display text-2xl font-bold text-fg sm:text-[1.7rem]">{n}</p>
-                          <p className="mt-0.5 text-[11px] leading-tight text-fg/50 sm:text-xs">{l}</p>
+                          <p className="mt-0.5 text-[11px] leading-tight text-fg/65 sm:text-xs">{l}</p>
                         </div>
                       ))}
                     </div>
@@ -230,7 +230,7 @@ export default function DemoPage() {
                     ["Areas", interests.join(", ")],
                   ].map(([k, v]) => (
                     <div key={k} className="flex items-start justify-between gap-4 text-sm">
-                      <span className="shrink-0 text-fg/50">{k}</span>
+                      <span className="shrink-0 text-fg/65">{k}</span>
                       <span className="text-right font-bold text-fg">{v}</span>
                     </div>
                   ))}
@@ -243,7 +243,7 @@ export default function DemoPage() {
                     <Download className="h-4 w-4" /> Download .ics
                   </button>
                 </div>
-                <a href="/" className="mt-6 inline-block text-sm font-semibold text-fg/50 underline-offset-4 hover:text-fg hover:underline">
+                <a href="/" className="mt-6 inline-block text-sm font-semibold text-fg/65 underline-offset-4 hover:text-fg hover:underline">
                   Back to home
                 </a>
               </motion.div>
@@ -284,7 +284,7 @@ export default function DemoPage() {
                           <span className="block h-1.5 overflow-hidden rounded-full bg-line/10">
                             <motion.span className="block h-full rounded-full bg-gradient-to-r from-electric to-cyan" initial={false} animate={{ width: i < step ? "100%" : i === step ? "45%" : "0%" }} transition={{ duration: 0.5, ease: EASE }} />
                           </span>
-                          <span className={cn("mt-2 block truncate text-[11px] font-bold uppercase tracking-[0.12em]", i <= step ? "text-fg" : "text-fg/35")}>
+                          <span className={cn("mt-2 block truncate text-[11px] font-bold uppercase tracking-[0.12em]", i <= step ? "text-fg" : "text-fg/70")}>
                             <span className="text-electric">0{i + 1}</span> <span className="hidden min-[400px]:inline">{s}</span>
                           </span>
                         </button>
@@ -318,7 +318,7 @@ export default function DemoPage() {
                           {step === 1 && (
                             <>
                               <h2 className="font-display text-2xl font-bold text-fg">What should we show you?</h2>
-                              <p className="mt-1.5 text-sm text-fg/55">Pick one or more.</p>
+                              <p className="mt-1.5 text-sm text-fg/70">Pick one or more.</p>
                               <div className="mt-4">
                                 <Chips options={INTERESTS} value={interests} onToggle={(v) => { setInterests((p) => (p.includes(v) ? p.filter((x) => x !== v) : [...p, v])); setErrors((e) => ({ ...e, interests: "" })); }} />
                                 {errors.interests && <p className="mt-2 text-xs font-semibold text-red-500">{errors.interests}</p>}
@@ -326,7 +326,7 @@ export default function DemoPage() {
                               <div className="mt-5 grid gap-3.5">
                                 <SelectField label="Industry" value={f.industry} onChange={set("industry")} options={INDUSTRY_NAMES} placeholder="Select your industry" />
                                 <Field label="Anything we should prepare? (optional)">
-                                  <textarea rows={3} value={f.notes} onChange={(e) => set("notes")(e.target.value)} placeholder="Audience, scale, timeline..." className={cn(fieldCls, "resize-none pt-7 placeholder:text-fg/30")} />
+                                  <textarea rows={3} value={f.notes} onChange={(e) => set("notes")(e.target.value)} placeholder="Audience, scale, timeline..." className={cn(fieldCls, "resize-none pt-7 placeholder:text-fg/65")} />
                                 </Field>
                               </div>
                             </>
@@ -334,7 +334,7 @@ export default function DemoPage() {
                           {step === 2 && (
                             <>
                               <h2 className="font-display text-2xl font-bold text-fg">Pick a time that works</h2>
-                              <p className="mt-1.5 text-sm text-fg/55">Monday to Saturday, India Standard Time.</p>
+                              <p className="mt-1.5 text-sm text-fg/70">Monday to Saturday, India Standard Time.</p>
                               <div className="mt-4 grid grid-cols-4 gap-2 sm:grid-cols-6">
                                 {days.map((d) => (
                                   <button
@@ -366,7 +366,7 @@ export default function DemoPage() {
                               {errors.slot && <p className="mt-3 text-xs font-semibold text-red-500">{errors.slot}</p>}
                               <div className="mt-5 rounded-2xl border border-line/10 bg-base/60 p-4 text-sm">
                                 <p className="font-semibold text-fg">{f.name || "You"} · {f.company}</p>
-                                <p className="mt-1 text-fg/55">{interests.join(" · ")}</p>
+                                <p className="mt-1 text-fg/70">{interests.join(" · ")}</p>
                               </div>
                             </>
                           )}
@@ -395,7 +395,7 @@ export default function DemoPage() {
                         )}
                       </button>
                     </div>
-                    <p className="mt-4 text-center text-xs leading-relaxed text-fg/45">
+                    <p className="mt-4 text-center text-xs leading-relaxed text-fg/65">
                       We only use your details to arrange this demo. See our{" "}
                       <a href="/privacypolicy" className="underline underline-offset-2">privacy policy</a>.
                     </p>

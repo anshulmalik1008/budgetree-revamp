@@ -69,7 +69,7 @@ export default function CtaFooter() {
                 </a>
               </Magnetic>
             </div>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-fg/50">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-fg/65">
               {["Reply within one business day", "ISO/IEC 27001:2022 certified", "FACE member"].map((t) => (
                 <span key={t} className="flex items-center gap-1.5">
                   <BadgeCheck className="h-4 w-4 text-jade" /> {t}

@@ -79,7 +79,7 @@ function RotatingSearchText() {
 
   return (
     <span className="flex min-w-0 flex-1 items-center gap-1.5 overflow-hidden text-left text-xs font-semibold">
-      <span className="shrink-0 text-fg/50">Explore</span>
+      <span className="shrink-0 text-fg/65">Explore</span>
       <span className="relative block h-[18px] min-w-0 flex-1 overflow-hidden text-acc">
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
@@ -122,7 +122,7 @@ function MobileLinks({ links, close }: { links: Array<[string, string]>; close: 
     <div>
       {links.map(([label, href]) => (
         <a key={href} href={href} onClick={close} className="flex items-center justify-between rounded-xl px-2 py-2.5 text-[15px] text-fg/85 hover:bg-line/5">
-          {label} <ArrowUpRight className="h-4 w-4 text-fg/40" />
+          {label} <ArrowUpRight className="h-4 w-4 text-fg/60" />
         </a>
       ))}
     </div>
@@ -328,7 +328,7 @@ export default function Navbar() {
                 <div className="space-y-4">
                   {CATEGORIES.map((c) => (
                     <div key={c.slug}>
-                      <a href={`/platform/${c.slug}`} onClick={() => setOpen(false)} className="flex items-center gap-2 px-2 py-1 text-xs font-bold uppercase tracking-widest text-fg/50">
+                      <a href={`/platform/${c.slug}`} onClick={() => setOpen(false)} className="flex items-center gap-2 px-2 py-1 text-xs font-bold uppercase tracking-widest text-fg/65">
                         <c.icon className="h-3.5 w-3.5 text-acc" /> {c.name}
                       </a>
                       {c.offerings.map((o) => (
@@ -344,7 +344,7 @@ export default function Navbar() {
                 <div className="space-y-4">
                   {INDUSTRY_GROUPS.map((g) => (
                     <div key={g}>
-                      <p className="px-2 py-1 text-xs font-bold uppercase tracking-widest text-fg/50">{g}</p>
+                      <p className="px-2 py-1 text-xs font-bold uppercase tracking-widest text-fg/65">{g}</p>
                       {INDUSTRIES_FULL.filter((x) => x.group === g).map((x) => (
                         <a key={x.slug} href={`/solutions/${x.slug}`} onClick={() => setOpen(false)} className="flex items-center gap-3 rounded-xl px-2 py-2.5 text-sm text-fg/85 hover:bg-line/5">
                           <x.icon className="h-4 w-4 text-acc" /> {x.name}

@@ -227,7 +227,7 @@ function QrScene({ hue }: { hue: [string, string] }) {
     <Stage hue={hue}>
       {/* pack with QR */}
       <div className="absolute left-[10%] top-[16%] flex h-[66%] w-[38%] flex-col items-center justify-center rounded-[3cqw] border border-line/10 bg-base shadow-card">
-        <span className="text-[clamp(9px,2cqw,12px)] font-bold uppercase tracking-[0.18em] text-fg/45">Scan & earn</span>
+        <span className="text-[clamp(9px,2cqw,12px)] font-bold uppercase tracking-[0.18em] text-fg/65">Scan & earn</span>
         <div className="relative mt-[3cqw] grid aspect-square w-[70%] grid-cols-[repeat(21,1fr)] rounded-lg bg-white p-[1.4cqw]">
           {QR.map((on, i) => (
             <span key={i} className={on ? "aspect-square bg-neutral-900" : "aspect-square"} />
@@ -239,7 +239,7 @@ function QrScene({ hue }: { hue: [string, string] }) {
             transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
           />
         </div>
-        <span className="mt-[2.5cqw] text-[clamp(9px,2cqw,12px)] font-semibold text-fg/55">Unique · one-time code</span>
+        <span className="mt-[2.5cqw] text-[clamp(9px,2cqw,12px)] font-semibold text-fg/70">Unique · one-time code</span>
       </div>
       {/* phone */}
       <motion.div
@@ -258,7 +258,7 @@ function QrScene({ hue }: { hue: [string, string] }) {
           </motion.span>
           <motion.div animate={{ opacity: [0, 0, 1, 1, 0] }} transition={{ duration: 4, times: [0, 0.3, 0.45, 0.85, 1], repeat: Infinity }}>
             <p className="font-display text-[clamp(12px,3.4cqw,20px)] font-bold text-fg">Cashback sent</p>
-            <p className="mt-0.5 text-[clamp(9px,2cqw,12px)] text-fg/55">Credited to your UPI</p>
+            <p className="mt-0.5 text-[clamp(9px,2cqw,12px)] text-fg/70">Credited to your UPI</p>
           </motion.div>
         </div>
       </motion.div>
@@ -397,7 +397,7 @@ function SoftwareScene({ hue }: { hue: [string, string] }) {
             </span>
             <span className="min-w-0">
               <span className="block truncate text-[clamp(11px,2.9cqw,16px)] font-bold text-fg">{l.t}</span>
-              <span className="block truncate text-[clamp(9px,2.2cqw,12px)] text-fg/55">{l.s}</span>
+              <span className="block truncate text-[clamp(9px,2.2cqw,12px)] text-fg/70">{l.s}</span>
             </span>
             {k < 2 && (
               <motion.span

@@ -148,7 +148,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         <div className="dot-grid pointer-events-none absolute inset-x-0 top-0 h-[520px] [mask-image:radial-gradient(ellipse_65%_60%_at_50%_0%,black,transparent)]" />
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-3xl">
-            <nav className="flex items-center gap-1.5 text-sm text-fg/50">
+            <nav className="flex items-center gap-1.5 text-sm text-fg/65">
               <a href="/" className="transition hover:text-fg">Home</a>
               <ChevronRight className="h-3.5 w-3.5" />
               <a href="/blog" className="transition hover:text-fg">Blog</a>
@@ -161,7 +161,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                 {post.category}
               </span>
               <h1 className="mt-5 font-display text-[2.1rem] font-bold leading-[1.08] tracking-[-0.02em] text-fg sm:text-5xl">{title}</h1>
-              <p className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-fg/50">
+              <p className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-fg/65">
                 <span className="flex items-center gap-1.5">
                   <CalendarDays className="h-4 w-4" /> {post.date}
                 </span>
@@ -209,7 +209,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
               ) : (
                 <p className="mt-3 text-sm text-fg/60">{read}</p>
               )}
-              <div className="mt-5 border-t border-line/10 pt-4 text-xs leading-relaxed text-fg/55">
+              <div className="mt-5 border-t border-line/10 pt-4 text-xs leading-relaxed text-fg/70">
                 <span className="flex items-center gap-2">
                   <Clock3 className="h-4 w-4 text-electric" /> {read}
                 </span>
@@ -263,7 +263,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                   <div className="flex flex-1 flex-col p-6">
                     <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-electric">{r.category}</span>
                     <h3 className="mt-2 font-display text-lg font-bold leading-snug text-fg">{cleanTitle(r.title)}</h3>
-                    <p className="mt-auto pt-4 text-xs font-semibold text-fg/45">{r.date}</p>
+                    <p className="mt-auto pt-4 text-xs font-semibold text-fg/65">{r.date}</p>
                   </div>
                 </a>
               </Reveal>

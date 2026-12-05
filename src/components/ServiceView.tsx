@@ -51,7 +51,7 @@ function Hero({ s }: { s: Service }) {
         </>
       )}
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-        <nav className={cn("flex items-center gap-1.5 text-sm", dark ? "text-white/50" : "text-fg/50")}>
+        <nav className={cn("flex items-center gap-1.5 text-sm", dark ? "text-white/50" : "text-fg/65")}>
           <a href="/" className={cn("transition", dark ? "hover:text-white" : "hover:text-fg")}>Home</a>
           <ChevronRight className="h-3.5 w-3.5" />
           <span className={cn("font-semibold", dark ? "text-white" : "text-fg")}>{s.name}</span>
@@ -100,7 +100,7 @@ function Hero({ s }: { s: Service }) {
             <Reveal key={st.label} delay={i * 0.06}>
               <div className={cn("px-6 py-6 sm:px-8", i > 0 && (dark ? "border-t border-white/10 sm:border-l sm:border-t-0" : "border-t border-line/10 sm:border-l sm:border-t-0"))}>
                 <p className={cn("font-display text-3xl font-bold tracking-tight sm:text-4xl", dark ? "text-white" : "text-fg")}>{st.value}</p>
-                <p className={cn("mt-1 text-sm", dark ? "text-white/55" : "text-fg/55")}>{st.label}</p>
+                <p className={cn("mt-1 text-sm", dark ? "text-white/55" : "text-fg/70")}>{st.label}</p>
               </div>
             </Reveal>
           ))}
@@ -124,7 +124,7 @@ export default function ServiceView({ slug }: { slug: string }) {
 
       {marquee && (
         <section className={cn("py-12", dark ? "bt-on-dark bg-[#0a0a0a]" : "border-y border-line/10 bg-raise/40")}>
-          <p className={cn("mb-6 text-center text-xs font-bold uppercase tracking-[0.2em]", dark ? "text-white/45" : "text-fg/45")}>
+          <p className={cn("mb-6 text-center text-xs font-bold uppercase tracking-[0.2em]", dark ? "text-white/65" : "text-fg/65")}>
             {dark ? "Accepted at India's most loved brands" : "Catalogue across every category"}
           </p>
           <Marquee items={marquee} dark={dark} />
@@ -238,9 +238,9 @@ export default function ServiceView({ slug }: { slug: string }) {
                   </span>
                   <p className="mt-4 flex items-center justify-between gap-2 font-bold text-fg">
                     {r.name}
-                    <ArrowRight className="h-4 w-4 shrink-0 text-fg/40 transition group-hover:translate-x-0.5 group-hover:text-fg" />
+                    <ArrowRight className="h-4 w-4 shrink-0 text-fg/60 transition group-hover:translate-x-0.5 group-hover:text-fg" />
                   </p>
-                  <p className="mt-1 text-[13px] leading-snug text-fg/55">
+                  <p className="mt-1 text-[13px] leading-snug text-fg/70">
                     {r.title} {r.accent}
                   </p>
                 </a>

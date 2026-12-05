@@ -224,7 +224,7 @@ export default function DeveloperHub({ focus }: { focus: Focus }) {
                     <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-electric to-cyan text-white">
                       <a.icon className="h-5 w-5" />
                     </span>
-                    <ArrowUpRight className="h-5 w-5 text-fg/30 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-electric" />
+                    <ArrowUpRight className="h-5 w-5 text-fg/65 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-electric" />
                   </div>
                   <h3 className="mt-4 text-lg font-bold text-fg">{a.name}</h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-fg/60">{a.short}</p>
@@ -251,7 +251,7 @@ export default function DeveloperHub({ focus }: { focus: Focus }) {
                   </a>
                 ))}
               </div>
-              <p className="mt-3 text-xs text-fg/50">Hotels API covers stays across India. Flights and holidays include international options.</p>
+              <p className="mt-3 text-xs text-fg/65">Hotels API covers stays across India. Flights and holidays include international options.</p>
             </div>
           </Reveal>
         </div>
@@ -270,7 +270,7 @@ export default function DeveloperHub({ focus }: { focus: Focus }) {
                   </span>
                   <h3 className="mt-5 text-xl font-bold text-fg">{p.title}</h3>
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-fg/60">{p.desc}</p>
-                  <p className="mt-5 border-t border-line/10 pt-4 text-xs font-semibold text-fg/55">
+                  <p className="mt-5 border-t border-line/10 pt-4 text-xs font-semibold text-fg/70">
                     Best for: <span className="text-fg">{p.best}</span>
                   </p>
                 </div>

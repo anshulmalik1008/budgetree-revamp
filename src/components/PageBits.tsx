@@ -48,7 +48,7 @@ export function CtaBand() {
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ delay: 0.3 }}
-              className="mt-6 text-sm text-fg/45"
+              className="mt-6 text-sm text-fg/65"
             >
               Response within one business day · ISO/IEC 27001:2022 certified · FACE member
             </motion.p>

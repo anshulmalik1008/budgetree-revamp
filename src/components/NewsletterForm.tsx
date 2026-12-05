@@ -58,7 +58,7 @@ export default function NewsletterForm() {
                 if (status === "error") setStatus("idle");
               }}
               placeholder="you@company.com"
-              className="min-w-0 flex-1 rounded-full border border-line/15 bg-line/5 px-4 py-2.5 text-sm text-fg placeholder:text-fg/35 focus:border-acc/60 focus:outline-none"
+              className="min-w-0 flex-1 rounded-full border border-line/15 bg-line/5 px-4 py-2.5 text-sm text-fg placeholder:text-fg/70 focus:border-acc/60 focus:outline-none"
             />
             <button
               type="submit"

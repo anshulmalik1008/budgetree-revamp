@@ -54,7 +54,7 @@ export function SubNav({ items, tone }: { items: Array<{ id: string; label: stri
             }}
             className={cn(
               "relative shrink-0 px-3 py-3.5 text-sm font-medium transition",
-              active === i.id ? "text-fg" : "text-fg/50 hover:text-fg/80"
+              active === i.id ? "text-fg" : "text-fg/65 hover:text-fg/80"
             )}
           >
             {i.label}
@@ -114,7 +114,7 @@ export function StatsRow({ stats, tone }: { stats: Stat[]; tone: string }) {
             style={{ background: `radial-gradient(400px circle at 50% 120%, ${col(tone, 0.12)}, transparent 70%)` }}
           />
           <p className="relative text-4xl font-bold tracking-tight text-fg sm:text-5xl">{s.value}</p>
-          <p className="relative mt-2 text-sm text-fg/55">{s.label}</p>
+          <p className="relative mt-2 text-sm text-fg/70">{s.label}</p>
         </motion.div>
       ))}
     </div>
@@ -163,7 +163,7 @@ export function UseCaseCards({ items, tone }: { items: UseCase[]; tone: string }
                 </div>
                 <div>
                   <h3 className="text-xl font-semibold text-fg">{u.title}</h3>
-                  <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-fg/45">
+                  <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-fg/65">
                     Hover to see how <ArrowRight className="h-3 w-3" />
                   </p>
                 </div>
@@ -312,7 +312,7 @@ export function LeadForm({ product, tone }: { product: string; tone: string }) {
                   <Check className="h-8 w-8" strokeWidth={3} />
                 </motion.span>
                 <p className="mt-5 text-xl font-semibold text-fg">Thank you - we&apos;ll be in touch shortly.</p>
-                <p className="mt-2 text-sm text-fg/55">Our team will reach out within one business day.</p>
+                <p className="mt-2 text-sm text-fg/70">Our team will reach out within one business day.</p>
               </motion.div>
             ) : (
               <motion.form key="form" onSubmit={submit} noValidate className="grid gap-3.5 sm:grid-cols-2">
@@ -330,7 +330,7 @@ export function LeadForm({ product, tone }: { product: string; tone: string }) {
                 </Field>
                 <SelectField label="Your role" value={role} onChange={setRole} options={ROLES} placeholder="Select your role" className="sm:col-span-2" />
                 <Field label="What would you like to launch? (optional)" className="sm:col-span-2">
-                  <textarea name="message" rows={3} placeholder="Audience, scale, timeline..." className={cn(fieldCls, "resize-none pt-7 placeholder:text-fg/30")} />
+                  <textarea name="message" rows={3} placeholder="Audience, scale, timeline..." className={cn(fieldCls, "resize-none pt-7 placeholder:text-fg/65")} />
                 </Field>
                 <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
                 {err && <p className="text-sm font-semibold text-red-500 sm:col-span-2">{err}</p>}
@@ -342,7 +342,7 @@ export function LeadForm({ product, tone }: { product: string; tone: string }) {
                   {state === "sending" ? "Sending..." : "Request a callback"}
                   {state !== "sending" && <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />}
                 </button>
-                <p className="text-xs text-fg/45 sm:col-span-2">
+                <p className="text-xs text-fg/65 sm:col-span-2">
                   By submitting, you agree to be contacted by the Budgetree team. See our{" "}
                   <a href="/privacypolicy" className="underline">privacy policy</a>.
                 </p>

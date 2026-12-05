@@ -71,7 +71,7 @@ export function SolutionsIndex() {
             <Reveal>
               <div className="mb-6 flex items-end justify-between gap-4">
                 <h2 className="font-display text-2xl font-bold tracking-tight text-fg sm:text-3xl">{g}</h2>
-                <span className="text-sm text-fg/45">{INDUSTRIES_FULL.filter((i) => i.group === g).length} industries</span>
+                <span className="text-sm text-fg/65">{INDUSTRIES_FULL.filter((i) => i.group === g).length} industries</span>
               </div>
             </Reveal>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -154,7 +154,7 @@ function IndustryCard({ ind, delay }: { ind: Industry; delay: number }) {
         <span className="grid h-11 w-11 place-items-center rounded-2xl transition group-hover:scale-110" style={{ background: col(ind.tone, 0.18), color: col(ind.tone) }}>
           <ind.icon className="h-5 w-5" />
         </span>
-        <span className="text-xs font-semibold text-fg/40">{ind.plays.length} plays</span>
+        <span className="text-xs font-semibold text-fg/60">{ind.plays.length} plays</span>
       </div>
       <h3 className="mt-5 font-display text-xl font-bold leading-tight text-fg">{ind.name}</h3>
       <p className="mt-2 text-sm leading-relaxed text-fg/60">{ind.short}</p>
@@ -209,7 +209,7 @@ export function IndustryView({ slug }: { slug: string }) {
       <section className="relative overflow-hidden pb-14 pt-36 sm:pt-40">
         <Backdrop tone={ind.tone} />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-          <nav className="flex items-center gap-2 text-xs text-fg/45">
+          <nav className="flex items-center gap-2 text-xs text-fg/65">
             <a href="/solutions" className="hover:text-fg">Solutions</a>
             <span>/</span>
             <span className="text-fg/70">{ind.name}</span>
@@ -241,7 +241,7 @@ export function IndustryView({ slug }: { slug: string }) {
             </div>
             <Reveal delay={0.2}>
               <div className="rounded-3xl border border-line/10 bg-raise/70 p-6 backdrop-blur">
-                <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-fg/50">
+                <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-fg/65">
                   <Users className="h-4 w-4" /> Who you reach
                 </p>
                 <div className="mt-4 grid grid-cols-2 gap-2">
@@ -251,7 +251,7 @@ export function IndustryView({ slug }: { slug: string }) {
                     </span>
                   ))}
                 </div>
-                <p className="mt-5 text-xs font-semibold uppercase tracking-[0.16em] text-fg/50">Products in play</p>
+                <p className="mt-5 text-xs font-semibold uppercase tracking-[0.16em] text-fg/65">Products in play</p>
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {fams.map((c) => (
                     <a key={c.slug} href={`/platform/${c.slug}`} className="inline-flex items-center gap-1 rounded-full border border-line/10 px-2.5 py-1 text-[11px] font-medium text-fg/70 hover:text-fg">
@@ -348,9 +348,9 @@ export function IndustryView({ slug }: { slug: string }) {
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-semibold text-fg">{o.name}</span>
-                <span className="block truncate text-xs text-fg/50">{o.short}</span>
+                <span className="block truncate text-xs text-fg/65">{o.short}</span>
               </span>
-              <ArrowRight className="h-4 w-4 text-fg/40 transition group-hover:translate-x-1 group-hover:text-fg" />
+              <ArrowRight className="h-4 w-4 text-fg/60 transition group-hover:translate-x-1 group-hover:text-fg" />
             </a>
           ))}
         </div>

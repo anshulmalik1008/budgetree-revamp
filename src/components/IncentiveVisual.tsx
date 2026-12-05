@@ -34,8 +34,8 @@ export default function IncentiveVisual() {
       <div className="grid gap-3 p-3 sm:grid-cols-[1.35fr_1fr] sm:p-4">
         <div className="rounded-xl border border-line/10 bg-sunken/40 p-2.5">
           <div className="mb-2 flex items-center justify-between px-1">
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-fg/45">Target achievement</p>
-            <p className="text-[10px] text-fg/45">≥110% → 1.5x · ≥100% → 1.2x</p>
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-fg/65">Target achievement</p>
+            <p className="text-[10px] text-fg/65">≥110% → 1.5x · ≥100% → 1.2x</p>
           </div>
           <div className="space-y-1.5">
             {board.map((r, i) => (
@@ -46,7 +46,7 @@ export default function IncentiveVisual() {
                 className="flex items-center gap-2 rounded-lg bg-raise px-2 py-1.5"
                 style={i === 0 ? { boxShadow: `inset 0 0 0 1px ${col("acc", 0.5)}` } : undefined}
               >
-                <span className="w-4 text-center font-display text-[11px] font-bold text-fg/45">{i + 1}</span>
+                <span className="w-4 text-center font-display text-[11px] font-bold text-fg/65">{i + 1}</span>
                 <span
                   className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-[10px] font-bold"
                   style={{ background: col("acc", 0.16), color: col("acc") }}
@@ -73,7 +73,7 @@ export default function IncentiveVisual() {
                   <p className="font-display text-[11px] font-bold" style={{ color: col("acc") }}>
                     ₹{r.pay.toLocaleString("en-IN")}
                   </p>
-                  <p className="text-[9px] text-fg/45">{r.m}x slab</p>
+                  <p className="text-[9px] text-fg/65">{r.m}x slab</p>
                 </div>
               </motion.div>
             ))}
@@ -81,11 +81,11 @@ export default function IncentiveVisual() {
         </div>
 
         <div className="flex flex-col rounded-xl border border-line/10 bg-sunken/40 p-3">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-fg/45">Payout run · March</p>
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-fg/65">Payout run · March</p>
           <p className="mt-1 font-display text-2xl font-bold">
             <AnimNum value={1240000} prefix="₹" />
           </p>
-          <p className="text-[10px] text-fg/50">128 reps · UPI + bank + gift cards</p>
+          <p className="text-[10px] text-fg/65">128 reps · UPI + bank + gift cards</p>
 
           <div className="mt-3 space-y-1.5">
             {phases.map((p, i) => {

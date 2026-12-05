@@ -206,10 +206,10 @@ function BrowserFrame({ url, children }: { url: string; children: React.ReactNod
         <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-        <span className="ml-2 flex flex-1 items-center gap-1.5 truncate rounded-md bg-base/70 px-2.5 py-1 text-[11px] text-fg/50">
+        <span className="ml-2 flex flex-1 items-center gap-1.5 truncate rounded-md bg-base/70 px-2.5 py-1 text-[11px] text-fg/65">
           <Lock className="h-3 w-3" /> {url}
         </span>
-        <span className="rounded-full bg-line/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-fg/45">Sample data</span>
+        <span className="rounded-full bg-line/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-fg/65">Sample data</span>
       </div>
       {children}
     </div>
@@ -246,7 +246,7 @@ function ConsoleScreen({ c, o, p }: { c: Category; o: Offering; p: CatPreset }) 
             {o.name}
           </p>
           {["Overview", ...o.features.slice(0, 4).map((f) => f.title)].map((t, i) => (
-            <p key={t} className={cn("mb-1 truncate rounded-md px-2 py-1.5 text-[11px]", i === 0 ? "bg-line/10 font-semibold" : "text-fg/55")}>
+            <p key={t} className={cn("mb-1 truncate rounded-md px-2 py-1.5 text-[11px]", i === 0 ? "bg-line/10 font-semibold" : "text-fg/70")}>
               {t}
             </p>
           ))}
@@ -255,9 +255,9 @@ function ConsoleScreen({ c, o, p }: { c: Category; o: Offering; p: CatPreset }) 
           <div className="flex items-center justify-between">
             <p className="flex items-center gap-2 text-sm font-semibold">
               Overview
-              <span className="rounded-full bg-line/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-fg/45">Sample data</span>
+              <span className="rounded-full bg-line/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-fg/65">Sample data</span>
             </p>
-            <div className="flex items-center gap-2 text-fg/40">
+            <div className="flex items-center gap-2 text-fg/60">
               <Search className="h-3.5 w-3.5" />
               <Bell className="h-3.5 w-3.5" />
               <span className="h-6 w-6 rounded-full" style={{ background: bright(c.tone) }} />
@@ -273,7 +273,7 @@ function ConsoleScreen({ c, o, p }: { c: Category; o: Offering; p: CatPreset }) 
                 transition={{ delay: i * 0.08 }}
                 className="rounded-xl border border-line/10 bg-base/60 p-2.5"
               >
-                <p className="truncate text-[10px] text-fg/50">{l}</p>
+                <p className="truncate text-[10px] text-fg/65">{l}</p>
                 <p className="mt-0.5 text-[15px] font-bold">{v}</p>
                 <p className={cn("flex items-center gap-0.5 text-[10px] font-semibold", t.startsWith("-") ? "text-jade" : "text-jade")}>
                   {t.startsWith("-") ? <ArrowDownRight className="h-3 w-3" /> : <ArrowUpRight className="h-3 w-3" />} {t}
@@ -313,7 +313,7 @@ function ConsoleScreen({ c, o, p }: { c: Category; o: Offering; p: CatPreset }) 
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[11px] font-semibold">{r.name}</span>
-                  <span className="block truncate text-[10px] text-fg/45">{r.sub}</span>
+                  <span className="block truncate text-[10px] text-fg/65">{r.sub}</span>
                 </span>
                 <span className="text-[11px] font-semibold">{r.value}</span>
                 <span className={cn("rounded-full px-1.5 py-0.5 text-[9px] font-semibold", statusChip(r.status))}>
@@ -366,7 +366,7 @@ function AppScreen({ c, o, p, d }: { c: Category; o: Offering; p: CatPreset; d: 
           <div key={t} className="mt-2 flex items-center gap-2 rounded-xl border border-line/10 bg-raise px-3 py-2">
             <span className="h-7 w-7 shrink-0 rounded-lg" style={{ background: col(c.tone, 0.15 + i * 0.05) }} />
             <span className="min-w-0 flex-1 truncate text-[11px] font-medium text-fg/80">{t}</span>
-            <ChevronRight className="h-3.5 w-3.5 text-fg/30" />
+            <ChevronRight className="h-3.5 w-3.5 text-fg/65" />
           </div>
         ))}
       </div>
@@ -471,7 +471,7 @@ function FlowScreen({ c, o }: { c: Category; o: Offering }) {
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[12px] font-semibold">{s.title}</span>
-                <span className="block truncate text-[11px] text-fg/50">{s.desc}</span>
+                <span className="block truncate text-[11px] text-fg/65">{s.desc}</span>
               </span>
               {i < 2 ? (
                 <CheckCircle2 className="h-4 w-4 text-jade" />
@@ -559,7 +559,7 @@ export function ScreenGallery({ screens, tone }: { screens: ScreenDef[]; tone: s
               </span>
               <span className={cn("text-sm font-semibold", k === i ? "text-fg" : "text-fg/60")}>{x.label}</span>
             </span>
-            {k === i && <span className="mt-1.5 hidden text-xs leading-snug text-fg/55 lg:block">{x.caption}</span>}
+            {k === i && <span className="mt-1.5 hidden text-xs leading-snug text-fg/70 lg:block">{x.caption}</span>}
             {k === i && !paused && (
               <motion.span
                 key={`bar-${i}`}

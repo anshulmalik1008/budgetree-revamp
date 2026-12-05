@@ -59,7 +59,7 @@ export function Frame({ title, children, status = "Live" }: { title: string; chi
           <span className="h-2.5 w-2.5 rounded-full bg-line/20" />
           <span className="h-2.5 w-2.5 rounded-full bg-line/20" />
         </div>
-        <p className="truncate text-[11px] font-medium tracking-wide text-fg/55">{title}</p>
+        <p className="truncate text-[11px] font-medium tracking-wide text-fg/70">{title}</p>
         <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-acc">
           <span className="relative flex h-2 w-2">
             <span className="animate-pulse-ring absolute inline-flex h-full w-full rounded-full bg-acc" />
@@ -76,7 +76,7 @@ export function Frame({ title, children, status = "Live" }: { title: string; chi
 export function MiniStat({ label, children, tone = "acc" }: { label: string; children: ReactNode; tone?: string }) {
   return (
     <div className="rounded-xl border border-line/10 bg-sunken/60 px-3 py-2">
-      <p className="truncate text-[10px] uppercase tracking-wider text-fg/45">{label}</p>
+      <p className="truncate text-[10px] uppercase tracking-wider text-fg/65">{label}</p>
       <p className="mt-0.5 font-display text-sm font-semibold sm:text-base" style={{ color: col(tone) }}>
         {children}
       </p>

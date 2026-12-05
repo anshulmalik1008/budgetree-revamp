@@ -48,7 +48,7 @@ const CONNECTS: Record<string, string[]> = {
 
 function Crumbs({ items }: { items: Array<{ label: string; href?: string }> }) {
   return (
-    <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-fg/50">
+    <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-fg/65">
       {items.map((it, i) => (
         <span key={it.label} className="flex items-center gap-1.5">
           {it.href ? (
@@ -172,7 +172,7 @@ export function PlatformIndex() {
                           <ArrowUpRight className="h-4 w-4 text-fg/25 transition group-hover/o:rotate-45 group-hover/o:text-fg" />
                         </span>
                         <span className="mt-4 text-sm font-semibold text-fg">{o.name}</span>
-                        <span className="mt-1 text-xs leading-snug text-fg/55">{o.short}</span>
+                        <span className="mt-1 text-xs leading-snug text-fg/70">{o.short}</span>
                       </motion.a>
                     ))}
                   </div>
@@ -265,7 +265,7 @@ export function CategoryView({ slug }: { slug: string }) {
                       {o.tag && <span className="rounded-full bg-volt px-2.5 py-1 text-[10px] font-bold uppercase text-coal">{o.tag}</span>}
                     </div>
                     <h3 className="relative mt-4 font-display text-xl font-semibold text-fg">{o.name}</h3>
-                    {o.poweredBy && o.poweredBy !== o.name && <p className="relative mt-1 text-[11px] font-semibold uppercase tracking-wider text-fg/40">Powered by {o.poweredBy}</p>}
+                    {o.poweredBy && o.poweredBy !== o.name && <p className="relative mt-1 text-[11px] font-semibold uppercase tracking-wider text-fg/60">Powered by {o.poweredBy}</p>}
                     <p className="relative mt-3 flex-1 text-sm leading-relaxed text-fg/60">{o.desc}</p>
                     <span className="relative mt-6 inline-flex items-center gap-1.5 text-sm font-bold" style={{ color: col(c.tone) }}>
                       Learn more <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -281,7 +281,7 @@ export function CategoryView({ slug }: { slug: string }) {
 
       {c.slug === "loyalty" && (
         <section className="border-y border-line/10 bg-raise/40 py-12">
-          <p className="text-center text-sm font-semibold text-fg/50">25 program types we run for brands</p>
+          <p className="text-center text-sm font-semibold text-fg/65">25 program types we run for brands</p>
           <div className="mt-5">
             <ProgramMarquee />
           </div>
@@ -304,7 +304,7 @@ export function CategoryView({ slug }: { slug: string }) {
           </div>
           <div className="mt-16">
             <Reveal>
-              <p className="mb-4 text-sm font-semibold text-fg/50">Industries we serve</p>
+              <p className="mb-4 text-sm font-semibold text-fg/65">Industries we serve</p>
             </Reveal>
             <div className="flex flex-wrap gap-2">
               {INDUSTRIES_FULL.filter((ind) => ind.plays.some((p) => c.offerings.some((o) => o.slug === p.product))).map((ind) => (
@@ -352,7 +352,7 @@ function OtherCategories({ items }: { items: typeof CATEGORIES }) {
     <section className="py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <Reveal>
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-fg/45">Works even better with</p>
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-fg/65">Works even better with</p>
         </Reveal>
         <div className="mt-5 flex flex-wrap gap-2">
           {items.map((x, i) => (
@@ -384,7 +384,7 @@ function TrustRow() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ delay: 0.8 }}
-      className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-fg/50"
+      className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-fg/65"
     >
       {[
         { icon: ShieldCheck, t: "ISO/IEC 27001:2022" },
@@ -569,7 +569,7 @@ export function OfferingView({ category, slug }: { category: string; slug: strin
               ].map((b, i) => (
                 <Reveal key={b.t} delay={i * 0.07}>
                   <div className="h-full rounded-3xl border border-line/10 bg-raise p-6 transition hover:-translate-y-1 hover:shadow-card">
-                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-fg/45">{b.t}</p>
+                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-fg/65">{b.t}</p>
                     <div className="mt-3">{b.body}</div>
                   </div>
                 </Reveal>
@@ -650,7 +650,7 @@ export function OfferingView({ category, slug }: { category: string; slug: strin
           {d.capabilities && (
             <div className="mt-12">
               <Reveal>
-                <p className="mb-4 text-sm font-semibold text-fg/50">Capabilities included</p>
+                <p className="mb-4 text-sm font-semibold text-fg/65">Capabilities included</p>
               </Reveal>
               <CapabilityCloud items={d.capabilities} tone={tone} />
             </div>
@@ -661,7 +661,7 @@ export function OfferingView({ category, slug }: { category: string; slug: strin
       {c.slug === "loyalty" && (
         <section className="border-y border-line/10 bg-raise/40 py-12">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <p className="text-center text-sm font-semibold text-fg/50">25 program types we run for brands</p>
+            <p className="text-center text-sm font-semibold text-fg/65">25 program types we run for brands</p>
           </div>
           <div className="mt-5">
             <ProgramMarquee />
@@ -707,7 +707,7 @@ export function OfferingView({ category, slug }: { category: string; slug: strin
                       <span className="min-w-0">
                         <span className="block text-[11px] font-semibold uppercase tracking-[0.12em]" style={{ color: col(ind.tone) }}>{ind.name}</span>
                         <span className="mt-1 block font-semibold leading-snug text-fg">{p.title}</span>
-                        <span className="mt-1 block text-[13px] leading-relaxed text-fg/55">{p.desc}</span>
+                        <span className="mt-1 block text-[13px] leading-relaxed text-fg/70">{p.desc}</span>
                       </span>
                     </a>
                   </Reveal>
@@ -771,7 +771,7 @@ export function OfferingView({ category, slug }: { category: string; slug: strin
                       <ArrowUpRight className="h-4 w-4 text-fg/25 transition group-hover:rotate-45 group-hover:text-fg" />
                     </span>
                     <span className="mt-4 text-sm font-semibold text-fg">{sib.name}</span>
-                    <span className="mt-1 text-xs text-fg/55">{sib.short}</span>
+                    <span className="mt-1 text-xs text-fg/70">{sib.short}</span>
                   </a>
                 </Reveal>
               ))}

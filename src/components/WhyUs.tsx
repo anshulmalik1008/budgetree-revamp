@@ -102,7 +102,7 @@ export default function WhyUs() {
     <section id="why" className="relative bg-contrast py-24 text-contrastfg sm:py-32">
       <div className="dot-grid-dark pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,black,transparent)]" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-        <SectionTag index="03" label="Why teams switch" dark />
+        <SectionTag index="03" label="Why Budgetree" dark />
         <div className="mt-5 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <Reveal delay={0.05}>
             <h2 className="max-w-2xl font-display text-4xl font-bold leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl">
@@ -129,7 +129,7 @@ export default function WhyUs() {
         <Reveal delay={0.1} className="mt-10 flex flex-wrap gap-4">
           <Magnetic>
             <a
-              href="/#products"
+              href="/#platform"
               className="group flex items-center gap-2 rounded-full bg-coal px-7 py-3.5 font-display text-sm font-bold text-paper transition hover:bg-fern"
             >
               See it in action

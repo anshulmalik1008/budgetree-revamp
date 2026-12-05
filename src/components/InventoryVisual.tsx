@@ -30,8 +30,8 @@ export default function InventoryVisual() {
       <div className="p-3 sm:p-4">
         <div className="rounded-xl border border-line/10 bg-sunken/40 p-3">
           <div className="flex items-center justify-between">
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-fg/45">On-hand by location</p>
-            <p className="text-[10px] text-fg/45">
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-fg/65">On-hand by location</p>
+            <p className="text-[10px] text-fg/65">
               Reorder point <span className="font-semibold" style={{ color: col("honey") }}>{THRESHOLD}%</span>
             </p>
           </div>
@@ -59,7 +59,7 @@ export default function InventoryVisual() {
                       </AnimatePresence>
                       <span className="font-display font-semibold">
                         <AnimNum value={v * 120} />
-                        <span className="text-fg/40"> units</span>
+                        <span className="text-fg/60"> units</span>
                       </span>
                     </span>
                   </div>
@@ -79,7 +79,7 @@ export default function InventoryVisual() {
         </div>
 
         <div className="mt-3 overflow-hidden rounded-xl border border-line/10">
-          <div className="grid grid-cols-[1fr_1.2fr_0.8fr] bg-sunken/60 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-wider text-fg/45">
+          <div className="grid grid-cols-[1fr_1.2fr_0.8fr] bg-sunken/60 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-wider text-fg/65">
             <span>Batch</span>
             <span>Expiry</span>
             <span className="text-right">Qty</span>

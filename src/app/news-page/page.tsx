@@ -42,7 +42,7 @@ export default function NewsPage() {
       <section className="pb-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <Reveal>
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-fg/45">
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-fg/65">
               Featured release
             </p>
             <a href={`/news-page/${FEATURED_RELEASE.slug}`} className="block"><article className="group mt-4 grid overflow-hidden rounded-[2rem] border border-line/10 bg-raise transition hover:border-acc/40 lg:grid-cols-[1.1fr_0.9fr]">
@@ -64,7 +64,7 @@ export default function NewsPage() {
                 <p className="mt-4 leading-relaxed text-fg/60">
                   {FEATURED_RELEASE.summary}
                 </p>
-                <p className="mt-auto flex items-center gap-4 pt-6 text-xs font-semibold text-fg/45">
+                <p className="mt-auto flex items-center gap-4 pt-6 text-xs font-semibold text-fg/65">
                   <span className="flex items-center gap-1.5">
                     <CalendarDays className="h-3.5 w-3.5" /> {FEATURED_RELEASE.date}
                   </span>
@@ -82,7 +82,7 @@ export default function NewsPage() {
       <section className="pb-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <Reveal>
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-fg/45">
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-fg/65">
               All press releases
             </p>
           </Reveal>
@@ -107,7 +107,7 @@ export default function NewsPage() {
                     <p className="mt-3 text-sm leading-relaxed text-fg/60">
                       {r.summary}
                     </p>
-                    <p className="mt-auto flex items-center gap-4 pt-5 text-xs font-semibold text-fg/45">
+                    <p className="mt-auto flex items-center gap-4 pt-5 text-xs font-semibold text-fg/65">
                       <span className="flex items-center gap-1.5">
                         <CalendarDays className="h-3.5 w-3.5" /> {r.date}
                       </span>
@@ -123,7 +123,7 @@ export default function NewsPage() {
 
           {/* Awards & events */}
           <Reveal delay={0.05}>
-            <p className="mt-16 text-xs font-bold uppercase tracking-[0.2em] text-fg/45">Awards & events</p>
+            <p className="mt-16 text-xs font-bold uppercase tracking-[0.2em] text-fg/65">Awards & events</p>
           </Reveal>
           <div className="mt-5 grid gap-5 md:grid-cols-2">
             {[
@@ -153,7 +153,7 @@ export default function NewsPage() {
                     <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-electric">{x.tag}</span>
                     <h3 className="mt-1.5 font-display text-lg font-bold leading-snug text-fg">{x.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-fg/60">{x.desc}</p>
-                    {x.more && <p className="mt-3 text-xs font-semibold leading-relaxed text-fg/50">{x.more}</p>}
+                    {x.more && <p className="mt-3 text-xs font-semibold leading-relaxed text-fg/65">{x.more}</p>}
                   </div>
                 </article>
               </Reveal>

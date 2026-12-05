@@ -90,9 +90,9 @@ export function LogoMarquee() {
           </p>
         </Reveal>
       </div>
-      <p className="mb-3 text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-fg/40">Clients</p>
+      <p className="mb-3 text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-fg/60">Clients</p>
       <BrandRow brands={CLIENTS} />
-      <p className="mb-3 mt-8 text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-fg/40 sm:mt-10">Partners</p>
+      <p className="mb-3 mt-8 text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-fg/60 sm:mt-10">Partners</p>
       <BrandRow brands={PARTNERS} reverse />
     </section>
   );

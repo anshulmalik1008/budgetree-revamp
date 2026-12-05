@@ -55,7 +55,7 @@ export default function TryItLive() {
     <section id="try" className="relative overflow-hidden bg-base py-24 sm:py-32">
       <div className="pointer-events-none absolute -left-40 top-1/3 h-[460px] w-[460px] rounded-full bg-electric/10 blur-3xl" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-        <SectionTag index="06" label="Try it live" />
+        <SectionTag index="02" label="Try it live" />
         <div className="mt-5 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <Reveal delay={0.05}>
             <h2 className="max-w-2xl font-display text-4xl font-bold leading-[1.02] tracking-tight text-fg sm:text-5xl lg:text-6xl">
@@ -74,7 +74,7 @@ export default function TryItLive() {
           <Reveal>
             <div className="rounded-[2rem] border border-line/10 bg-raise p-6 shadow-card sm:p-8">
               <label className="block">
-                <span className="text-xs font-bold uppercase tracking-[0.16em] text-fg/45">Recipient</span>
+                <span className="text-xs font-bold uppercase tracking-[0.16em] text-fg/65">Recipient</span>
                 <input
                   value={name}
                   maxLength={24}
@@ -87,7 +87,7 @@ export default function TryItLive() {
                 />
               </label>
 
-              <p className="mt-6 text-xs font-bold uppercase tracking-[0.16em] text-fg/45">Reward</p>
+              <p className="mt-6 text-xs font-bold uppercase tracking-[0.16em] text-fg/65">Reward</p>
               <div className="mt-2 grid grid-cols-3 gap-2">
                 {KINDS.map((k) => (
                   <button
@@ -101,13 +101,13 @@ export default function TryItLive() {
                       kind === k.key ? "border-electric bg-electric/10 text-fg" : "border-line/15 bg-base/60 text-fg/60 hover:text-fg"
                     )}
                   >
-                    <k.icon className={cn("h-5 w-5", kind === k.key ? "text-electric" : "text-fg/40")} />
+                    <k.icon className={cn("h-5 w-5", kind === k.key ? "text-electric" : "text-fg/60")} />
                     {k.label}
                   </button>
                 ))}
               </div>
 
-              <p className="mt-6 text-xs font-bold uppercase tracking-[0.16em] text-fg/45">Value</p>
+              <p className="mt-6 text-xs font-bold uppercase tracking-[0.16em] text-fg/65">Value</p>
               <div className="mt-2 grid grid-cols-3 gap-2">
                 {AMOUNTS.map((a) => (
                   <button
@@ -126,7 +126,7 @@ export default function TryItLive() {
                 ))}
               </div>
 
-              <p className="mt-6 text-xs font-bold uppercase tracking-[0.16em] text-fg/45">Deliver by</p>
+              <p className="mt-6 text-xs font-bold uppercase tracking-[0.16em] text-fg/65">Deliver by</p>
               <div className="mt-2 flex flex-wrap gap-2">
                 {CHANNELS.map((c) => (
                   <button
@@ -152,7 +152,7 @@ export default function TryItLive() {
               >
                 {stage === "idle" ? "Send reward" : "Send again"} <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
               </button>
-              <p className="mt-3 text-center text-xs text-fg/45">Interactive demo - no real money or messages are sent.</p>
+              <p className="mt-3 text-center text-xs text-fg/65">Interactive demo - no real money or messages are sent.</p>
             </div>
           </Reveal>
 

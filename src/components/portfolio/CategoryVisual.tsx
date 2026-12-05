@@ -128,7 +128,7 @@ function RewardsVisual() {
                 <it.icon className="h-4 w-4" />
               </span>
               <p className="mt-1.5 truncate text-[11px] font-semibold text-fg">{it.label}</p>
-              <p className="truncate text-[9px] text-fg/45">{it.sub}</p>
+              <p className="truncate text-[9px] text-fg/65">{it.sub}</p>
               {i === pick && (
                 <motion.span
                   layoutId="redeem-dot"
@@ -170,13 +170,13 @@ function PaymentsVisual() {
       <div className="p-4 sm:p-5">
         <div className="mb-3 grid grid-cols-2 gap-2">
           <div className="rounded-xl bg-sunken/70 px-3 py-2">
-            <p className="text-[10px] uppercase tracking-wider text-fg/45">Paid today</p>
+            <p className="text-[10px] uppercase tracking-wider text-fg/65">Paid today</p>
             <p className="font-display text-[15px] font-semibold text-jade">
               <AnimNum value={1284500 + t * 8350} prefix="₹" />
             </p>
           </div>
           <div className="rounded-xl bg-sunken/70 px-3 py-2">
-            <p className="text-[10px] uppercase tracking-wider text-fg/45">Approvals</p>
+            <p className="text-[10px] uppercase tracking-wider text-fg/65">Approvals</p>
             <p className="font-display text-[15px] font-semibold text-fg">Maker-checker</p>
           </div>
         </div>
@@ -195,7 +195,7 @@ function PaymentsVisual() {
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-xs font-semibold text-fg">{PAYEES[r.idx]}</p>
-                  <p className="text-[10px] text-fg/45">{MODES[r.idx]}</p>
+                  <p className="text-[10px] text-fg/65">{MODES[r.idx]}</p>
                 </div>
                 <span className="text-xs font-semibold text-fg">₹{r.amt.toLocaleString("en-IN")}</span>
                 {r.done ? (
@@ -270,7 +270,7 @@ function DevelopmentVisual() {
           <p className="font-display text-lg font-semibold text-fg">
             <AnimNum value={24890 + (t % 10) * 315} prefix="₹" />
           </p>
-          <p className="text-[10px] text-fg/50">Wallet balance</p>
+          <p className="text-[10px] text-fg/65">Wallet balance</p>
         </div>
         <div className="mt-3 grid grid-cols-4 gap-2">
           {tiles.map((tile, i) => (
@@ -319,7 +319,7 @@ function BusinessVisual() {
     <Frame title="FSA + Orders - today">
       <div className="grid grid-cols-5 gap-3 p-4 sm:p-5">
         <div className="col-span-3 rounded-xl bg-sunken/60 p-3">
-          <p className="text-[10px] uppercase tracking-wider text-fg/45">Orders booked</p>
+          <p className="text-[10px] uppercase tracking-wider text-fg/65">Orders booked</p>
           <p className="font-display text-lg font-semibold text-acc">
             <AnimNum value={1240 + t * 23} />
           </p>
@@ -341,7 +341,7 @@ function BusinessVisual() {
             ["Stock OK", 94 - (t % 4), "azure"],
           ].map(([l, v, tone]) => (
             <div key={l as string} className="rounded-xl bg-sunken/60 px-3 py-2">
-              <p className="text-[10px] text-fg/50">{l}</p>
+              <p className="text-[10px] text-fg/65">{l}</p>
               <div className="mt-1 flex items-center gap-2">
                 <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-line/10">
                   <motion.div
@@ -399,7 +399,7 @@ function HrVisual() {
             />
           </svg>
           <div>
-            <p className="text-[10px] uppercase tracking-wider text-fg/45">Attendance</p>
+            <p className="text-[10px] uppercase tracking-wider text-fg/65">Attendance</p>
             <p className="font-display text-xl font-semibold text-fg">{82 + (t % 5) * 3}%</p>
           </div>
         </div>
@@ -486,11 +486,11 @@ function QrVisual() {
               <CheckCircle2 className="h-3.5 w-3.5" /> Credited via UPI
             </p>
             <p className="mt-1 text-2xl font-bold text-fg">₹{amt}</p>
-            <p className="text-[11px] text-fg/50">to retailer@upi · under 5s</p>
+            <p className="text-[11px] text-fg/65">to retailer@upi · under 5s</p>
           </motion.div>
         </AnimatePresence>
         <div className="rounded-2xl bg-sunken/70 p-3">
-          <p className="text-[10px] uppercase tracking-wider text-fg/45">Scans today</p>
+          <p className="text-[10px] uppercase tracking-wider text-fg/65">Scans today</p>
           <p className="text-lg font-semibold text-grape">
             <AnimNum value={18420 + t * 37} />
           </p>
@@ -594,7 +594,7 @@ export function TravelVisual({ mode }: { mode?: TravelMode }) {
             {TRAVEL_ALL.map((k) => {
               const I = TRAVEL[k].icon;
               return (
-                <span key={k} className={`grid h-7 w-7 place-items-center rounded-lg border transition ${k === m ? "border-azure/60 bg-azure/15 text-azure" : "border-line/10 text-fg/45"}`}>
+                <span key={k} className={`grid h-7 w-7 place-items-center rounded-lg border transition ${k === m ? "border-azure/60 bg-azure/15 text-azure" : "border-line/10 text-fg/65"}`}>
                   <I className="h-3.5 w-3.5" />
                 </span>
               );
@@ -620,11 +620,11 @@ export function TravelVisual({ mode }: { mode?: TravelMode }) {
                 </span>
                 <div className="min-w-0">
                   <p className="truncate text-lg font-bold text-fg">{a}</p>
-                  <p className="text-xs text-fg/55">{b}</p>
+                  <p className="text-xs text-fg/70">{b}</p>
                 </div>
               </div>
             )}
-            <div className="mt-3 flex items-center justify-between gap-2 text-xs text-fg/55">
+            <div className="mt-3 flex items-center justify-between gap-2 text-xs text-fg/70">
               <span className="truncate">{meta}</span>
               <span className="shrink-0 font-semibold text-azure">₹{price.toLocaleString("en-IN")}</span>
             </div>
@@ -633,12 +633,12 @@ export function TravelVisual({ mode }: { mode?: TravelMode }) {
         <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
           {d.tiles.map(([k, v]) => (
             <div key={k} className="rounded-xl border border-line/10 bg-raise p-3">
-              <p className="text-fg/50">{k}</p>
+              <p className="text-fg/65">{k}</p>
               <p className="font-semibold text-fg">{v}</p>
             </div>
           ))}
         </div>
-        <p className="mt-2 text-right text-[10px] text-fg/35">Sample data</p>
+        <p className="mt-2 text-right text-[10px] text-fg/70">Sample data</p>
       </div>
     </Frame>
   );

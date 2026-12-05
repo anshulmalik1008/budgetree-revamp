@@ -101,9 +101,9 @@ export default function SfaVisual() {
           </svg>
 
           <div className="absolute left-2 top-2 rounded-lg border border-line/10 bg-raise/90 px-2.5 py-1.5">
-            <p className="text-[9px] font-semibold uppercase tracking-wider text-fg/45">Visits today</p>
+            <p className="text-[9px] font-semibold uppercase tracking-wider text-fg/65">Visits today</p>
             <p className="font-display text-sm font-semibold">
-              <AnimNum value={Math.min(6, idx + 2)} /> <span className="text-fg/40">/ 8</span>
+              <AnimNum value={Math.min(6, idx + 2)} /> <span className="text-fg/60">/ 8</span>
             </p>
           </div>
 
@@ -122,7 +122,7 @@ export default function SfaVisual() {
                 </span>
                 <div className="min-w-0">
                   <p className="truncate text-[11px] font-semibold">{names[idx]}</p>
-                  <p className="flex items-center gap-1 text-[9px] text-fg/50">
+                  <p className="flex items-center gap-1 text-[9px] text-fg/65">
                     <MapPin className="h-2.5 w-2.5" /> Geo-verified · order booked
                   </p>
                 </div>

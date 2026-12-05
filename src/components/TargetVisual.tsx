@@ -45,7 +45,7 @@ export default function TargetVisual() {
                 <p className="font-display text-2xl font-bold">
                   <AnimNum value={pct} suffix="%" />
                 </p>
-                <p className="text-[9px] uppercase tracking-wider text-fg/45">achieved</p>
+                <p className="text-[9px] uppercase tracking-wider text-fg/65">achieved</p>
               </div>
             </div>
             <p className="mt-2 text-center text-[11px] text-fg/60">
@@ -57,7 +57,7 @@ export default function TargetVisual() {
           </div>
 
           <div className="space-y-2.5 rounded-xl border border-line/10 bg-sunken/40 p-3">
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-fg/45">Achievement by region</p>
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-fg/65">Achievement by region</p>
             {regions.map((r) => {
               const v = r.base[i];
               const good = v >= 85;
@@ -84,7 +84,7 @@ export default function TargetVisual() {
         </div>
 
         <div className="mt-3 flex flex-wrap items-center gap-1.5 rounded-xl border border-line/10 bg-sunken/40 p-3">
-          <p className="mr-1 w-full text-[10px] font-semibold uppercase tracking-wider text-fg/45 sm:w-auto">Cascade</p>
+          <p className="mr-1 w-full text-[10px] font-semibold uppercase tracking-wider text-fg/65 sm:w-auto">Cascade</p>
           {chain.map((c, idx) => (
             <div key={c} className="flex items-center gap-1.5">
               <motion.span
@@ -96,7 +96,7 @@ export default function TargetVisual() {
               >
                 {c}
               </motion.span>
-              {idx < chain.length - 1 && <ArrowRight className="h-3 w-3 text-fg/30" />}
+              {idx < chain.length - 1 && <ArrowRight className="h-3 w-3 text-fg/65" />}
             </div>
           ))}
         </div>

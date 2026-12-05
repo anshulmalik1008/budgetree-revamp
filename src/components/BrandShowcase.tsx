@@ -97,7 +97,7 @@ export default function BrandShowcase({ title = true }: { title?: boolean }) {
           [String(GIFT_BRAND_GROUPS.length), "categories"],
           ["Pan-India", "redemption"],
         ].map(([n, l]) => (
-          <p key={l} className="text-sm text-fg/55">
+          <p key={l} className="text-sm text-fg/70">
             <span className="mr-1.5 font-display text-xl font-bold text-fg">{n}</span>
             {l}
           </p>
@@ -127,11 +127,11 @@ export default function BrandShowcase({ title = true }: { title?: boolean }) {
           </div>
         </div>
         <label className="flex w-full shrink-0 items-center gap-2.5 rounded-full border border-line/15 bg-raise px-4 py-2.5 transition focus-within:border-electric/50 md:w-64">
-          <Search className="h-4 w-4 shrink-0 text-fg/45" />
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search a brand" aria-label="Search gift card brands" className="min-w-0 flex-1 bg-transparent text-sm text-fg outline-none placeholder:text-fg/40" />
+          <Search className="h-4 w-4 shrink-0 text-fg/65" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search a brand" aria-label="Search gift card brands" className="min-w-0 flex-1 bg-transparent text-sm text-fg outline-none placeholder:text-fg/60" />
           {q && (
             <button onClick={() => setQ("")} aria-label="Clear search">
-              <X className="h-4 w-4 text-fg/45" />
+              <X className="h-4 w-4 text-fg/65" />
             </button>
           )}
         </label>
@@ -159,7 +159,7 @@ export default function BrandShowcase({ title = true }: { title?: boolean }) {
         </AnimatePresence>
       </motion.div>
 
-      {shown.length === 0 && <p className="mt-6 text-center text-sm text-fg/55">Looking for a specific brand? Our full catalogue has 500+ - just ask us.</p>}
+      {shown.length === 0 && <p className="mt-6 text-center text-sm text-fg/70">Looking for a specific brand? Our full catalogue has 500+ - just ask us.</p>}
 
       <div className="mt-8 flex flex-col items-center gap-3 text-center">
         {limited ? (
@@ -167,14 +167,14 @@ export default function BrandShowcase({ title = true }: { title?: boolean }) {
             View more brands
           </button>
         ) : (
-          <p className="text-sm text-fg/55">
+          <p className="text-sm text-fg/70">
             And many more - the full catalogue has 500+ brands.{" "}
             <a href="/contact?topic=sales&interest=gift%20cards" className="inline-flex items-center gap-1 font-semibold text-fg underline-offset-4 hover:underline">
               Ask for the complete list <ArrowRight className="h-3.5 w-3.5" />
             </a>
           </p>
         )}
-        <p className="text-[11px] text-fg/40">Brand names and logos are trademarks of their respective owners.</p>
+        <p className="text-[11px] text-fg/60">Brand names and logos are trademarks of their respective owners.</p>
       </div>
     </div>
   );

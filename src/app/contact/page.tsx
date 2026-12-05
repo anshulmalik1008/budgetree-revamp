@@ -97,10 +97,10 @@ export default function ContactPage() {
                   <span className="relative grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-electric to-cyan text-white shadow-[0_10px_30px_-12px_rgba(37,99,235,.8)]">
                     <r.icon className="h-5 w-5" />
                   </span>
-                  <p className="relative mt-5 text-xs font-bold uppercase tracking-[0.16em] text-fg/50">{r.k}</p>
+                  <p className="relative mt-5 text-xs font-bold uppercase tracking-[0.16em] text-fg/65">{r.k}</p>
                   <p className="relative mt-1.5 break-all font-display text-lg font-bold text-fg sm:text-xl">{r.t}</p>
                   <p className="relative mt-2 text-sm leading-relaxed text-fg/60">{r.s}</p>
-                  <ArrowUpRight className="absolute right-6 top-6 h-5 w-5 text-fg/30 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-electric" />
+                  <ArrowUpRight className="absolute right-6 top-6 h-5 w-5 text-fg/65 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-electric" />
                 </a>
               </Reveal>
             ))}
@@ -123,14 +123,14 @@ export default function ContactPage() {
                     <p className="mx-auto mt-3 max-w-sm text-fg/60">
                       Thanks, {f.name.trim().split(" ")[0]}. The right person at Budgetree will reply to <span className="font-semibold text-fg">{f.email}</span> within one business day.
                     </p>
-                    <button onClick={() => { setStatus("idle"); setF((x) => ({ ...x, message: "" })); }} className="mt-7 text-sm font-semibold text-fg/50 underline-offset-4 hover:text-fg hover:underline">
+                    <button onClick={() => { setStatus("idle"); setF((x) => ({ ...x, message: "" })); }} className="mt-7 text-sm font-semibold text-fg/65 underline-offset-4 hover:text-fg hover:underline">
                       Send another message
                     </button>
                   </motion.div>
                 ) : (
                   <motion.form key="form" onSubmit={submit} noValidate initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
                     <h2 className="font-display text-2xl font-bold text-fg sm:text-[1.7rem]">Send us a message</h2>
-                    <p className="mt-1.5 text-sm text-fg/55">What is it about?</p>
+                    <p className="mt-1.5 text-sm text-fg/70">What is it about?</p>
                     <div role="tablist" className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
                       {TOPICS.map((t) => (
                         <button
@@ -144,7 +144,7 @@ export default function ContactPage() {
                             topic === t.key ? "border-electric bg-electric/10 text-fg" : "border-line/15 bg-base/60 text-fg/60 hover:border-electric/40 hover:text-fg"
                           )}
                         >
-                          <t.icon className={cn("h-4 w-4 shrink-0", topic === t.key ? "text-electric" : "text-fg/40")} />
+                          <t.icon className={cn("h-4 w-4 shrink-0", topic === t.key ? "text-electric" : "text-fg/60")} />
                           {t.label}
                         </button>
                       ))}
@@ -174,13 +174,13 @@ export default function ContactPage() {
                         )}
                       </AnimatePresence>
                       <Field label="Message" error={errors.message} className="sm:col-span-2">
-                        <textarea rows={4} value={f.message} onChange={(e) => set("message")(e.target.value)} placeholder={current.prompt} className={cn(fieldCls, "resize-none pt-7 placeholder:text-fg/30")} />
+                        <textarea rows={4} value={f.message} onChange={(e) => set("message")(e.target.value)} placeholder={current.prompt} className={cn(fieldCls, "resize-none pt-7 placeholder:text-fg/65")} />
                       </Field>
                     </div>
                     <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
                     {status === "error" && <p className="mt-4 text-sm font-semibold text-red-500">{error}</p>}
                     <div className="mt-6 flex flex-col-reverse items-stretch gap-4 sm:flex-row sm:items-center sm:justify-between">
-                      <p className="text-xs leading-relaxed text-fg/45 sm:max-w-xs">
+                      <p className="text-xs leading-relaxed text-fg/65 sm:max-w-xs">
                         We reply within one business day. Your details are used only to respond - see our <a href="/privacypolicy" className="underline underline-offset-2">privacy policy</a>.
                       </p>
                       <button type="submit" disabled={status === "busy"} className="group flex h-[52px] shrink-0 items-center justify-center gap-2 rounded-full bg-volt px-8 text-[15px] font-bold text-coal shadow-glow transition hover:brightness-95 disabled:opacity-60">

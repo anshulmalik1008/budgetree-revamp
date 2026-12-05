@@ -106,7 +106,7 @@ function PortalShowcase() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line/10 px-5 py-5 sm:px-7">
         <div className="flex items-center gap-3">
           <span className="grid h-10 w-10 place-items-center rounded-xl bg-acc/10 text-acc"><Layers3 className="h-5 w-5" /></span>
-          <div><div className="font-display text-sm font-bold text-fg">Inside our ecosystem</div><p className="text-xs text-fg/55">Actual product-interface previews</p></div>
+          <div><div className="font-display text-sm font-bold text-fg">Inside our ecosystem</div><p className="text-xs text-fg/70">Actual product-interface previews</p></div>
         </div>
         <span className="rounded-full border border-line/15 px-3 py-1 text-xs font-semibold text-fg/60">0{active+1} / 0{PLATFORMS.length}</span>
       </div>
@@ -128,7 +128,7 @@ function PortalShowcase() {
           <div className="mt-10 flex items-center gap-2">
             <button type="button" aria-label="Previous platform" onClick={() => setActive((active-1+PLATFORMS.length)%PLATFORMS.length)} className="grid h-11 w-11 place-items-center rounded-full border border-line/20 text-fg transition hover:border-acc/50 hover:bg-acc/10"><ChevronLeft className="h-5 w-5" /></button>
             <button type="button" aria-label="Next platform" onClick={() => setActive((active+1)%PLATFORMS.length)} className="grid h-11 w-11 place-items-center rounded-full border border-line/20 text-fg transition hover:border-acc/50 hover:bg-acc/10"><ChevronRight className="h-5 w-5" /></button>
-            <span className="ml-3 text-xs font-semibold text-fg/50">Explore platforms</span>
+            <span className="ml-3 text-xs font-semibold text-fg/65">Explore platforms</span>
           </div>
         </div>
         <div className="relative flex min-h-[360px] items-center justify-center overflow-hidden bg-sunken/35 p-5 sm:min-h-[460px] sm:p-8">
@@ -145,9 +145,11 @@ function PortalShowcase() {
         </div>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line/10 px-6 py-4 sm:px-8">
-        <div className="flex flex-wrap gap-2">{PLATFORMS.map((item, i) => (
+        <div className="flex flex-wrap">{PLATFORMS.map((item, i) => (
           <button key={item.key} onClick={() => setActive(i)} type="button" aria-label={"Show " + item.name}
-            aria-pressed={i===active} className={cn("h-2 rounded-full transition-all duration-300", i===active ? "w-9 bg-acc" : "w-2 bg-line/25 hover:bg-acc/50")} />
+            aria-pressed={i===active} className="group grid h-6 min-w-6 place-items-center px-1">
+            <span className={cn("block h-2 rounded-full transition-all duration-300", i===active ? "w-9 bg-acc" : "w-2 bg-line/25 group-hover:bg-acc/50")} />
+          </button>
         ))}</div>
         <a href="/demo" className="inline-flex items-center gap-2 text-xs font-bold text-acc">Explore a demo <ArrowUpRight className="h-4 w-4" /></a>
       </div>
@@ -176,7 +178,7 @@ export default function AboutPage() {
               className="mt-6 max-w-xl text-[15px] leading-relaxed text-fg/65 sm:text-lg">
               We empower businesses with innovative, scalable technology across loyalty, rewards, fintech, workforce management and channel engagement - designed to improve efficiency, drive engagement and accelerate growth.
             </motion.p>
-            <p className="mt-4 text-sm text-fg/55">
+            <p className="mt-4 text-sm text-fg/70">
               <b className="text-fg/80">Budgetree</b> is our company. <b className="text-fg/80">SiriPay</b> is our brand - across our portals, cards and apps.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -193,7 +195,7 @@ export default function AboutPage() {
                   <dd className="font-display text-2xl font-bold tracking-tight text-fg sm:text-3xl">
                     {s.plain ? s.value : <CountUp end={s.value} suffix={s.suffix} />}
                   </dd>
-                  <dt className="mt-1 text-xs text-fg/50">{s.label}</dt>
+                  <dt className="mt-1 text-xs text-fg/65">{s.label}</dt>
                 </div>
               ))}
             </dl>
@@ -208,7 +210,7 @@ export default function AboutPage() {
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-electric">Award winner</p>
                   <p className="mt-1 font-display font-bold leading-snug text-fg">Excellence in Employee & Customer Engagement Solutions</p>
-                  <p className="text-sm text-fg/55">Outlook Business Spotlight - Indo Global Awards</p>
+                  <p className="text-sm text-fg/70">Outlook Business Spotlight - Indo Global Awards</p>
                 </div>
               </div>
             </div>
@@ -235,11 +237,11 @@ export default function AboutPage() {
             <div className="relative grid grid-cols-4">
               {STORY.map((st, i) => (
                 <button key={st.year} type="button" onClick={() => setSelectedYear(i)} className="group flex flex-col items-start text-left">
-                  <span className={cn("grid h-11 w-11 place-items-center rounded-full border-2 text-xs font-bold transition", i <= selectedYear ? "border-transparent bg-fg text-base" : "border-line/20 bg-base text-fg/50 group-hover:border-line/40")}>
+                  <span className={cn("grid h-11 w-11 place-items-center rounded-full border-2 text-xs font-bold transition", i <= selectedYear ? "border-transparent bg-fg text-base" : "border-line/20 bg-base text-fg/65 group-hover:border-line/40")}>
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className={cn("mt-3 font-display text-xl font-bold sm:text-3xl", i === selectedYear ? "text-fg" : "text-fg/40")}>{st.year}</span>
-                  <span className="mt-1 hidden text-xs text-fg/50 sm:block">{st.label}</span>
+                  <span className={cn("mt-3 font-display text-xl font-bold sm:text-3xl", i === selectedYear ? "text-fg" : "text-fg/60")}>{st.year}</span>
+                  <span className="mt-1 hidden text-xs text-fg/65 sm:block">{st.label}</span>
                 </button>
               ))}
             </div>
@@ -289,7 +291,7 @@ export default function AboutPage() {
                     )}
                   </div>
                   <p className="mt-6 font-display text-lg font-bold leading-snug text-fg">{a.title}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-fg/55">{a.sub}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-fg/70">{a.sub}</p>
                 </div>
               </Reveal>
             ))}
@@ -353,9 +355,9 @@ export default function AboutPage() {
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-semibold text-fg">{c.name}</span>
-                    <span className="mt-1 block text-sm leading-relaxed text-fg/55">{c.headline}</span>
+                    <span className="mt-1 block text-sm leading-relaxed text-fg/70">{c.headline}</span>
                   </span>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-fg/30 transition group-hover:text-fg" />
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-fg/65 transition group-hover:text-fg" />
                 </a>
               </Reveal>
             ))}
@@ -386,7 +388,7 @@ export default function AboutPage() {
                 <div className="h-full rounded-[1.75rem] border border-line/10 bg-raise p-6">
                   <div className="flex items-center justify-between">
                     <span className="grid h-11 w-11 place-items-center rounded-xl bg-acc/10 text-acc"><p.icon className="h-5 w-5" /></span>
-                    <span className="font-display text-sm font-bold text-fg/30">{p.num}</span>
+                    <span className="font-display text-sm font-bold text-fg/65">{p.num}</span>
                   </div>
                   <p className="mt-6 font-display text-lg font-bold text-fg">{p.title}</p>
                   <p className="mt-2 text-sm leading-relaxed text-fg/60">{p.copy}</p>
@@ -460,7 +462,7 @@ export default function AboutPage() {
               <div key={f.q}>
                 <button type="button" onClick={() => setOpenFaq(openFaq === i ? null : i)} aria-expanded={openFaq === i} className="flex w-full items-center justify-between gap-4 p-6 text-left">
                   <span className="font-semibold text-fg">{f.q}</span>
-                  <Plus className={cn("h-5 w-5 shrink-0 text-fg/50 transition-transform duration-300", openFaq === i && "rotate-45")} />
+                  <Plus className={cn("h-5 w-5 shrink-0 text-fg/65 transition-transform duration-300", openFaq === i && "rotate-45")} />
                 </button>
                 <div className={cn("grid transition-[grid-template-rows] duration-300", openFaq === i ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
                   <div className="min-h-0 overflow-hidden">

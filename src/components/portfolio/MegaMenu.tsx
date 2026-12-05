@@ -52,7 +52,7 @@ export type MenuKey = "products" | "solutions" | "services" | "developers" | "re
 type Row = { icon: LucideIcon; label: string; desc?: string; href: string; tag?: string; external?: boolean };
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
-  return <p className="px-3 pb-2 text-xs font-medium text-fg/45">{children}</p>;
+  return <p className="px-3 pb-2 text-xs font-medium text-fg/65">{children}</p>;
 }
 
 function RowGrid({
@@ -95,9 +95,9 @@ function RowGrid({
             <span className="flex items-center gap-1.5 text-[15px] font-semibold leading-tight text-fg">
               <span className={r.desc ? "truncate" : "leading-snug"}>{r.label}</span>
               {r.tag && <span className="shrink-0 rounded-md bg-volt px-1.5 py-px text-[9px] font-bold uppercase text-coal">{r.tag}</span>}
-              {r.external && <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-fg/50" />}
+              {r.external && <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-fg/65" />}
             </span>
-            {r.desc && <span className="mt-0.5 block truncate text-[13px] leading-snug text-fg/50">{r.desc}</span>}
+            {r.desc && <span className="mt-0.5 block truncate text-[13px] leading-snug text-fg/65">{r.desc}</span>}
           </span>
         </motion.a>
       ))}
@@ -116,7 +116,7 @@ function FooterRow({ icon: Icon, label, href, onNavigate }: { icon: LucideIcon; 
         <Icon className="h-[18px] w-[18px]" />
       </span>
       <span className="flex-1 text-[15px] font-medium text-fg/75 group-hover:text-fg">{label}</span>
-      <ArrowRight className="h-4 w-4 text-fg/50 transition-transform group-hover:translate-x-1 group-hover:text-fg" />
+      <ArrowRight className="h-4 w-4 text-fg/65 transition-transform group-hover:translate-x-1 group-hover:text-fg" />
     </a>
   );
 }
@@ -183,7 +183,7 @@ function Preview({ catSlug, slug, onNavigate }: { catSlug: string; slug: string;
                 </span>
                 <span className="min-w-0">
                   <span className="block text-[13px] font-semibold leading-tight text-fg">{f.title}</span>
-                  <span className="block text-[12px] leading-snug text-fg/55">{f.desc}</span>
+                  <span className="block text-[12px] leading-snug text-fg/70">{f.desc}</span>
                 </span>
               </motion.li>
             ))}
@@ -242,7 +242,7 @@ function ProductsPanel({ onNavigate }: { onNavigate: () => void }) {
         {CATEGORIES.map((c, i) => (
           <div key={c.slug}>
             {(i === 0 || CATEGORIES[i - 1].group !== c.group) && (
-              <p className={cn("px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-fg/40", i > 0 && "mt-3")}>{c.group}</p>
+              <p className={cn("px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-fg/60", i > 0 && "mt-3")}>{c.group}</p>
             )}
             <a
               href={`/platform/${c.slug}`}
@@ -265,7 +265,7 @@ function ProductsPanel({ onNavigate }: { onNavigate: () => void }) {
                 <c.icon className="h-3.5 w-3.5" />
               </span>
               <span className="relative flex-1 whitespace-nowrap leading-tight">{c.name}</span>
-              {i === hover && <ArrowRight className="relative h-3.5 w-3.5 text-fg/50" />}
+              {i === hover && <ArrowRight className="relative h-3.5 w-3.5 text-fg/65" />}
             </a>
           </div>
         ))}
@@ -361,7 +361,7 @@ function IndustryPreview({ slug, onNavigate }: { slug: string; onNavigate: () =>
             ))}
           </div>
         </div>
-        <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-fg/45">Top use cases</p>
+        <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-fg/65">Top use cases</p>
         <ul className="mt-2 space-y-1.5">
           {ind.plays.slice(0, 4).map((p, i) => {
             const ref = productRef(p.product)!;
@@ -373,7 +373,7 @@ function IndustryPreview({ slug, onNavigate }: { slug: string; onNavigate: () =>
                   </span>
                   <span className="min-w-0">
                     <span className="block text-[13px] font-semibold leading-tight text-fg">{p.title}</span>
-                    <span className="block truncate text-[11.5px] text-fg/50">{ref.offering.name}</span>
+                    <span className="block truncate text-[11.5px] text-fg/65">{ref.offering.name}</span>
                   </span>
                 </a>
               </motion.li>
@@ -412,7 +412,7 @@ function SolutionsPanel({ onNavigate }: { onNavigate: () => void }) {
   return (
     <Panel className="flex">
       <div className="w-[230px] shrink-0 border-r border-line/10 bg-sunken/30 p-2.5">
-        <p className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-fg/40">Industries</p>
+        <p className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-fg/60">Industries</p>
         {INDUSTRY_GROUPS.map((name, i) => (
           <button
             key={name}
@@ -427,7 +427,7 @@ function SolutionsPanel({ onNavigate }: { onNavigate: () => void }) {
           >
             {i === group && <motion.span layoutId="sol-hl" className="absolute inset-0 rounded-xl bg-raise shadow-sm ring-1 ring-line/10" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
             <span className="relative flex-1 leading-tight">{name}</span>
-            <span className="relative text-[11px] font-medium text-fg/40">{INDUSTRIES_FULL.filter((x) => x.group === name).length}</span>
+            <span className="relative text-[11px] font-medium text-fg/60">{INDUSTRIES_FULL.filter((x) => x.group === name).length}</span>
           </button>
         ))}
         <div className="mx-3 my-3 h-px bg-line/10" />
@@ -457,9 +457,9 @@ function SolutionsPanel({ onNavigate }: { onNavigate: () => void }) {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-[15px] font-semibold leading-tight text-fg">{ind.name}</span>
-                  <span className="mt-0.5 block truncate text-[13px] text-fg/50">{ind.short}</span>
+                  <span className="mt-0.5 block truncate text-[13px] text-fg/65">{ind.short}</span>
                 </span>
-                <ArrowRight className="h-4 w-4 shrink-0 text-fg/30 transition group-hover:translate-x-0.5 group-hover:text-fg" />
+                <ArrowRight className="h-4 w-4 shrink-0 text-fg/65 transition group-hover:translate-x-0.5 group-hover:text-fg" />
               </a>
             ))}
           </div>
@@ -612,7 +612,7 @@ function ResourcesPanel({ onNavigate }: { onNavigate: () => void }) {
         </div>
       </div>
       <div className="hidden flex-1 border-l border-line/10 bg-sunken/20 p-4 md:block">
-        <p className="px-1 pb-2 text-xs font-medium text-fg/45">Latest from the blog</p>
+        <p className="px-1 pb-2 text-xs font-medium text-fg/65">Latest from the blog</p>
         <div className="grid grid-cols-2 gap-2.5">
           {latest.map((p, i) => (
             <motion.a key={p.slug} href={`/blog/${p.slug}`} onClick={onNavigate} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 + i * 0.08 }} className="group block overflow-hidden rounded-2xl border border-line/10 bg-raise transition hover:border-line/25">
@@ -670,7 +670,7 @@ function AboutPanel({ onNavigate }: { onNavigate: () => void }) {
         </div>
       </div>
       <div className="w-[300px] shrink-0 border-l border-line/10 bg-sunken/20 p-5">
-        <p className="text-xs font-medium text-fg/45">Contact us</p>
+        <p className="text-xs font-medium text-fg/65">Contact us</p>
         <p className="mt-2 text-lg font-bold leading-tight text-fg">Talk to our team</p>
         <div className="mt-4 space-y-3 text-sm">
           <a href="mailto:sales@budgetree.in" className="flex items-center gap-3 text-fg/80 hover:text-fg">

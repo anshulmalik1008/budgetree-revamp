@@ -28,7 +28,7 @@ export const CATEGORIES = [
 export const POSTS: Post[] = [
   {
     slug: "enterprise-payouts-india",
-    image: "/images/live/blog-payout-apis.png",
+    image: "/images/live/blog-payout-apis.webp",
     sourceUrl: "https://www.budgetree.in/blog/enterprise-payouts-india",
     title: "Enterprise Payouts in India: A Simple Guide",
     category: "UPI & Payouts",
@@ -47,7 +47,7 @@ export const POSTS: Post[] = [
   },
   {
     slug: "navratri-incentive-scheme",
-    image: "/images/live/blog-rewards.png",
+    image: "/images/live/blog-rewards.webp",
     sourceUrl: "https://www.budgetree.in/blog/navratri-incentive-scheme",
     title: "Navratri Incentive Scheme 2026: How to Run a 9-Day Dealer and Sales Scheme People Remember",
     category: "Rewards & Recognition",
@@ -66,7 +66,7 @@ export const POSTS: Post[] = [
   },
   {
     slug: "redemption-portal-loyalty-rewards",
-    image: "/images/live/blog-loyalty-best.png",
+    image: "/images/live/blog-loyalty-best.webp",
     sourceUrl: "https://www.budgetree.in/blog/redemption-portal-loyalty-rewards",
     title: "The All-In-One Redemption Portal Loyalty Programs Have Been Missing",
     category: "Rewards & Recognition",
@@ -84,7 +84,7 @@ export const POSTS: Post[] = [
   },
   {
     slug: "festive-incentive-schemes-india",
-    image: "/images/live/blog-rewards.png",
+    image: "/images/live/blog-rewards.webp",
     sourceUrl: "https://www.budgetree.in/blog/festive-incentive-schemes-india",
     title: "Festive and Incentive Schemes in India: How to Get Every Reward From One Partner",
     category: "Rewards & Recognition",
@@ -104,7 +104,7 @@ export const POSTS: Post[] = [
   {
     slug: "payout",
     sourceUrl: "https://budgetree.in/blog/payout",
-    image: "/images/live/blog-digital.png",
+    image: "/images/live/blog-digital.webp",
     title: "What Are Payouts and How Do They Work for Businesses?",
     category: "UPI & Payouts",
     date: "Aug 18, 2026",
@@ -120,7 +120,7 @@ export const POSTS: Post[] = [
   {
     slug: "upi-cashback-loyalty-programs-india",
     sourceUrl: "https://www.budgetree.in/blog/upi-cashback-loyalty-programs-india",
-    image: "/images/live/blog-engage.png",
+    image: "/images/live/blog-engage.webp",
     title: "Launch UPI Cashback on Your Brand Products",
     category: "UPI & Payouts",
     date: "Aug 18, 2026",
@@ -136,7 +136,7 @@ export const POSTS: Post[] = [
   {
     slug: "dealer-loayalty-program",
     sourceUrl: "https://budgetree.in/blog/dealer-loayalty-program",
-    image: "/images/live/blog-loyalty-best.png",
+    image: "/images/live/blog-loyalty-best.webp",
     title: "Dealer Loyalty Programs: How Brands Can Build Stronger Dealer Relationships and Drive Sales",
     category: "Loyalty Programs",
     date: "Aug 18, 2026",
@@ -152,7 +152,7 @@ export const POSTS: Post[] = [
   {
     slug: "smart-incentives-for-hybrid-teams-2026",
     sourceUrl: "https://budgetree.in/blog/smart-incentives-for-hybrid-teams-2026",
-    image: "/images/live/blog-rewards.png",
+    image: "/images/live/blog-rewards.webp",
     title: "Smart Incentives for Hybrid Teams in 2026",
     category: "Rewards & Recognition",
     date: "Aug 18, 2026",
@@ -184,7 +184,7 @@ export const POSTS: Post[] = [
   {
     slug: "what-is-a-payout-api",
     sourceUrl: "https://www.budgetree.in/blog/what-is-a-payout-api",
-    image: "/images/live/blog-payout-apis.png",
+    image: "/images/live/blog-payout-apis.webp",
     title: "What Is a Payout API?",
     category: "UPI & Payouts",
     date: "Sep 4, 2026",
@@ -200,7 +200,7 @@ export const POSTS: Post[] = [
   {
     slug: "imps-vs-neft-vs-rtgs-difference-limits-charges-which-one-is-best",
     sourceUrl: "https://budgetree.in/blog/imps-vs-neft-vs-rtgs-difference-limits-charges-which-one-is-best",
-    image: "/images/live/blog-payout-apis.png",
+    image: "/images/live/blog-payout-apis.webp",
     title: "IMPS vs NEFT vs RTGS: Difference, Limits, Charges & Which One Is Best?",
     category: "UPI & Payouts",
     date: "Sep 4, 2026",
@@ -216,7 +216,7 @@ export const POSTS: Post[] = [
   {
     slug: "why-budgetree-is-a-top-loyalty-company-in-india-with-upi-cashback-qr-cashback-loyalty",
     sourceUrl: "https://budgetree.in/blog/why-budgetree-is-a-top-loyalty-company-in-india-with-upi-cashback-qr-cashback-loyalty",
-    image: "/images/live/blog-loyalty-best.png",
+    image: "/images/live/blog-loyalty-best.webp",
     title: "Why Budgetree is a Top Loyalty Company in India with UPI Cashback & QR Cashback Loyalty",
     category: "Loyalty Programs",
     date: "Aug 21, 2026",
@@ -232,7 +232,7 @@ export const POSTS: Post[] = [
   {
     slug: "looking-for-the-best-loyalty-program-company-in-india-discover-why-budgetree-is-dominating-the-market-with-instant-upi-rewards-automated-corporate-gifting-and-the-ultimate-rest-based-gift-card-api",
     sourceUrl: "https://budgetree.in/blog/looking-for-the-best-loyalty-program-company-in-india-discover-why-budgetree-is-dominating-the-market-with-instant-upi-rewards-automated-corporate-gifting-and-the-ultimate-rest-based-gift-card-api",
-    image: "/images/live/blog-loyalty-best.png",
+    image: "/images/live/blog-loyalty-best.webp",
     title: "Looking for the best loyalty program company in India? Discover why Budgetree is dominating the market with instant UPI rewards, automated corporate gifting, and the ultimate REST-based Gift Card API",
     category: "Loyalty Programs",
     date: "Aug 18, 2026",
@@ -248,7 +248,7 @@ export const POSTS: Post[] = [
   {
     slug: "loyalty-in-india-trends-and-top-loyalty-programs",
     sourceUrl: "https://www.budgetree.in/blog/loyalty-in-india-trends-and-top-loyalty-programs",
-    image: "/images/live/blog-future.png",
+    image: "/images/live/blog-future.webp",
     title: "Loyalty in India: Trends and Top Loyalty Programs",
     category: "Top Loyalty Companies in India",
     date: "Aug 18, 2026",
@@ -264,7 +264,7 @@ export const POSTS: Post[] = [
   {
     slug: "employee-engagement-rewards-simplified-budgetree",
     sourceUrl: "https://www.budgetree.in/blog/employee-engagement-rewards-simplified-budgetree",
-    image: "/images/live/blog-rewards.png",
+    image: "/images/live/blog-rewards.webp",
     title: "Employee Engagement & Rewards - Simplified with Budgetree",
     category: "Employee Engagement",
     date: "Mar 19, 2026",
@@ -296,7 +296,7 @@ export const POSTS: Post[] = [
   {
     slug: "driving-customer-loyalty-automobile-upi-rewards",
     sourceUrl: "https://budgetree.in/blog/driving-customer-loyalty-automobile-upi-rewards",
-    image: "/images/live/blog-engage.png",
+    image: "/images/live/blog-engage.webp",
     title: "Driving Customer Loyalty in the Automobile Industry with UPI Rewards",
     category: "UPI Rewards",
     date: "Mar 24, 2025",
@@ -312,7 +312,7 @@ export const POSTS: Post[] = [
   {
     slug: "stress-free-workspaces-loyalty-employee-wellbeing",
     sourceUrl: "https://www.budgetree.in/blog/stress-free-workspaces-loyalty-employee-wellbeing",
-    image: "/images/live/blog-rewards.png",
+    image: "/images/live/blog-rewards.webp",
     title: "Stress-Free Workspaces: Loyalty Programs for Employee Well-Being",
     category: "Employee Engagement",
     date: "Dec 9, 2024",
@@ -328,7 +328,7 @@ export const POSTS: Post[] = [
   {
     slug: "loyalty-program-healthcare-providers-budgetree",
     sourceUrl: "https://budgetree.in/blog/loyalty-program-healthcare-providers-budgetree",
-    image: "/images/live/blog-loyalty-best.png",
+    image: "/images/live/blog-loyalty-best.webp",
     title: "Loyalty Program for Healthcare Providers (e.g., Gyms, Clinics, Wellness Centers)",
     category: "Loyalty",
     date: "Dec 8, 2024",
@@ -360,7 +360,7 @@ export const POSTS: Post[] = [
   {
     slug: "omnichannel-loyalty-bridging-digital-in-store",
     sourceUrl: "https://budgetree.in/blog/omnichannel-loyalty-bridging-digital-in-store",
-    image: "/images/live/blog-future.png",
+    image: "/images/live/blog-future.webp",
     title: "Omnichannel Loyalty: Bridging the Gap Between Digital and In-Store Experiences",
     category: "Loyalty",
     date: "Oct 3, 2024",
@@ -392,7 +392,7 @@ export const POSTS: Post[] = [
   {
     slug: "why-budgetree-is-one-of-the-best-loyalty-companies-in-india",
     sourceUrl: "https://www.budgetree.in/blog/why-budgetree-is-one-of-the-best-loyalty-companies-in-india",
-    image: "/images/live/blog-loyalty-best.png",
+    image: "/images/live/blog-loyalty-best.webp",
     title: "Why Budgetree Is One of the Best Loyalty Companies in India",
     category: "Loyalty Programs",
     date: "Sep 7, 2026",
@@ -420,7 +420,7 @@ export const POSTS: Post[] = [
   },
   {
     slug: "upi-mdr-2026-explained-guide-for-businesses",
-    image: "/images/live/blog-mdr.png",
+    image: "/images/live/blog-mdr.webp",
     title: "UPI MDR 2026 Explained: The Complete Guide for Merchants and Businesses",
     category: "UPI & Payouts",
     date: "Sep 16, 2026",
@@ -453,7 +453,7 @@ export const POSTS: Post[] = [
   {
     slug: "budgetree-digital-payments-rewards-loyalty",
     sourceUrl: "https://budgetree.in/blog/budgetree-digital-payments-rewards-loyalty",
-    image: "/images/live/blog-digital.png",
+    image: "/images/live/blog-digital.webp",
     title: "How Budgetree is Connecting Digital Payments, Rewards & Loyalty for Modern Businesses",
     category: "General",
     date: "Sep 4, 2026",
@@ -481,7 +481,7 @@ export const POSTS: Post[] = [
   {
     slug: "best-payout-apis-in-india-budgetree",
     sourceUrl: "https://budgetree.in/blog/best-payout-apis-in-india-budgetree",
-    image: "/images/live/blog-payout-apis.png",
+    image: "/images/live/blog-payout-apis.webp",
     title: "Best Payout APIs in India: RazorpayX, SiriPay, Cashfree, Bulkpe, Paytm & Decentro",
     category: "UPI & Payouts",
     date: "Sep 4, 2026",
@@ -509,7 +509,7 @@ export const POSTS: Post[] = [
   {
     slug: "what-is-upi-how-unified-payments-interface-works-in-india",
     sourceUrl: "https://www.budgetree.in/blog/what-is-upi-how-unified-payments-interface-works-in-india",
-    image: "/images/live/blog-upi.png",
+    image: "/images/live/blog-upi.webp",
     title: "What Is UPI? How Unified Payments Interface Works in India",
     category: "UPI & Payouts",
     date: "Sep 4, 2026",
@@ -565,7 +565,7 @@ export const POSTS: Post[] = [
   {
     slug: "upi-engage",
     sourceUrl: "https://www.budgetree.in/blog/upi-engage",
-    image: "/images/live/blog-engage.png",
+    image: "/images/live/blog-engage.webp",
     title: "UPI Engage: Turning Every UPI Transaction into a Opportunity",
     category: "UPI Engage",
     date: "Sep 2, 2026",
@@ -593,7 +593,7 @@ export const POSTS: Post[] = [
   {
     slug: "how-to-design-a-rewards-program-that-actually-works",
     sourceUrl: "https://budgetree.in/blog/how-to-design-a-rewards-program-that-actually-works",
-    image: "/images/live/blog-rewards.png",
+    image: "/images/live/blog-rewards.webp",
     title: "How to Design a Rewards Program That Actually Works",
     category: "Rewards & Recognition",
     date: "Aug 18, 2026",
@@ -622,7 +622,7 @@ export const POSTS: Post[] = [
   {
     slug: "the-future-of-consumer-retailer-loyalty-in-india-is-instant",
     sourceUrl: "https://www.budgetree.in/blog/the-future-of-consumer-retailer-loyalty-in-india-is-instant",
-    image: "/images/live/blog-future.png",
+    image: "/images/live/blog-future.webp",
     title: "The Future of Consumer & Retailer Loyalty in India Is Instant",
     category: "Top Loyalty Companies in India",
     date: "Aug 19, 2026",

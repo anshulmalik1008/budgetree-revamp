@@ -54,7 +54,7 @@ export default function BlogPage() {
               placeholder="Search articles, rewards, payouts, loyalty..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="min-w-0 flex-1 bg-transparent text-sm text-fg outline-none placeholder:text-fg/45"
+              className="min-w-0 flex-1 bg-transparent text-sm text-fg outline-none placeholder:text-fg/65"
             />
           </div>
 
@@ -102,7 +102,7 @@ export default function BlogPage() {
                   <p className="mt-4 max-w-xl leading-relaxed text-fg/60">
                     {featured.excerpt}
                   </p>
-                  <p className="mt-5 flex items-center gap-4 text-xs font-semibold text-fg/45">
+                  <p className="mt-5 flex items-center gap-4 text-xs font-semibold text-fg/65">
                     <span className="flex items-center gap-1.5">
                       <CalendarDays className="h-3.5 w-3.5" /> {featured.date}
                     </span>
@@ -133,7 +133,7 @@ export default function BlogPage() {
       {/* Grid */}
       <section className="pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="mb-7 flex flex-wrap items-end justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-electric">Explore the library</p><h2 className="mt-2 font-display text-3xl font-bold text-fg sm:text-4xl">{cat === "All" ? "Latest thinking" : cat}</h2></div><p className="text-sm font-medium text-fg/55">{gridPosts.length} {gridPosts.length === 1 ? "article" : "articles"}</p></div>
+          <div className="mb-7 flex flex-wrap items-end justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-electric">Explore the library</p><h2 className="mt-2 font-display text-3xl font-bold text-fg sm:text-4xl">{cat === "All" ? "Latest thinking" : cat}</h2></div><p className="text-sm font-medium text-fg/70">{gridPosts.length} {gridPosts.length === 1 ? "article" : "articles"}</p></div>
           {gridPosts.length === 0 && (
             <div className="mb-8 rounded-2xl border border-line/15 bg-raise p-8 text-center text-sm text-fg/65">
               No matching Insights articles. Try a different search or category.
@@ -163,7 +163,7 @@ export default function BlogPage() {
                     <p className="mt-3 line-clamp-4 text-sm leading-[1.8] text-fg/70">
                       {p.excerpt}
                     </p>
-                    <div className="mt-auto flex items-center justify-between pt-5 text-xs font-semibold text-fg/45">
+                    <div className="mt-auto flex items-center justify-between pt-5 text-xs font-semibold text-fg/65">
                       <span className="flex items-center gap-1.5">
                         <CalendarDays className="h-3.5 w-3.5" /> {p.date}
                       </span>
