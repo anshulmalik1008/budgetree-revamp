@@ -364,22 +364,21 @@ textarea.in::placeholder{color:var(--muted)}
     if (!R.tts) this.useBrowser = true;
   };
   Speaker.prototype.push = function (delta) {
-    if (this.ended) return;
-    this.buf += delta;
-    var first = /^([\s\S]{12,}?[.!?।]|[\s\S]{28,}?[,;:])(\s+|$)/, rest = /^([\s\S]{8,}?[.!?।])(\s+|$)/;
-    var re = this.chunks === 0 ? first : rest, m;
-    while ((m = this.buf.match(re)) && (m[2] || this.buf.length > m[1].length)) {
-      this._enqueue(m[1]); this.buf = this.buf.slice(m[0].length); re = rest;
-    }
-    if (this.buf.length > 180) {
-      var cut = Math.max(this.buf.lastIndexOf(", ", 170), this.buf.lastIndexOf(" ", 170));
-      if (cut > 40) { this._enqueue(this.buf.slice(0, cut + 1)); this.buf = this.buf.slice(cut + 1); }
-    }
+    if (!this.ended) this.buf += delta;
   };
   Speaker.prototype.end = function () {
     if (this.ended) return;
-    if (this.buf.trim()) this._enqueue(this.buf);
+    var text = this.buf.trim();
     this.buf = ""; this.ended = true;
+    // Speak complete thoughts, not network fragments. Keep long utterances bounded.
+    while (text.length > 850) {
+      var cut = -1, re = /[.!?।](?:\s|$)/g, m;
+      while ((m = re.exec(text)) && m.index < 850) { if (m.index > 250) cut = m.index + 1; }
+      if (cut < 0) cut = text.lastIndexOf(" ", 850);
+      if (cut < 1) cut = 850;
+      this._enqueue(text.slice(0, cut)); text = text.slice(cut).trim();
+    }
+    if (text) this._enqueue(text);
     if (!this.playing && !this.queue.length) this.onState("idle");
   };
   Speaker.prototype._enqueue = function (text) {
@@ -439,8 +438,8 @@ textarea.in::placeholder{color:var(--muted)}
       var u = new SpeechSynthesisUtterance(item.text), v = self._pickVoice(item.text);
       if (v) { u.voice = v; u.lang = v.lang; }
       else u.lang = /[\u0900-\u097F]/.test(item.text) ? "hi-IN" : "en-IN";
-      u.rate = 1.04; u.pitch = 1.08;
-      var done = false, fin = function () { if (done) return; done = true; clearTimeout(guard); self.browserSpeaking = false; self.utterance = null; if (item.gen === self.gen) self._next(); };
+      u.rate = 0.98; u.pitch = 1.05;
+      var done = false, fin = function () { if (done) return; done = true; clearTimeout(guard); if (item.gen !== self.gen) return; self.browserSpeaking = false; self.utterance = null; if (item.gen === self.gen) self._next(); };
       var guard = setTimeout(fin, 3000 + item.text.length * 130);
       u.onend = fin; u.onerror = fin;
       self.utterance = u; self.browserSpeaking = true; self.onState("speaking");
