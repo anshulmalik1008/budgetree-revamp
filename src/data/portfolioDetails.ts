@@ -1,4 +1,5 @@
 import { products as SUITE } from "./suiteProducts";
+import { EXTRA } from "./portfolioExtra";
 
 /* ------------------------------------------------------------------
    Rich per-product content for /platform pages.
@@ -491,4 +492,13 @@ for (const p of SUITE) {
   };
 }
 
-export const getDetails = (slug: string): OfferingDetails => DETAILS[slug] ?? {};
+export const getDetails = (slug: string): OfferingDetails => {
+  const base = DETAILS[slug] ?? {};
+  const extra = EXTRA[slug] ?? {};
+  return {
+    stats: base.stats,
+    useCases: base.useCases?.length ? base.useCases : extra.useCases,
+    capabilities: base.capabilities?.length ? base.capabilities : extra.capabilities,
+    faqs: [...(base.faqs ?? []), ...(extra.faqs ?? [])],
+  };
+};
