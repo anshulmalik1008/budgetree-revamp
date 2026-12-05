@@ -749,11 +749,11 @@ textarea.in::placeholder{color:var(--muted)}
     var speak = (voiceMode && !muted) || (!voiceMode && readAloud);
     if (speak) speaker.begin();
     setBusy(true);
-    if (voiceMode) { setVState("thinking"); vcap.innerHTML = '<span class="you">“' + esc(text) + "”</span>"; }
+    if (voiceMode) { setVState("thinking"); vcap.textContent = ""; }
 
     var ctrl = chatCtrl = window.AbortController ? new AbortController() : null;
     var full = "", raf = 0, errMsg = "";
-    var paint = function () { raf = 0; if (full) bubble.innerHTML = md(full); scrollDown(); if (voiceMode && inVoice && full) vcap.textContent = speakable(full).slice(-220); };
+    var paint = function () { raf = 0; if (full) bubble.innerHTML = md(full); scrollDown();  };
     var handle = function (o) {
       if (!o) return;
       if (o.t === "text" && o.v) { full += o.v; if (speak) speaker.push(o.v); if (!raf) raf = requestAnimationFrame(paint); }
@@ -1010,7 +1010,7 @@ textarea.in::placeholder{color:var(--muted)}
     var go = function () {
       if (!inVoice) return;
       L.start(lang, {
-        interim: function (t) { vcap.innerHTML = '<span class="you">' + esc(t || "…") + "</span>"; },
+        interim: function () { vcap.textContent = ""; },
         level: function (l) { micLevel = Math.max(micLevel, l); },
         thinking: function () { setVState("thinking"); },
         final: function (t) {
