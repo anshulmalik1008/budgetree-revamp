@@ -423,9 +423,18 @@ textarea.in::placeholder{color:var(--muted)}
     var vs = ss.getVoices() || [], hindi = /[ऀ-ॿ]/.test(text);
     var fem = /female|woman|swara|neerja|heera|kalpana|lekha|veena|aditi|raveena|priya|ananya|google हिन्दी|samantha|zira|aria|jenny|sonia|libby|karen|moira|tessa|fiona/i;
     var male = /\bmale\b|prabhat|hemant|madhur|ravi|david|mark|guy|daniel|rishi|alex|fred/i;
-    var pool = vs.filter(function (v) { return hindi ? /^hi/i.test(v.lang) : /^en-IN/i.test(v.lang); });
-    if (!pool.length) pool = vs.filter(function (v) { return hindi ? /^hi/i.test(v.lang) : /^en/i.test(v.lang); });
-    return pool.filter(function (v) { return fem.test(v.name) && !male.test(v.name); })[0] || pool.find(function(v) { return v.default; }) || pool[0] || null;
+    var pool = vs.filter(function(v) { return hindi ? /^hi(?:-|_|$)/i.test(v.lang) : /^en(?:-|_|$)/i.test(v.lang); });
+    var preferred = hindi ? /swara|lekha|aditi|kalpana|heera|ananya|google हिन्दी|google hindi/i : /neerja|veena|raveena|aditi|priya|ananya/i;
+    function rank(v) {
+      var score = 0;
+      if (/^(hi|en)[-_]IN$/i.test(v.lang)) score += 40;
+      if (preferred.test(v.name)) score += 80;
+      if (fem.test(v.name)) score += 35;
+      if (male.test(v.name)) score -= 100;
+      if (/natural|neural|premium|enhanced/i.test(v.name)) score += 25;
+      return score;
+    }
+    return pool.sort(function(a,b) { return rank(b)-rank(a); })[0] || null;
   };
   Speaker.prototype._browserSay = function (item) {
     var self = this, ss = window.speechSynthesis;
@@ -438,7 +447,8 @@ textarea.in::placeholder{color:var(--muted)}
       var u = new SpeechSynthesisUtterance(item.text), v = self._pickVoice(item.text);
       if (v) { u.voice = v; u.lang = v.lang; }
       else u.lang = /[\u0900-\u097F]/.test(item.text) ? "hi-IN" : "en-IN";
-      u.rate = 0.98; u.pitch = 1.05;
+      var isHindi = /[\u0900-\u097F]/.test(item.text);
+      u.rate = isHindi ? 0.90 : 0.96; u.pitch = 1.17;
       var done = false, fin = function () { if (done) return; done = true; clearTimeout(guard); if (item.gen !== self.gen) return; self.browserSpeaking = false; self.utterance = null; if (item.gen === self.gen) self._next(); };
       var guard = setTimeout(fin, 3000 + item.text.length * 130);
       u.onend = fin; u.onerror = fin;
