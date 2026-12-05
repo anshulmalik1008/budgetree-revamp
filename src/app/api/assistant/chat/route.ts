@@ -42,6 +42,7 @@ export async function POST(req: NextRequest) {
 
   const payload = {
     message: last.content,
+    mode: data.mode === "voice" ? "voice" : "chat",
     language: detectLanguage(last.content),
     history: messages.slice(0, -1).slice(-8).map((m) => ({
       role: m.role, text: m.content
@@ -83,10 +84,10 @@ export async function POST(req: NextRequest) {
         const pieces = answer.match(/\S+\s*/g) ?? [answer];
         const step = Math.max(2, Math.ceil(pieces.length / 90));
         const pause = Math.min(38, Math.max(12, 2400 / Math.ceil(pieces.length / step)));
-        await new Promise((r) => setTimeout(r, 350));
+        if (data.mode !== "voice") await new Promise((r) => setTimeout(r, 350));
         for (let i = 0; i < pieces.length; i += step) {
           controller.enqueue(encoder.encode(JSON.stringify({ t: "text", v: pieces.slice(i, i + step).join("") }) + "\n"));
-          await new Promise((r) => setTimeout(r, pause));
+          if (data.mode !== "voice") await new Promise((r) => setTimeout(r, pause));
         }
         // Visitors asking for a demo, callback, pricing or sales get Tara's lead form
         const wantsContact = /\b(demo|callback|call back|call me|contact|sales|quote|quotation|pricing|price|baat|sampark)\b|डेमो|संपर्क|कॉल|बात/i.test(last.content);
