@@ -10,6 +10,8 @@ import SiriPay from "@/components/SiriPay";
 import Faq from "@/components/Faq";
 import CtaFooter from "@/components/CtaFooter";
 import PortfolioTabs from "@/components/portfolio/PortfolioTabs";
+import TryItLive from "@/components/TryItLive";
+import BrandShowcase from "@/components/BrandShowcase";
 import {
   DevSection,
   Industries,
@@ -36,7 +38,13 @@ export default function Home() {
         <StatsBand />
         <PlatformOrbit />
         <PortfolioTabs />
+        <TryItLive />
         <WhyUs />
+        <section className="border-y border-line/10 bg-raise/40 py-24 sm:py-28">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <BrandShowcase />
+          </div>
+        </section>
         <Industries />
         <LaunchSteps />
         <DevSection />
