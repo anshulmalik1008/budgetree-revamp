@@ -1,4 +1,3 @@
-import Script from "next/script";
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
@@ -91,7 +90,7 @@ export default function RootLayout({
         {children}
         <Footer />
         <BackToTop />
-        <Script src="/budgetree-assistant.js" strategy="afterInteractive" />
+        {/* Tara assistant temporarily disabled pending voice service setup. */}
       </body>
     </html>
   );
