@@ -59,8 +59,9 @@ const nextConfig = {
       { source: "/legal/refund-policy", destination: "/refundpolicy", permanent: true },
       { source: "/legal/disclaimer", destination: "/disclaimer", permanent: true },
       // Duplicate short routes -> one canonical page each
-      { source: "/current-account", destination: "/neo-plus/current-account", permanent: true },
-      { source: "/payout-links", destination: "/neo-plus/payout-links", permanent: true },
+      { source: "/current-account", destination: "/platform/payments/payouts", permanent: true },
+      { source: "/neo-plus/:path*", destination: "/platform/payments/payouts", permanent: true },
+      { source: "/payout-links", destination: "/platform/payments/payouts", permanent: true },
       { source: "/integration", destination: "/developers/integration", permanent: true },
       { source: "/api-reference", destination: "/developers/api-reference", permanent: true },
       { source: "/docs", destination: "/developers/docs", permanent: true },

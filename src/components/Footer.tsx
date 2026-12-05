@@ -40,8 +40,8 @@ const COLS: Col[] = [
       { label: "Documentation", href: "/developers/docs" },
       { label: "API Reference", href: "/developers/api-reference" },
       { label: "Integration Guide", href: "/developers/integration" },
-      { label: "Current Account", href: "/neo-plus/current-account" },
-      { label: "Payout Links", href: "/neo-plus/payout-links" },
+      { label: "Payout API", href: "/platform/payments/payouts" },
+      { label: "All APIs", href: "/platform/apis" },
     ],
   },
   {

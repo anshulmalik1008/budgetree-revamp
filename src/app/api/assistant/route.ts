@@ -177,19 +177,6 @@ const additionalDocs: Document[] = [
     source: "https://budgetree.in/", href: "/"
   },
   {
-    name: "Neo Plus and Banking",
-    aliases: ["neo plus", "neoplus", "current account", "bank account", "payout links", "banking", "gst pan verification"],
-    description: "Neo Plus is the Budgetree redesign's banking-related section with Current Account, Payouts and Payout Links pages.",
-    details: [
-      "Current Account is an account enquiry and onboarding page; actual account-opening eligibility and bank conditions must be confirmed with the provider.",
-      "Payouts helps businesses explore disbursement-related solutions.",
-      "Payout Links provides information about link-based payout workflows.",
-      "Do not submit PAN, GST documents, OTPs or banking information to this assistant; use official secure onboarding forms."
-    ],
-    keywords: ["neo", "bank", "account", "idfc", "razorpay", "payout", "link", "gst", "pan"],
-    source: "/neo-plus/current-account", href: "/neo-plus/current-account"
-  },
-  {
     name: "Developer Integration",
     aliases: ["developers", "api docs", "api", "sdk", "documentation", "integration", "integrate", "api reference"],
     description: "Budgetree offers developer documentation, integration guidance and API reference pages for technical teams.",
