@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, CalendarDays, Clock3, Search } from "lucide-react";
 import { useState } from "react";
 import { CATEGORIES, POSTS } from "@/data/blog";
-import { EASE, Reveal, SectionTag, cn } from "@/components/ui";
+import { EASE, Reveal, cn } from "@/components/ui";
 
 export default function BlogPage() {
   const [cat, setCat] = useState("All");
@@ -25,7 +25,7 @@ export default function BlogPage() {
         <div className="dot-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_65%_50%_at_50%_0%,black,transparent)]" />
         <div className="glow-lilac pointer-events-none absolute -top-24 right-0 h-[420px] w-[420px] rounded-full" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-          <SectionTag index="◆" label="The Journal · Insights" />
+          <span className="bt-pill"><span className="h-1.5 w-1.5 rounded-full bg-current" />The Budgetree blog</span>
           <motion.h1
             initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
@@ -46,8 +46,8 @@ export default function BlogPage() {
             Practical perspectives on rewards, loyalty, digital payments and customer engagement - ideas for smarter business growth.
           </motion.p>
 
-          <div className="mt-8 flex max-w-xl items-center gap-3 rounded-2xl border border-line/15 bg-raise px-4 py-3 shadow-sm transition focus-within:border-acc/50">
-            <Search className="h-5 w-5 shrink-0 text-acc" aria-hidden="true" />
+          <div className="mt-8 flex max-w-xl items-center gap-3 rounded-2xl border border-line/15 bg-raise px-4 py-3 shadow-sm transition focus-within:border-electric/50">
+            <Search className="h-5 w-5 shrink-0 text-electric" aria-hidden="true" />
             <input
               type="search"
               aria-label="Search Budgetree Insights articles"
@@ -90,10 +90,10 @@ export default function BlogPage() {
             <Reveal>
               <a
                 href={`/blog/${featured.slug}`}
-                className="group grid overflow-hidden rounded-[2rem] border border-line/15 bg-raise shadow-card transition hover:border-acc/40 lg:grid-cols-[0.9fr_1.1fr]"
+                className="group grid overflow-hidden rounded-[2rem] border border-line/15 bg-raise shadow-card transition hover:border-electric/40 lg:grid-cols-[0.9fr_1.1fr]"
               >
                 <div className="flex flex-col justify-center p-8 sm:p-10 lg:p-12">
-                  <span className="rounded-full bg-acc/15 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.14em] text-acc">
+                  <span className="rounded-full bg-electric/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.14em] text-electric">
                     Featured · {featured.category}
                   </span>
                   <h2 className="mt-4 font-display text-3xl font-bold leading-tight text-fg sm:text-4xl">
@@ -110,7 +110,7 @@ export default function BlogPage() {
                       <Clock3 className="h-3.5 w-3.5" /> {featured.read}
                     </span>
                   </p>
-                  <span className="mt-6 inline-flex items-center gap-2 font-display text-sm font-bold text-acc">
+                  <span className="mt-6 inline-flex items-center gap-2 font-display text-sm font-bold text-electric">
                     Read article
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </span>
@@ -133,7 +133,7 @@ export default function BlogPage() {
       {/* Grid */}
       <section className="pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="mb-7 flex flex-wrap items-end justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-acc">Explore the library</p><h2 className="mt-2 font-display text-3xl font-bold text-fg sm:text-4xl">{cat === "All" ? "Latest thinking" : cat}</h2></div><p className="text-sm font-medium text-fg/55">{gridPosts.length} {gridPosts.length === 1 ? "article" : "articles"}</p></div>
+          <div className="mb-7 flex flex-wrap items-end justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-electric">Explore the library</p><h2 className="mt-2 font-display text-3xl font-bold text-fg sm:text-4xl">{cat === "All" ? "Latest thinking" : cat}</h2></div><p className="text-sm font-medium text-fg/55">{gridPosts.length} {gridPosts.length === 1 ? "article" : "articles"}</p></div>
           {gridPosts.length === 0 && (
             <div className="mb-8 rounded-2xl border border-line/15 bg-raise p-8 text-center text-sm text-fg/65">
               No matching Insights articles. Try a different search or category.
@@ -144,7 +144,7 @@ export default function BlogPage() {
               <Reveal key={p.slug} delay={(i % 3) * 0.08}>
                 <a
                   href={`/blog/${p.slug}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line/10 bg-raise transition-all duration-300 hover:-translate-y-1.5 hover:border-acc/40"
+                  className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line/10 bg-raise transition-all duration-300 hover:-translate-y-1.5 hover:border-electric/40"
                 >
                   <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden border-b border-line/10 bg-sunken/30 p-3">
                     <img
@@ -168,7 +168,7 @@ export default function BlogPage() {
                         <CalendarDays className="h-3.5 w-3.5" /> {p.date}
                       </span>
                       <span className="flex items-center gap-1.5"><Clock3 className="h-3.5 w-3.5" /> {p.read}</span>
-                      <ArrowUpRight className="h-4 w-4 text-acc transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      <ArrowUpRight className="h-4 w-4 text-electric transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     </div>
                   </div>
                 </a>

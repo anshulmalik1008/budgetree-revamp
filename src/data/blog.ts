@@ -30,10 +30,10 @@ export const POSTS: Post[] = [
     slug: "enterprise-payouts-india",
     image: "/images/live/blog-payout-apis.png",
     sourceUrl: "https://www.budgetree.in/blog/enterprise-payouts-india",
-    title: "Enterprise Payouts in India: A Simple Guide | Budgetree",
+    title: "Enterprise Payouts in India: A Simple Guide",
     category: "UPI & Payouts",
     date: "Oct 9, 2026",
-    read: "15 min read",
+    read: "14 min read",
     excerpt: "Budgetree helps businesses automate bulk payouts through UPI, IMPS and NEFT, with live tracking, structured approvals, reconciliation and audit-ready records.",
     accent: "from-sky/80 to-[#3D7BFF]/60",
     content: [
@@ -52,7 +52,7 @@ export const POSTS: Post[] = [
     title: "Navratri Incentive Scheme 2026: How to Run a 9-Day Dealer and Sales Scheme People Remember",
     category: "Rewards & Recognition",
     date: "Oct 6, 2026",
-    read: "11 min read",
+    read: "9 min read",
     excerpt: "A nine-day festive incentive program can motivate dealers and sales teams with clear targets, achievable reward slabs and meaningful recognition.",
     accent: "from-gold/80 to-[#D89517]/60",
     content: [
@@ -71,7 +71,7 @@ export const POSTS: Post[] = [
     title: "The All-In-One Redemption Portal Loyalty Programs Have Been Missing",
     category: "Rewards & Recognition",
     date: "Sep 23, 2026",
-    read: "7 min read",
+    read: "6 min read",
     excerpt: "One redemption destination for gift cards, travel, merchandise, digital gold and silver, and eligible transfers - integrated through an API or SDK.",
     accent: "from-lilac/80 to-[#7C5CFF]/60",
     content: [
@@ -89,7 +89,7 @@ export const POSTS: Post[] = [
     title: "Festive and Incentive Schemes in India: How to Get Every Reward From One Partner",
     category: "Rewards & Recognition",
     date: "Sep 19, 2026",
-    read: "16 min read",
+    read: "14 min read",
     excerpt: "Design meaningful sales incentive slabs and manage gift cards, appliances, technology and even large prizes through one reward partner.",
     accent: "from-mint/80 to-[#0EA472]/60",
     content: [
@@ -108,7 +108,7 @@ export const POSTS: Post[] = [
     title: "What Are Payouts and How Do They Work for Businesses?",
     category: "UPI & Payouts",
     date: "Aug 18, 2026",
-    read: "5 min read",
+    read: "4 min read",
     excerpt: "How businesses manage payments to employees, customers, dealers, distributors and partners, and why digital payout platforms make high-volume transfers easier.",
     accent: "from-sky/80 to-[#3D7BFF]/60",
     content: [
@@ -124,7 +124,7 @@ export const POSTS: Post[] = [
     title: "Launch UPI Cashback on Your Brand Products",
     category: "UPI & Payouts",
     date: "Aug 18, 2026",
-    read: "4 min read",
+    read: "3 min read",
     excerpt: "How product-linked cashback can reward eligible purchases directly through UPI and encourage repeat engagement.",
     accent: "from-mint/80 to-[#0EA472]/60",
     content: [
@@ -140,7 +140,7 @@ export const POSTS: Post[] = [
     title: "Dealer Loyalty Programs: How Brands Can Build Stronger Dealer Relationships and Drive Sales",
     category: "Loyalty Programs",
     date: "Aug 18, 2026",
-    read: "5 min read",
+    read: "4 min read",
     excerpt: "A practical look at dealer rewards, target-based campaigns, purchase validation, points and redemption.",
     accent: "from-lilac/80 to-[#7C5CFF]/60",
     content: [
@@ -156,7 +156,7 @@ export const POSTS: Post[] = [
     title: "Smart Incentives for Hybrid Teams in 2026",
     category: "Rewards & Recognition",
     date: "Aug 18, 2026",
-    read: "1 min read",
+    read: "2 min read",
     excerpt: "Instant UPI rewards, flexible multi-brand vouchers and reimbursement workflows for distributed workforces.",
     accent: "from-gold/80 to-[#D89517]/60",
     content: [
@@ -172,7 +172,7 @@ export const POSTS: Post[] = [
     title: "Diwali Gifting Is Changing: Why SuperGift Card Is Becoming a Smarter Choice for Businesses",
     category: "Corporate Gifting",
     date: "Aug 18, 2026",
-    read: "6 min read",
+    read: "5 min read",
     excerpt: "Why choice-based SuperGift cards can simplify corporate Diwali gifting across employees, dealers, customers and partners.",
     accent: "from-[#FF8AB2]/80 to-[#B44DFF]/60",
     content: [
@@ -188,7 +188,7 @@ export const POSTS: Post[] = [
     title: "What Is a Payout API?",
     category: "UPI & Payouts",
     date: "Sep 4, 2026",
-    read: "6 min read",
+    read: "5 min read",
     excerpt: "A simple guide to payout automation, beneficiary validation, API status updates, webhooks and reconciliation.",
     accent: "from-acc/30 to-jade/15",
     content: [
@@ -204,7 +204,7 @@ export const POSTS: Post[] = [
     title: "IMPS vs NEFT vs RTGS: Difference, Limits, Charges & Which One Is Best?",
     category: "UPI & Payouts",
     date: "Sep 4, 2026",
-    read: "6 min read",
+    read: "5 min read",
     excerpt: "Compare Indian bank transfers by settlement speed, payment amount and typical business usage.",
     accent: "from-acc/30 to-jade/15",
     content: [
@@ -220,7 +220,7 @@ export const POSTS: Post[] = [
     title: "Why Budgetree is a Top Loyalty Company in India with UPI Cashback & QR Cashback Loyalty",
     category: "Loyalty Programs",
     date: "Aug 21, 2026",
-    read: "5 min read",
+    read: "4 min read",
     excerpt: "How Budgetree connects B2B dealer, retailer and channel incentive programs with QR and UPI-linked rewards.",
     accent: "from-acc/30 to-jade/15",
     content: [
@@ -236,7 +236,7 @@ export const POSTS: Post[] = [
     title: "Looking for the best loyalty program company in India? Discover why Budgetree is dominating the market with instant UPI rewards, automated corporate gifting, and the ultimate REST-based Gift Card API",
     category: "Loyalty Programs",
     date: "Aug 18, 2026",
-    read: "5 min read",
+    read: "4 min read",
     excerpt: "An overview of Budgetree's loyalty, UPI rewards, corporate gifting and Gift Card API offering for Indian enterprises.",
     accent: "from-acc/30 to-jade/15",
     content: [
@@ -252,7 +252,7 @@ export const POSTS: Post[] = [
     title: "Loyalty in India: Trends and Top Loyalty Programs",
     category: "Top Loyalty Companies in India",
     date: "Aug 18, 2026",
-    read: "7 min read",
+    read: "6 min read",
     excerpt: "India's loyalty trends, from points and gift cards to UPI cashback, experiences and omnichannel rewards.",
     accent: "from-acc/30 to-jade/15",
     content: [
@@ -268,7 +268,7 @@ export const POSTS: Post[] = [
     title: "Employee Engagement & Rewards - Simplified with Budgetree",
     category: "Employee Engagement",
     date: "Mar 19, 2026",
-    read: "1 min read",
+    read: "2 min read",
     excerpt: "Budgetree 14th Edition unifies rewards, food and fuel vouchers, reimbursements and budget tracking.",
     accent: "from-acc/30 to-jade/15",
     content: [
@@ -284,7 +284,7 @@ export const POSTS: Post[] = [
     title: "Budgetree Insights Vol. 13: Trends Redefining Corporate Gifting & Incentives",
     category: "Corporate Gifting",
     date: "Jun 18, 2025",
-    read: "6 min read",
+    read: "5 min read",
     excerpt: "An editorial look at digital corporate gifting, instant payouts and data-led employee and partner incentives.",
     accent: "from-acc/30 to-jade/15",
     content: [
@@ -332,7 +332,7 @@ export const POSTS: Post[] = [
     title: "Loyalty Program for Healthcare Providers (e.g., Gyms, Clinics, Wellness Centers)",
     category: "Loyalty",
     date: "Dec 8, 2024",
-    read: "3 min read",
+    read: "2 min read",
     excerpt: "Points, tiered membership perks and wellness rewards for gyms, clinics and healthcare providers.",
     accent: "from-acc/30 to-jade/15",
     content: [
@@ -348,7 +348,7 @@ export const POSTS: Post[] = [
     title: "Diwali Gifting - The HR Dilemma - Physical Gifting vs. Digital Gifting",
     category: "Corporate Gifting",
     date: "Oct 16, 2024",
-    read: "3 min read",
+    read: "2 min read",
     excerpt: "A comparison of physical corporate gifts and digital gift-card experiences for employee appreciation.",
     accent: "from-acc/30 to-jade/15",
     content: [
@@ -364,7 +364,7 @@ export const POSTS: Post[] = [
     title: "Omnichannel Loyalty: Bridging the Gap Between Digital and In-Store Experiences",
     category: "Loyalty",
     date: "Oct 3, 2024",
-    read: "4 min read",
+    read: "3 min read",
     excerpt: "Why loyalty experiences should work consistently across online, mobile and physical retail.",
     accent: "from-acc/30 to-jade/15",
     content: [
@@ -424,7 +424,7 @@ export const POSTS: Post[] = [
     title: "UPI MDR 2026 Explained: The Complete Guide for Merchants and Businesses",
     category: "UPI & Payouts",
     date: "Sep 16, 2026",
-    read: "5 min read",
+    read: "8 min read",
     excerpt:
       "Budgetree\u2019s September guide to the announced UPI merchant discount-rate framework, thresholds and transaction categories. Confirm current implementation details with official authorities.",
     accent: "from-gold/80 to-[#FF8A3D]/60",
@@ -457,7 +457,7 @@ export const POSTS: Post[] = [
     title: "How Budgetree is Connecting Digital Payments, Rewards & Loyalty for Modern Businesses",
     category: "General",
     date: "Sep 4, 2026",
-    read: "5 min read",
+    read: "4 min read",
     excerpt:
       "Payments are no longer just about moving money. Customers expect every transaction to carry value - and rewards are how modern brands deliver it.",
     accent: "from-mint/80 to-[#0EA472]/60",
@@ -485,7 +485,7 @@ export const POSTS: Post[] = [
     title: "Best Payout APIs in India: RazorpayX, SiriPay, Cashfree, Bulkpe, Paytm & Decentro",
     category: "UPI & Payouts",
     date: "Sep 4, 2026",
-    read: "9 min read",
+    read: "8 min read",
     excerpt:
       "Indian businesses have moved from manual payments to automated payouts. Here's how the leading payout APIs compare for NBFCs, marketplaces, logistics and e-commerce.",
     accent: "from-sky/80 to-[#3D7BFF]/60",
@@ -513,7 +513,7 @@ export const POSTS: Post[] = [
     title: "What Is UPI? How Unified Payments Interface Works in India",
     category: "UPI & Payouts",
     date: "Sep 4, 2026",
-    read: "6 min read",
+    read: "5 min read",
     excerpt:
       "UPI changed how India sends and receives money - from kirana stores to enterprise payouts. A plain-English explainer on how it works under the hood.",
     accent: "from-volt/80 to-mint/60",
@@ -541,7 +541,7 @@ export const POSTS: Post[] = [
     title: "Planning Janmashtami Gifts for Your Team? Here's Why SuperGift Card Wins",
     category: "Corporate Gifting",
     date: "Sep 3, 2026",
-    read: "7 min read",
+    read: "6 min read",
     excerpt:
       "SuperGift Card makes festive corporate gifting simple and personalized - recipients choose what they want, across digital or physical options.",
     accent: "from-[#FF8AB2]/80 to-[#B44DFF]/60",
@@ -569,7 +569,7 @@ export const POSTS: Post[] = [
     title: "UPI Engage: Turning Every UPI Transaction into a Opportunity",
     category: "UPI Engage",
     date: "Sep 2, 2026",
-    read: "5 min read",
+    read: "4 min read",
     excerpt:
       "Payments are becoming instant. Rewards should be too. UPI Engage turns everyday transactions into loyalty moments that bring customers back.",
     accent: "from-gold/80 to-[#FF8A3D]/60",
@@ -597,7 +597,7 @@ export const POSTS: Post[] = [
     title: "How to Design a Rewards Program That Actually Works",
     category: "Rewards & Recognition",
     date: "Aug 18, 2026",
-    read: "5 min read",
+    read: "4 min read",
     excerpt:
       "A rewards program is easy to launch. One that customers, employees or partners actually use is much harder. Here's the playbook.",
     accent: "from-lilac/80 to-[#7C5CFF]/60",
