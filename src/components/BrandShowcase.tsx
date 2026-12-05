@@ -19,7 +19,7 @@ function Logo({ name, className, sizes }: { name: string; className?: string; si
       alt={`${name} logo`}
       fill
       sizes={sizes}
-      unoptimized={src.endsWith(".svg")}
+      unoptimized={src.endsWith(".svg") || src.includes("/wikipedia/en/")}
       className={cn("object-contain", className)}
     />
   );
