@@ -482,11 +482,9 @@ export const DETAILS: Record<string, OfferingDetails> = {
 };
 
 /* Management Suite details from the suite data (in.budgetree.in) */
-const fmt = (x: { value: number; prefix?: string; suffix?: string; decimals?: number }) =>
-  (x.prefix ?? "") + x.value.toFixed(x.decimals ?? 0) + (x.suffix ?? "");
 for (const p of SUITE) {
   DETAILS[p.slug] = {
-    stats: p.stats.slice(0, 3).map((x) => ({ value: fmt(x), label: x.label })),
+    /* suite stats from the old in.budgetree.in data are not verified - not shown */
     capabilities: [...p.features.slice(4).map((f) => f.title), ...p.benefits],
     faqs: p.faqs,
   };

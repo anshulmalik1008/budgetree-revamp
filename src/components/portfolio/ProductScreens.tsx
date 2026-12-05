@@ -253,7 +253,10 @@ function ConsoleScreen({ c, o, p }: { c: Category; o: Offering; p: CatPreset }) 
         </aside>
         <div className="p-4">
           <div className="flex items-center justify-between">
-            <p className="text-sm font-semibold">Overview</p>
+            <p className="flex items-center gap-2 text-sm font-semibold">
+              Overview
+              <span className="rounded-full bg-line/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-fg/45">Sample data</span>
+            </p>
             <div className="flex items-center gap-2 text-fg/40">
               <Search className="h-3.5 w-3.5" />
               <Bell className="h-3.5 w-3.5" />
