@@ -137,8 +137,11 @@ const docs: Document[] = [
   ...SERVICES.map((s) => ({
     name: s.name, aliases: [s.slug.replace(/-/g, " ")],
     description: s.desc,
-    details: [s.tagline, ...s.features.map((f) => f.title + ": " + f.desc),
-      ...s.steps.map((x) => x.title + ": " + x.desc)],
+    details: [`${s.title} ${s.accent}`, ...s.badges, ...s.stats.map((x) => x.value + " " + x.label),
+      ...s.features.map((f) => f.title + ": " + f.desc),
+      ...s.useCases.map((u) => u.title + ": " + u.desc),
+      ...s.steps.map((x) => x.title + ": " + x.desc),
+      ...s.faqs.map((f) => f.q + " " + f.a)],
     keywords: [s.slug, "service"], href: "/" + s.slug,
     source: "/" + s.slug,
   })),
