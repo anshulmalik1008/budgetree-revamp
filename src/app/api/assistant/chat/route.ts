@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 type Entry = { role: "user" | "assistant"; content: string };
 const DEVANAGARI = /[\u0900-\u097F]/;
-const HINGLISH = /\b(kya|kaise|kese|hai|batao|btao|mujhe|mujhko|karna|chahiye|karo|samjhao|kitna|sare|sab|iska|iske|aap|hum|bhai)\b/i;
+const HINGLISH = /\b(kya|kaise|kese|kaisi|kaisa|hai|hain|ho|hoon|hu|batao|btao|bata|bataiye|batayiye|mujhe|mujhko|mera|meri|karna|krna|chahiye|chaiye|karo|kro|kr|samjhao|kitna|kitne|sare|sab|iska|iske|aap|tum|tera|hum|bhai|kaun|kon|kab|kyu|kyun|kahan|naam|haan|nahi|nhi|accha|achha|acha|theek|thik|milta|milega|wala|wali|dena|dedo|shukriya|dhanyavad|namaste|ji|yaar|abhi|aaj|kal|sunao|suno|bolo|dikhao|ek|baje|mausam|haal|raha|rahi|rahe|lagta|pata|kuch|batana|chalo|karti|karte|sakti|sakte)\b/i;
 
 function detectLanguage(last: string): "hi" | "en" | "hinglish" {
   if (DEVANAGARI.test(last)) return "hi";
@@ -74,19 +74,20 @@ export async function POST(req: NextRequest) {
       typeof data.page === "string" ? data.page : "");
     const encoder = new TextEncoder();
     const output = new ReadableStream({
-      start(controller) {
+      async start(controller) {
         // The original Tara ZIP widget expects newline-delimited JSON.
         // Split after sentence ends and newlines without dropping any characters,
         // so line breaks and numbered lists reach the widget intact.
-        const statements = answer.split(/(?<=[.!?\u0964\n])/);
-        let pending = "";
-        for (const statement of statements) {
-          pending += statement;
-          if (pending.length < 65) continue;
-          controller.enqueue(encoder.encode(JSON.stringify({ t: "text", v: pending }) + "\n"));
-          pending = "";
+        // Stream a few words at a time with a short pause so Tara "types" like a
+        // person (total typing time is capped so long answers stay quick).
+        const pieces = answer.match(/\S+\s*/g) ?? [answer];
+        const step = Math.max(2, Math.ceil(pieces.length / 90));
+        const pause = Math.min(38, Math.max(12, 2400 / Math.ceil(pieces.length / step)));
+        await new Promise((r) => setTimeout(r, 350));
+        for (let i = 0; i < pieces.length; i += step) {
+          controller.enqueue(encoder.encode(JSON.stringify({ t: "text", v: pieces.slice(i, i + step).join("") }) + "\n"));
+          await new Promise((r) => setTimeout(r, pause));
         }
-        if (pending) controller.enqueue(encoder.encode(JSON.stringify({ t: "text", v: pending }) + "\n"));
         // Visitors asking for a demo, callback, pricing or sales get Tara's lead form
         const wantsContact = /\b(demo|callback|call back|call me|contact|sales|quote|quotation|pricing|price|baat|sampark)\b|डेमो|संपर्क|कॉल|बात/i.test(last.content);
         if (wantsContact && data.leadDone !== true) {

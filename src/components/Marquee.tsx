@@ -55,14 +55,6 @@ function PartnerLogo({ brand }: { brand: Brand }) {
   );
 }
 
-function MoreTile() {
-  return (
-    <div className="flex h-[84px] w-[170px] shrink-0 items-center justify-center rounded-2xl border border-dashed border-[#AEB6BD] bg-white text-[14px] font-semibold text-[#3d4650] sm:h-[96px] sm:w-[190px]">
-      + many more
-    </div>
-  );
-}
-
 function BrandRow({ brands, reverse = false }: { brands: Brand[]; reverse?: boolean }) {
   return (
     <div className="marquee-paused overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
@@ -74,7 +66,6 @@ function BrandRow({ brands, reverse = false }: { brands: Brand[]; reverse?: bool
                 <PartnerLogo brand={brand} />
               </div>
             ))}
-            <MoreTile />
           </div>
         ))}
       </div>

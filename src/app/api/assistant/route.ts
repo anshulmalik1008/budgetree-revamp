@@ -9,6 +9,7 @@ import { CATEGORY_FAQS, PROGRAM_TYPES, getDetails } from "@/data/portfolioDetail
 import { INDUSTRIES_FULL } from "@/data/industries";
 import { GIFT_BRAND_GROUPS } from "@/data/giftBrands";
 import BLOG_BODY from "@/data/blogBody.json";
+import { closer, notSure, opener, smallTalk } from "@/lib/taraTalk";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -30,9 +31,9 @@ const legacyFor = (slug: string) => Object.entries(LEGACY).filter(([, v]) => v.i
 
 const EXTRA_ALIASES: Record<string, string[]> = {
   "channel-loyalty": ["dealer one", "dealerone", "vyapaarx", "vyapaar x", "channel loyalty", "distributor loyalty", "sfa", "sales force automation", "चैनल लॉयल्टी", "व्यापारएक्स"],
-  "dealer-loyalty": ["dealer loyalty", "dealer program", "dealer scheme", "डीलर लॉयल्टी", "डीलर"],
+  "dealer-loyalty": ["dealer loyalty", "dealer program", "dealer scheme", "dealer", "dealer reward", "dealer incentive", "distributor", "डीलर लॉयल्टी", "डीलर"],
   "retailer-loyalty": ["retailer loyalty", "retail loyalty", "shopkeeper", "रिटेलर"],
-  "influencer-loyalty": ["influencer loyalty", "painter", "plumber", "electrician", "mechanic", "contractor", "architect", "mason", "इन्फ्लुएंसर"],
+  "influencer-loyalty": ["influencer loyalty", "painter", "painter loyalty", "carpenter", "mistri", "karigar", "plumber", "electrician", "mechanic", "contractor", "architect", "mason", "इन्फ्लुएंसर"],
   "customer-loyalty": ["customer loyalty", "consumer loyalty", "end customer", "कस्टमर लॉयल्टी"],
   "reward-store": ["reward store", "redemption portal", "redemption", "zero cost", "sdk", "white label store", "रिवॉर्ड स्टोर"],
   "self-serve-portal": ["self serve", "self-serve", "bulk gift cards", "b2b portal", "buy gift cards"],
@@ -46,7 +47,7 @@ const EXTRA_ALIASES: Record<string, string[]> = {
   "flights-api": ["flight api", "flights api", "flight booking", "flights", "flight", "air ticket", "air tickets", "airline", "फ्लाइट", "cleartrip"],
   "bus-api": ["bus api", "bus booking", "bus ticket", "bus tickets", "buses", "bus", "बस"],
   "train-api": ["train api", "train booking", "train ticket", "train tickets", "pnr", "pnr status", "trains", "train", "railway", "ट्रेन"],
-  "hotels-api": ["hotel api", "hotels api", "hotel booking", "hotels", "hotel", "होटल"],
+  "hotels-api": ["hotel api", "hotels api", "hotel booking", "hotels", "hotel", "होटल", "dubai hotel", "hotels abroad", "international hotel"],
   "holiday-packages-api": ["holiday api", "holiday package", "holiday packages", "holiday packages api", "tour package", "holidays", "holiday", "vacation", "हॉलिडे"],
   "experiences-api": ["experience api", "experiences api", "experiences", "activities", "tours", "attractions", "things to do"],
   "gold-silver-api": ["gold", "silver", "digital gold", "गोल्ड"],
@@ -62,7 +63,7 @@ const EXTRA_ALIASES: Record<string, string[]> = {
   "product-information-management": ["pim", "product data", "catalogue data"],
   "target-management": ["targets", "target"],
   "scheme-and-offers": ["schemes", "scheme", "offers", "promotions"],
-  "pricing-management": ["pricing", "price list", "discount"],
+  "pricing-management": ["pricing management", "price list", "mrp", "ptr", "ptd"],
   "incentive-management": ["incentive", "incentives", "commission"],
   crm: ["crm", "lead management", "सीआरएम"],
   erp: ["erp", "ईआरपी"],
@@ -114,6 +115,8 @@ const portfolioDocs: Document[] = CATEGORIES.flatMap((c) => {
     keywords: [...c.chips, c.eyebrow],
     source: "/platform/" + c.slug,
     href: "/platform/" + c.slug,
+    // a specific product should win over its category page
+    weight: 0.7,
   };
   const offerDocs: Document[] = c.offerings.map((o) => {
     const d = getDetails(o.slug);
@@ -204,7 +207,8 @@ const additionalDocs: Document[] = [
   },
   {
     name: "Pricing and Commercial Enquiries",
-    aliases: ["pricing", "charges", "cost", "fees", "price", "kitna", "rate", "commercial", "quotation"],
+    aliases: ["pricing", "charges", "cost", "fees", "price", "kitna", "rate", "commercial", "quotation", "pricing kya", "kitne ka", "kitna paisa", "charges kya"],
+    weight: 1.4,
     description: "Commercial pricing depends on the product, volume, integration scope and business requirements.",
     details: [
       "For a quotation select a product and request a demo or contact the sales team.",
@@ -229,7 +233,7 @@ const additionalDocs: Document[] = [
   },
   {
     name: "Gift card brands",
-    aliases: ["brands", "gift card brands", "which brands", "brand list", "catalogue", "catalog", "kaun se brand", "amazon", "flipkart", "myntra", "zomato"],
+    aliases: ["brands", "gift card brands", "which brands", "brand list", "catalogue", "catalog", "kaun se brand", "amazon", "flipkart", "myntra", "zomato", "gift card", "gift cards", "giftcard"],
     description: "Budgetree's catalogue has 500+ gift card brands across shopping, fashion, luxury, jewellery, food, grocery, travel, entertainment, electronics and wellness.",
     details: [
       ...GIFT_BRAND_GROUPS.map((g) => g.label + ": " + g.brands.join(", ") + "."),
@@ -303,7 +307,8 @@ const stops = new Set([
 function normalize(value: string) {
   let text = value.toLowerCase().normalize("NFKD");
   for (const [pattern, replacement] of synonymMap) text = text.replace(pattern, replacement);
-  return text.replace(/[^a-z0-9]+/g, " ").trim();
+  // fold simple plurals so "dealers", "painters", "payouts" match their aliases
+  return text.replace(/[^a-z0-9]+/g, " ").replace(/\b([a-z]{4,})s\b/g, "$1").trim();
 }
 function tokens(value: string) {
   return normalize(value).split(/\s+/).filter((w) => w.length > 1 && !stops.has(w));
@@ -316,8 +321,7 @@ function score(doc: Document, query: string) {
   const terms = tokens(query);
   if (!terms.length) return 0;
   let rank = text.includes(name) && name.length > 2 ? 24 : 0;
-  for (const alias of doc.aliases) {
-    const a = normalize(alias);
+  for (const a of Array.from(new Set(doc.aliases.map(normalize)))) {
     if (a.length > 2 && (text === a || text.includes(" " + a + " ") || text.startsWith(a + " ") || text.endsWith(" " + a))) rank += 30;
   }
   for (const word of terms) {
@@ -334,6 +338,8 @@ function findMatches(query: string, history: HistoryItem[]) {
   let matches = docs.map((doc) => ({ doc, score: score(doc, query) }))
     .filter((entry) => entry.score >= 4)
     .sort((a, b) => b.score - a.score);
+  // a weak best match means the question isn't really about Budgetree
+  if ((matches[0]?.score ?? 0) < 12) matches = [];
 
   // Explicit broad questions should yield the website overview, not a random blog entry.
   const broad = /^(what (is|does) (budgetree|the company)|budgetree (kya|kaise|kese)|tell me about budgetree|about budgetree|all products|all services|products list|services list|sab products|all features|what do you do)/i.test(query.trim());
@@ -359,11 +365,11 @@ function findMatches(query: string, history: HistoryItem[]) {
   return matches.slice(0, 5).map((item) => item.doc);
 }
 const T = {
-  features: { en: "Key features", hi: "मुख्य फीचर्स", hinglish: "Main features" },
-  how: { en: "How it works", hi: "कैसे काम करता है", hinglish: "Kaise kaam karta hai" },
-  uses: { en: "Popular use cases", hi: "उपयोग", hinglish: "Kahan use hota hai" },
-  who: { en: "Built for", hi: "किसके लिए", hinglish: "Kiske liye" },
-  more: { en: "Full details", hi: "पूरी जानकारी", hinglish: "Poori details" },
+  features: { en: "What you get", hi: "इसमें क्या मिलता है", hinglish: "Isme kya-kya milta hai" },
+  how: { en: "How it works", hi: "ये कैसे काम करता है", hinglish: "Ye kaise kaam karta hai" },
+  uses: { en: "Where teams use it", hi: "कहाँ काम आता है", hinglish: "Kahan kaam aata hai" },
+  who: { en: "Great for", hi: "किसके लिए", hinglish: "Kiske liye best hai" },
+  more: { en: "See the full page", hi: "पूरी जानकारी देखें", hinglish: "Poori jaankari yahan dekhiye" },
 };
 
 function describe(doc: Document, query: string, language: Language, rich: boolean) {
@@ -375,8 +381,8 @@ function describe(doc: Document, query: string, language: Language, rich: boolea
   const features = doc.details
     .slice(1)
     .filter((d) => !/^(Step \d|Use case - |Built for: |Capabilities: )/.test(d) && !isFaq(d))
-    .slice(0, rich ? 6 : 4);
-  const out: string[] = ["**" + doc.name + "**", doc.description];
+    .slice(0, rich ? 6 : 3);
+  const out: string[] = [opener(language, query) + " **" + doc.name + "** - " + doc.description];
   if (isSteps && steps.length) {
     out.push("", "**" + T.how[language] + ":**", ...steps.map((x, i) => i + 1 + ". " + x));
   }
@@ -386,8 +392,8 @@ function describe(doc: Document, query: string, language: Language, rich: boolea
   if (!isSteps && steps.length && rich) {
     out.push("", "**" + T.how[language] + ":**", ...steps.map((x, i) => i + 1 + ". " + x));
   }
-  if (uses.length) {
-    out.push("", "**" + T.uses[language] + ":**", ...uses.slice(0, rich ? 4 : 2).map((x) => "- " + x));
+  if (uses.length && rich) {
+    out.push("", "**" + T.uses[language] + ":**", ...uses.slice(0, 4).map((x) => "- " + x));
   }
   if (who) out.push("", "**" + T.who[language] + ":** " + who.replace("Built for: ", ""));
   // A matching FAQ answers the question directly
@@ -399,18 +405,12 @@ function describe(doc: Document, query: string, language: Language, rich: boolea
 }
 
 function fallbackAnswer(query: string, matches: Document[], language: Language) {
-  if (!matches.length) {
-    if (language === "hi") return "माफ़ कीजिए, इस सवाल की पक्की जानकारी मेरे पास नहीं है। आप किसी प्रोडक्ट का नाम बताइए - जैसे VyapaarX, QR Cashtoken, Payouts, HRMS या Gift Card API - या हमारी टीम से बात करें: sales@budgetree.in";
-    if (language === "hinglish") return "Sorry, is sawaal ki pakki jaankari mere paas nahi hai. Kisi product ka naam batayein - jaise VyapaarX, QR Cashtoken, Payouts, HRMS ya Gift Card API - ya hamari team se baat karein: sales@budgetree.in";
-    return "Sorry, I don't have verified information on that. Try asking about a product - like VyapaarX, QR Cashtoken, Payouts, HRMS or the Gift Card API - or talk to our team at sales@budgetree.in.";
-  }
+  if (!matches.length) return notSure(language);
   const compare = /compare|difference|versus|\bvs\b|antar|farak|अंतर|फर्क/i.test(query);
   const rich = /all|everything|sab|sare|poora|detail|complete|explain|feature|samjhao|पूरी|सब|विस्तार/i.test(query);
   const selected = compare ? matches.slice(0, 2) : matches.slice(0, 1);
   const blocks = selected.map((doc) => describe(doc, query, language, rich || compare));
-  const ending = language === "hi" ? "कुछ और पूछना हो तो बताइए, या [डेमो बुक करें](/demo)।" :
-    language === "hinglish" ? "Kuch aur poochna ho to batayein, ya [demo book karein](/demo)." :
-      "Anything else I can help with? You can also [book a demo](/demo).";
+  const ending = closer(language, selected[0].name);
   return blocks.join("\n\n") + "\n\n" + ending;
 }
 function safeLinks(matches: Document[]) {
@@ -432,7 +432,7 @@ function rateLimited(ip: string) {
     return false;
   }
   record.count += 1;
-  return record.count > 12;
+  return record.count > 20;
 }
 function isLanguage(value: unknown): value is Language {
   return value === "hi" || value === "en" || value === "hinglish";
@@ -456,6 +456,10 @@ export async function POST(req: NextRequest) {
     .map((m) => ({ role: m.role, text: m.text.slice(0, 700) })) : [];
   if (!query) return NextResponse.json({ error: "Please enter a question." }, { status: 400 });
 
+  // everyday chat ("hi", "kaisi ho", "thank you"...) is answered warmly first
+  const chat = smallTalk(query, language);
+  if (chat) return NextResponse.json({ answer: chat, links: [], mode: "chat" });
+
   const matches = findMatches(query, history);
   const links = safeLinks(matches);
 
@@ -472,7 +476,9 @@ export async function POST(req: NextRequest) {
       (m.role === "assistant" ? "Assistant: " : "Visitor: ") + m.text
     ).join("\n");
     const prompt = [
-      "You are Tara, the helpful and professional digital assistant for Budgetree.",
+      "You are Tara, Budgetree's AI assistant. Speak like a warm, friendly, confident young Indian woman chatting naturally - short sentences, everyday words, feminine Hindi verb forms (karti hoon, batati hoon), an occasional emoji at most.",
+      "Sound like a real conversation, not a brochure: answer directly, then add 2-4 useful points, then one short follow-up question.",
+      "For everyday chit-chat reply naturally and briefly. You are an AI - if asked whether you are human, say so honestly.",
       "Explain Budgetree products based only on the knowledge supplied below.",
       "Answer in " + (language === "hi" ? "natural Hindi" : language === "hinglish" ? "conversational Hinglish in Roman letters" : "English") + ".",
       "Answer the actual question with useful details, steps and comparisons. Be concise but complete.",
@@ -496,7 +502,7 @@ export async function POST(req: NextRequest) {
           headers: { "Content-Type": "application/json", "x-goog-api-key": geminiKey },
           body: JSON.stringify({
             contents: [{ role: "user", parts: [{ text: prompt }] }],
-            generationConfig: { temperature: 0.3, maxOutputTokens: 700 }
+            generationConfig: { temperature: 0.55, maxOutputTokens: 700 }
           }),
           signal: controller.signal
         });
@@ -570,4 +576,9 @@ export async function POST(req: NextRequest) {
     links,
     mode: "knowledge",
   });
+}
+
+/* used by local tests only */
+export function debugScores(query: string) {
+  return docs.map((doc) => ({ name: doc.name, s: Math.round(score(doc, query) * 10) / 10 })).sort((a, b) => b.s - a.s).slice(0, 5);
 }

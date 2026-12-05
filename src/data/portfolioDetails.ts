@@ -431,6 +431,7 @@ export const DETAILS: Record<string, OfferingDetails> = {
       { title: "Business stays", desc: "Book employee hotel stays from your travel desk.", tag: "Enterprise" },
     ],
     faqs: [
+      { q: "Do you offer hotels abroad, like Dubai?", a: "The Hotels API covers hotels and stays across India only. For international trips, the Flights API and Holiday Packages API include international options." },
       { q: "Does the Hotels API include photos and amenities?", a: "Yes. Each hotel comes with photos, amenities, ratings, room types, meal plans and policies, so you can build a complete booking page." },
       { q: "Can users pay with reward points?", a: "Users can pay with money, reward points or a mix of both - you choose what to enable." },
     ],
