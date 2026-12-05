@@ -1,5 +1,7 @@
 "use client";
 
+import BrandShowcase from "@/components/BrandShowcase";
+
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, Building2, Check, ChevronRight, Landmark, Layers, LineChart, ShieldCheck, Zap } from "lucide-react";
 
@@ -314,6 +316,14 @@ export function CategoryView({ slug }: { slug: string }) {
           </div>
         </div>
       </section>
+
+      {(c.slug === "gifting" || c.slug === "rewards") && (
+        <section className="border-y border-line/10 bg-raise/40 py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <BrandShowcase />
+          </div>
+        </section>
+      )}
 
       {(CATEGORY_FAQS[c.slug] ?? []).length > 0 && (
         <section className="py-16">
@@ -660,6 +670,14 @@ export function OfferingView({ category, slug }: { category: string; slug: strin
       )}
 
       {/* USE CASES */}
+      {["gift-card-api", "supergift", "reward-store", "rewardx", "corporate-gifting", "festive-gifting", "employee-rewards"].includes(o.slug) && (
+        <section className="border-y border-line/10 bg-raise/40 py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <BrandShowcase />
+          </div>
+        </section>
+      )}
+
       {d.useCases && d.useCases.length > 0 && (
         <section id="use-cases" className="bt-anchor py-20 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">

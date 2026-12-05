@@ -11,6 +11,16 @@ const SERVICE_SLUGS = "supergift|corporate-gifts|digital-qr|digital-marketing|so
 
 const nextConfig = {
   reactStrictMode: true,
+  // gift card brand logos (Budgetree's catalogue assets) are optimised and
+  // served from our own domain by the Next image optimiser
+  images: {
+    formats: ["image/avif", "image/webp"],
+    remotePatterns: [
+      { protocol: "https", hostname: "cdn2.gyftr.com", pathname: "/common/logo/**" },
+      { protocol: "https", hostname: "assets.myhubble.money", pathname: "/brand-assets/**" },
+      { protocol: "https", hostname: "upload.wikimedia.org", pathname: "/wikipedia/commons/**" },
+    ],
+  },
   async redirects() {
     return [
       // pricing page retired - send visitors to a tailored quote

@@ -7,8 +7,8 @@ import { CtaBand } from "@/components/PageBits";
 import { EASE, Reveal, cn } from "@/components/ui";
 import { FaqList, LeadForm, SectionHead, Stepper } from "@/components/portfolio/PageKit";
 import { ServiceVisual, SuperCards } from "@/components/ServiceVisuals";
+import BrandShowcase from "@/components/BrandShowcase";
 
-const CATALOGUE = ["Fashion & lifestyle", "Food & dining", "Entertainment", "Travel & hotels", "Electronics", "Health & wellness", "E-commerce", "Fuel & mobility", "Jewellery", "Groceries"];
 
 function Marquee({ items, dark }: { items: string[]; dark?: boolean }) {
   return (
@@ -115,7 +115,8 @@ export default function ServiceView({ slug }: { slug: string }) {
   const dark = s.slug === "supergift";
   const related = s.related;
   const others = SERVICES.filter((x) => x.slug !== s.slug);
-  const marquee = s.slug === "supergift" ? SUPERGIFT_BRANDS : s.slug === "gift-card-api" || s.slug === "corporate-gifts" ? CATALOGUE : null;
+  const marquee = s.slug === "supergift" ? SUPERGIFT_BRANDS : null;
+  const showcase = s.slug === "gift-card-api" || s.slug === "corporate-gifts";
 
   return (
     <main className="overflow-x-clip">
@@ -127,6 +128,14 @@ export default function ServiceView({ slug }: { slug: string }) {
             {dark ? "Accepted at India's most loved brands" : "Catalogue across every category"}
           </p>
           <Marquee items={marquee} dark={dark} />
+        </section>
+      )}
+
+      {showcase && (
+        <section className="border-y border-line/10 bg-raise/40 py-20 sm:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <BrandShowcase />
+          </div>
         </section>
       )}
 
