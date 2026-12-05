@@ -7,6 +7,7 @@
 
 const Y = "https://cdn2.gyftr.com/common/logo/";
 const W = "https://upload.wikimedia.org/wikipedia/commons/";
+const E = "https://upload.wikimedia.org/wikipedia/en/";
 const H = "https://assets.myhubble.money/brand-assets/sq-logo-images-wp/";
 
 export const BRAND_LOGOS: Record<string, string> = {
@@ -133,21 +134,70 @@ export const BRAND_LOGOS: Record<string, string> = {
   Himalaya: Y + "Himalaya%20Wellness_9s0nwlimg651e2h",
   Porter: Y + "Porter_19g616mpcffrww",
   "Smile Foundation": Y + "564.png",
+  "Amazon Fresh": W + "8/8a/Amazon_Fresh_logo_2020.svg",
+  "Bhima Jewellers": W + "6/6d/Bhima_Jewellers_logo.svg",
+  Bikanervala: W + "f/f8/Bikanervala_Logo.png",
+  BookMyShow: W + "7/75/Bookmyshow-logoid.png",
+  "Bottega Veneta": W + "5/5e/Logo_Bottega_Veneta.svg",
+  Coach: W + "b/bb/Coach_New_Logo.svg",
+  "Emporio Armani": W + "7/73/Emporio_Armani_logo.svg",
+  Goibibo: W + "3/32/Goibibo_Logo.svg",
+  "Hugo Boss": W + "5/5e/Hugo_Boss_logo_2021.svg",
+  "ITC Hotels": W + "6/6c/ITC_Hotels_logo.svg",
+  "Jimmy Choo": W + "d/d0/Jimmy_Choo_logo.svg",
+  "Kama Ayurveda": W + "8/85/Kama_Ayurveda_Logo.png",
+  "Lakme Salon": W + "e/e5/Lakm%C3%A9_logo.jpg",
+  "Le Creuset": W + "c/c5/Le_Creuset_Logo.png",
+  Lifestyle: W + "c/c2/Lifestyle_Stores_-_New.jpg",
+  "Lulu Hypermarket": W + "a/ab/Lulu_Hypermarket_logo.png",
+  Marriott: W + "4/44/Marriott_Logo.svg",
+  "Michael Kors": W + "1/17/Michael_Kors_Logo.svg",
+  Minecraft: W + "c/cb/Minecraft_Logo-en.svg",
+  Nintendo: W + "5/51/Nintendo_logo.svg",
+  "Pottery Barn": W + "d/d0/Pottery_Barn_logo.svg",
+  "Razer Gold": W + "5/52/Razer_wordmark.svg",
+  Roblox: W + "8/80/Roblox_Logo_Black.svg",
+  "Salvatore Ferragamo": W + "e/e7/Salvatore_Ferragamo_logo.png",
+  Superdry: W + "6/6a/Superdry_Logo_2020.svg",
+  "Tommy Hilfiger": W + "9/9d/Tommy_Hilfiger_logo.svg",
+  "Tory Burch": W + "5/51/Tory_Burch_logo.svg",
+  "United Colors of Benetton": W + "9/98/United_Colors_of_Benetton_-_logo_%28Italy%2C_2011%29.svg",
+  Versace: W + "0/0f/Versace_Wordmark_%28B%29.png",
+  "Villeroy & Boch": W + "7/7d/Villeroy_%26_Boch_logo.svg",
+  Wakefit: W + "3/35/New_Wakefit_Logo_2023.jpg",
+  "West Elm": W + "0/06/West_Elm_logo.svg",
+  redBus: W + "a/a1/RedBus_Logo_%282015-present%29.svg",
+  boAt: W + "2/24/Boat-logo.png",
+  Bally: W + "8/86/Bally_Logo.svg",
+  "Shell": E + "e/e8/Shell_logo.svg",
+  "Cafe Coffee Day": E + "4/48/Caf%C3%A9_Coffee_Day.svg",
+  "Mokobara": E + "4/4f/Mokobara_Brand_logo.png",
+  "Spencer's": E + "7/78/Spencer%27s_Retail.svg",
+  "Taco Bell": E + "b/b7/Taco_Bell_2023.svg",
+  "Urban Ladder": E + "a/a3/Urban_Ladder.svg",
 };
 
 export const GIFT_BRAND_GROUPS: Array<{ key: string; label: string; brands: string[] }> = [
-  { key: "shopping", label: "Shopping", brands: ["Amazon", "Flipkart", "Myntra", "Ajio", "Tata CLiQ", "Nykaa", "FirstCry", "Shoppers Stop", "Westside", "Pantaloons", "Reliance Trends", "Max", "Marks & Spencer", "Home Centre", "IKEA", "Pepperfry", "Hamleys", "Decathlon"] },
-  { key: "fashion", label: "Fashion & footwear", brands: ["Levi's", "Puma", "Adidas", "Skechers", "Bata", "Woodland", "Allen Solly", "Louis Philippe", "Van Heusen", "Peter England", "Raymond", "Manyavar", "Biba", "Aurelia", "US Polo", "Jockey", "Mango", "Charles & Keith", "Aldo", "Hush Puppies"] },
-  { key: "accessories", label: "Watches, eyewear & bags", brands: ["Titan", "Fastrack", "Ray-Ban", "Lenskart", "Samsonite", "American Tourister", "Wildcraft", "Hidesign"] },
-  { key: "luxury", label: "Luxury & premium", brands: ["Kate Spade", "Valentino", "Tumi", "Victoria's Secret", "Taj", "The Leela"] },
-  { key: "jewellery", label: "Jewellery & gold", brands: ["Tanishq", "Mia by Tanishq", "Kalyan Jewellers", "Malabar Gold & Diamonds", "GIVA", "PC Jeweller", "Reliance Jewels", "Candere"] },
-  { key: "food", label: "Food & dining", brands: ["Zomato", "Domino's", "Pizza Hut", "KFC", "Subway", "Starbucks", "Costa Coffee", "Tim Hortons", "Baskin Robbins", "Barbeque Nation", "Absolute Barbecues", "Mainland China", "Behrouz Biryani", "Faasos", "Wow! Momo", "Wendy's", "TGI Fridays", "Oh! Calcutta"] },
-  { key: "grocery", label: "Grocery", brands: ["BigBasket", "Blinkit", "Zepto", "Swiggy Instamart", "JioMart", "Smart Bazaar"] },
-  { key: "travel", label: "Travel & stays", brands: ["MakeMyTrip", "Cleartrip", "Yatra", "EaseMyTrip", "ixigo", "Air India", "Uber", "Zoomcar", "SOTC", "Klook", "Lohono Stays", "FabHotels"] },
-  { key: "entertainment", label: "Entertainment & gaming", brands: ["PVR INOX", "Cinepolis", "JioHotstar", "Sony LIV", "ZEE5", "Gaana", "Lionsgate Play", "Hoichoi", "Steam", "Valorant", "EA Sports FC"] },
-  { key: "electronics", label: "Electronics & home", brands: ["Croma", "Vijay Sales", "Philips", "Prestige", "Pigeon"] },
-  { key: "wellness", label: "Beauty & wellness", brands: ["The Body Shop", "Bath & Body Works", "Inglot", "Health & Glow", "HealthKart", "Cult", "Apollo Pharmacy", "Netmeds", "Himalaya"] },
-  { key: "more", label: "Mobility & giving", brands: ["Porter", "Smile Foundation"] },
+  { key: "shopping", label: "Shopping", brands: ["Amazon", "Flipkart", "Myntra", "Ajio", "Tata CLiQ", "Nykaa", "FirstCry", "Lifestyle", "Shoppers Stop", "Westside", "Pantaloons", "Reliance Trends", "Max", "Marks & Spencer", "Home Centre", "IKEA", "Pepperfry", "Urban Ladder", "Wakefit", "Hamleys", "Decathlon"] },
+  { key: "fashion", label: "Fashion & footwear", brands: ["Levi's", "Puma", "Adidas", "Tommy Hilfiger", "United Colors of Benetton", "Superdry", "Skechers", "Bata", "Woodland", "Allen Solly", "Louis Philippe", "Van Heusen", "Peter England", "Raymond", "Manyavar", "Biba", "Aurelia", "US Polo", "Jockey", "Mango", "Charles & Keith", "Aldo", "Hush Puppies"] },
+  { key: "luxury", label: "Luxury", brands: ["Michael Kors", "Coach", "Hugo Boss", "Jimmy Choo", "Kate Spade", "Tory Burch", "Versace", "Emporio Armani", "Bally", "Salvatore Ferragamo", "Bottega Veneta", "Valentino", "Tumi", "Victoria's Secret"] },
+  { key: "accessories", label: "Watches, eyewear & bags", brands: ["Titan", "Fastrack", "Ray-Ban", "Lenskart", "Samsonite", "American Tourister", "Mokobara", "Wildcraft", "Hidesign"] },
+  { key: "jewellery", label: "Jewellery & gold", brands: ["Tanishq", "Mia by Tanishq", "Kalyan Jewellers", "Malabar Gold & Diamonds", "GIVA", "PC Jeweller", "Reliance Jewels", "Bhima Jewellers", "Candere"] },
+  { key: "food", label: "Food & dining", brands: ["Zomato", "Domino's", "Pizza Hut", "KFC", "Subway", "Taco Bell", "Starbucks", "Cafe Coffee Day", "Costa Coffee", "Tim Hortons", "Baskin Robbins", "Barbeque Nation", "Absolute Barbecues", "Mainland China", "Behrouz Biryani", "Faasos", "Wow! Momo", "Bikanervala", "Wendy's", "TGI Fridays", "Oh! Calcutta"] },
+  { key: "grocery", label: "Grocery", brands: ["BigBasket", "Blinkit", "Zepto", "Swiggy Instamart", "Amazon Fresh", "JioMart", "Smart Bazaar", "Spencer's", "Lulu Hypermarket"] },
+  { key: "travel", label: "Travel & stays", brands: ["MakeMyTrip", "Cleartrip", "Goibibo", "Yatra", "EaseMyTrip", "ixigo", "redBus", "Air India", "Uber", "Zoomcar", "Taj", "ITC Hotels", "Marriott", "The Leela", "SOTC", "Klook", "Lohono Stays", "FabHotels"] },
+  { key: "entertainment", label: "Entertainment & gaming", brands: ["BookMyShow", "PVR INOX", "Cinepolis", "JioHotstar", "Sony LIV", "ZEE5", "Gaana", "Lionsgate Play", "Hoichoi", "Steam", "Nintendo", "Roblox", "Minecraft", "Valorant", "Razer Gold", "EA Sports FC"] },
+  { key: "electronics", label: "Electronics & home", brands: ["Croma", "Vijay Sales", "boAt", "Philips", "Prestige", "Pigeon", "Le Creuset", "Villeroy & Boch", "West Elm", "Pottery Barn"] },
+  { key: "wellness", label: "Beauty & wellness", brands: ["The Body Shop", "Bath & Body Works", "Lakme Salon", "Kama Ayurveda", "Inglot", "Health & Glow", "HealthKart", "Cult", "Apollo Pharmacy", "Netmeds", "Himalaya"] },
+  { key: "more", label: "Fuel, mobility & giving", brands: ["Shell", "Porter", "Smile Foundation"] },
+];
+
+/* the names most people recognise first - used for the animated logo rows */
+export const POPULAR_BRANDS = [
+  "Amazon", "Flipkart", "Myntra", "Zomato", "Swiggy Instamart", "BigBasket", "Blinkit", "Tanishq", "Titan", "MakeMyTrip",
+  "Uber", "PVR INOX", "BookMyShow", "Starbucks", "Domino's", "KFC", "Pizza Hut", "Nykaa", "Ajio", "Croma",
+  "Levi's", "Adidas", "Puma", "Decathlon", "IKEA", "Lenskart", "Marks & Spencer", "Lifestyle", "Taj", "Marriott",
+  "Cleartrip", "Kalyan Jewellers", "Malabar Gold & Diamonds", "Tommy Hilfiger", "Michael Kors", "Hugo Boss", "JioHotstar", "Shoppers Stop",
 ];
 
 export const GIFT_BRAND_COUNT = GIFT_BRAND_GROUPS.reduce((n, g) => n + g.brands.length, 0);
