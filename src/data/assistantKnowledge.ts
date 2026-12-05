@@ -19,7 +19,9 @@ export const LIVE_KNOWLEDGE: KnowledgeItem[] = [
     summary: "Budgetree is a B2B and B2C rewards, loyalty and payouts platform that helps companies engage employees, customers and channel partners.",
     details: [
       "It unifies digital rewards, loyalty campaigns, UPI cash rewards, payouts, bill payments and gift-card solutions.",
-      "Teams can configure campaigns, onboard audiences and track rewards, redemptions, engagement and ROI in dashboards.",
+      "Teams can configure campaigns, onboard audiences and track rewards, redemptions and spend in dashboards.",
+      "Journey: started with gift cards in 2019, moved into rewards, loyalty and payments in 2024, and had the full product suite by 2026. SiriPay is Budgetree's brand used across its portals, cards and apps.",
+      "Recognition: Outlook Business Spotlight (Indo Global Awards), Indo Global Business Excellence Awards 2024, CHRO Employers of the Future 2024, ET Now Tech Awards 2025; ISO/IEC 27001:2022, FACE member, DPIIT recognised.",
       "Onboarding is guided by the Budgetree team; timelines depend on the products and integrations in scope.",
       "It serves enterprise use cases across BFSI, retail, e-commerce, automotive, healthcare, travel, education and other sectors."
     ],
@@ -38,7 +40,7 @@ export const LIVE_KNOWLEDGE: KnowledgeItem[] = [
       "Typical onboarding steps: complete KYC, load the wallet and send rewards manually or through automation."
     ],
     keywords: ["employee", "recognition", "reward", "gift", "codes", "links", "points", "marketplace", "redeem", "incentive"],
-    source: "https://budgetree.in/product-reward", page: "/products/rewardx"
+    source: "https://budgetree.in/product-reward", page: "/platform/rewards/rewardx"
   },
   {
     id: "loyaltyx", name: "LoyaltyX", aliases: ["loyaltyx", "loyalty x", "लॉयल्टी", "loyalty", "dealer loyalty"],
@@ -52,7 +54,7 @@ export const LIVE_KNOWLEDGE: KnowledgeItem[] = [
       "Supported benefit categories described on the live website include dining, travel, sports, health, lifestyle and digital perks."
     ],
     keywords: ["points", "tier", "dealer", "distributor", "retailer", "retention", "channel", "reward", "loyalty program", "earn burn"],
-    source: "https://budgetree.in/product-loyaltyx", page: "/products/loyaltyx"
+    source: "https://budgetree.in/product-loyaltyx", page: "/platform/loyalty/loyaltyx"
   },
   {
     id: "upi", name: "UPI Rewards", aliases: ["upi", "cash token", "cashback", "यूपीआई", "कैशबैक", "upi cash"],
@@ -64,7 +66,7 @@ export const LIVE_KNOWLEDGE: KnowledgeItem[] = [
       "Use cases include retailer incentives, referral campaigns, marketing activations and customer cashback."
     ],
     keywords: ["qr", "cash token", "payment", "upi payout", "instant", "bank", "upi transfer", "reward"],
-    source: "https://budgetree.in/product-upireward", page: "/products/upi-rewards"
+    source: "https://budgetree.in/product-upireward", page: "/platform/rewards/upi-rewards"
   },
   {
     id: "payouts", name: "Payouts", aliases: ["payout", "payouts", "पेआउट", "payment", "transfer", "bulk"],
@@ -78,7 +80,7 @@ export const LIVE_KNOWLEDGE: KnowledgeItem[] = [
       "Payouts connect to RewardX and LoyaltyX for end-to-end reward delivery."
     ],
     keywords: ["salary", "vendor", "bank", "neft", "imps", "reconcile", "bulk transfer", "settlement", "upi", "disbursement"],
-    source: "https://budgetree.in/product-payout", page: "/products/payouts"
+    source: "https://budgetree.in/product-payout", page: "/platform/payments/payouts"
   },
   {
     id: "bills", name: "Bill Payments", aliases: ["bill payments", "billpayment", "bills", "bbps", "बिल"],
@@ -90,15 +92,15 @@ export const LIVE_KNOWLEDGE: KnowledgeItem[] = [
       "Bharat Connect bill-payment workflows are also listed in Budgetree's payouts section."
     ],
     keywords: ["utility", "mobile", "recharge", "electricity", "broadband", "bharat connect", "bill pay"],
-    source: "https://budgetree.in/", page: "/products/bill-payments"
+    source: "https://budgetree.in/", page: "/platform/payments/bill-payments"
   },
   {
     id: "security", name: "Security & Compliance", aliases: ["security", "compliance", "privacy", "secure", "सिक्योरिटी"],
-    summary: "Budgetree's live website describes enterprise security controls for reward and payout operations.",
+    summary: "Budgetree is ISO/IEC 27001:2022 certified, a member of FACE (the RBI-recognised fintech SRO) and DPIIT recognised.",
     details: [
-      "Published controls include encryption, granular roles and audit-ready logs.",
-      "The site describes secure APIs, data minimization and compliance-ready payouts.",
-      "Do not treat marketing labels as evidence of a particular ISO, SOC or PCI certification; request the current certificate or audit documents from Budgetree."
+      "Payouts run on connected banking from the client's own bank account through partner banks.",
+      "Controls include signed API requests with key rotation, maker-checker approvals, per-client limits with auto-hold, beneficiary whitelisting, auto-reconciliation and a full audit trail.",
+      "The ISO certificate and other recognitions are shown on the About page (/about#trust)."
     ],
     keywords: ["iso", "gdpr", "pci", "certificate", "data", "audit", "encryption", "regulation", "secure"],
     source: "https://budgetree.in/", page: "/about"
@@ -109,7 +111,7 @@ export const LIVE_KNOWLEDGE: KnowledgeItem[] = [
     details: [
       "Step 1: select the rewards, loyalty or payout use case and complete required onboarding/KYC.",
       "Step 2: configure reward type, audience, budgets and integrations.",
-      "Step 3: launch the program and monitor rewards, redemptions and ROI.",
+      "Step 3: launch the program and monitor rewards, redemptions and spend.",
       "Onboarding is guided by the Budgetree team; launch timelines depend on scope.",
       "Use the Book Demo page for a walkthrough and discuss commercial terms with sales."
     ],
@@ -120,7 +122,7 @@ export const LIVE_KNOWLEDGE: KnowledgeItem[] = [
     id: "contact", name: "Contact Budgetree", aliases: ["contact", "support", "sales", "help", "email", "phone", "number", "संपर्क"],
     summary: "For Budgetree sales enquiries email sales@budgetree.in. For support email support@budgetree.in.",
     details: [
-      "The public website lists +91 9193911100 as a contact number.",
+      "Phone: +91 91939 11100. Head office: Greater Noida, Uttar Pradesh, India.",
       "Product demos and integration discussions can be requested via the Budgetree contact and demo pages."
     ],
     keywords: ["email", "phone", "call", "talk", "help", "support", "sales", "whatsapp", "address"],

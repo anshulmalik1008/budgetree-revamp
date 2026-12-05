@@ -6,6 +6,9 @@ import { POSTS } from "@/data/blog";
 import { LEGAL } from "@/data/legal";
 import { CATEGORIES } from "@/data/portfolio";
 import { CATEGORY_FAQS, PROGRAM_TYPES, getDetails } from "@/data/portfolioDetails";
+import { INDUSTRIES_FULL } from "@/data/industries";
+import { GIFT_BRAND_GROUPS } from "@/data/giftBrands";
+import BLOG_BODY from "@/data/blogBody.json";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -74,6 +77,29 @@ const EXTRA_ALIASES: Record<string, string[]> = {
   "vehicle-rewards": ["bikes", "cars", "bumper prize", "contest prize"],
 };
 
+type BodyBlock = { t: string; text?: string; items?: string[] };
+const BODY = BLOG_BODY as unknown as Record<string, { blocks: BodyBlock[] }>;
+/* full article text (trimmed) so Tara can answer from the actual post */
+function blogDetails(slug: string, fallback: string[]) {
+  const blocks = BODY[slug]?.blocks;
+  if (!blocks?.length) return fallback;
+  const out: string[] = [];
+  let size = 0;
+  for (const b of blocks) {
+    const t = b.text ?? (b.items ? b.items.join("; ") : "");
+    if (!t) continue;
+    out.push(t);
+    size += t.length;
+    if (size > 2400) break;
+  }
+  return out;
+}
+
+const suiteHref = (slug: string) => {
+  const c = CATEGORIES.find((x) => x.offerings.some((o) => o.slug === slug));
+  return c ? `/platform/${c.slug}/${slug}` : "/platform";
+};
+
 const portfolioDocs: Document[] = CATEGORIES.flatMap((c) => {
   const catDoc: Document = {
     name: c.name,
@@ -131,8 +157,8 @@ const docs: Document[] = [
       ...p.steps.map((s) => s.title + ": " + s.text), ...p.benefits,
       ...p.faqs.map((f) => f.q + " " + f.a)],
     keywords: [p.category, p.short, p.slug],
-    href: "/products/suite/" + p.slug,
-    source: "/products/suite/" + p.slug,
+    href: suiteHref(p.slug),
+    source: suiteHref(p.slug),
   })),
   ...SERVICES.map((s) => ({
     name: s.name, aliases: [s.slug.replace(/-/g, " ")],
@@ -148,7 +174,7 @@ const docs: Document[] = [
   ...POSTS.map((p) => ({
     name: p.title, aliases: [p.slug.replace(/-/g, " ")],
     description: p.excerpt,
-    details: p.content.map((section) => (section.h || "") + " " + section.p),
+    details: blogDetails(p.slug, p.content.map((section) => (section.h || "") + " " + section.p)),
     keywords: [p.category, "blog"], href: "/blog/" + p.slug,
     source: "/blog/" + p.slug,
     weight: 0.55,
@@ -177,20 +203,6 @@ const additionalDocs: Document[] = [
     source: "https://budgetree.in/", href: "/"
   },
   {
-    name: "Developer Integration",
-    aliases: ["developers", "api docs", "api", "sdk", "documentation", "integration", "integrate", "api reference"],
-    description: "Budgetree offers developer documentation, integration guidance and API reference pages for technical teams.",
-    details: [
-      "Read the Docs page for the developer overview.",
-      "Use Integration for connection and implementation guidance.",
-      "Use API Reference to review technical documentation.",
-      "Exact endpoints, credentials, authentication and production access must be verified through the official developer documentation.",
-      "Do not paste secret keys, OTPs, tokens or customer details into this chat."
-    ],
-    keywords: ["api", "sdk", "code", "docs", "authentication", "webhook", "developer", "integration", "reference"],
-    source: "/developers/docs", href: "/developers/docs"
-  },
-  {
     name: "Pricing and Commercial Enquiries",
     aliases: ["pricing", "charges", "cost", "fees", "price", "kitna", "rate", "commercial", "quotation"],
     description: "Commercial pricing depends on the product, volume, integration scope and business requirements.",
@@ -203,19 +215,54 @@ const additionalDocs: Document[] = [
     source: "/demo", href: "/demo"
   },
   {
-    name: "Industries and Business Use Cases",
-    aliases: ["industry", "industries", "use case", "who uses", "which businesses", "sector"],
-    description: "Budgetree positions reward, incentive and loyalty workflows for BFSI, retail, e-commerce, FMCG, automotive, travel, healthcare and other industries.",
+    name: "About Budgetree - story, awards and certifications",
+    aliases: ["about", "awards", "award", "recognition", "certification", "certified", "iso", "face", "dpiit", "story", "history", "founded", "kab shuru", "achievements", "puraskar"],
+    description: "Budgetree Technology Pvt. Ltd. (Greater Noida) started with gift cards in 2019, moved into rewards, loyalty and payments in 2024, and had its full platform by 2026. It serves 250+ enterprises, has delivered 10M+ rewards and offers 500+ gift card brands.",
     details: [
-      "BFSI and fintech: incentive distribution, digital engagement and compliance-aware payout operations.",
-      "Retail and e-commerce: customer cashback, loyalty, referral rewards and gift cards.",
-      "FMCG, building materials and automotive: dealer and distributor engagement, targets, sales incentives and QR-based rewards.",
-      "Travel, hospitality and lifestyle: digital gifting, experiences and loyalty.",
-      "Healthcare, pharmaceuticals, education and SaaS: employee, partner or customer engagement."
+      "Awards: Outlook Business Spotlight (Indo Global Awards - Excellence in Employee & Customer Engagement Solutions), Indo Global Business Excellence Awards 2024, CHRO Employers of the Future 2024, ET Now Tech Awards 2025.",
+      "Certifications: ISO/IEC 27001:2022 certified, member of FACE (the RBI-recognised fintech self-regulatory organisation), DPIIT recognised.",
+      "SiriPay is Budgetree's brand used across its portals, cards and apps.",
+      "Contact: sales@budgetree.in, support@budgetree.in, +91 91939 11100.",
     ],
-    keywords: ["retail", "fintech", "bank", "fmcg", "automotive", "business", "b2b", "consumer", "sector"],
-    source: "https://budgetree.in/solutions", href: "/solutions"
-  }
+    keywords: ["award", "awards", "recognition", "iso", "certificate", "story", "about", "company", "history"],
+    source: "/about", href: "/about",
+  },
+  {
+    name: "Gift card brands",
+    aliases: ["brands", "gift card brands", "which brands", "brand list", "catalogue", "catalog", "kaun se brand", "amazon", "flipkart", "myntra", "zomato"],
+    description: "Budgetree's catalogue has 500+ gift card brands across shopping, fashion, luxury, jewellery, food, grocery, travel, entertainment, electronics and wellness.",
+    details: [
+      ...GIFT_BRAND_GROUPS.map((g) => g.label + ": " + g.brands.join(", ") + "."),
+      "These are examples - the full catalogue has 500+ brands. Ask the sales team for the complete list.",
+    ],
+    keywords: ["brand", "brands", "gift", "card", "catalogue", "voucher", "list"],
+    source: "/gift-card-api", href: "/gift-card-api",
+  },
+  {
+    name: "Developers and APIs",
+    aliases: ["developers", "api docs", "api", "sdk", "documentation", "integration", "integrate", "api reference", "sandbox", "webhook"],
+    description: "Budgetree integrates through REST APIs with webhooks, an embeddable reward store SDK, or a white-label portal and app.",
+    details: [
+      "APIs: Gift Card API, Travel APIs (flights, bus, train, hotels in India, holiday packages, experiences), Bill Payment & Recharge (BBPS) API, Digital Gold & Silver API, Merchandise API, Verification APIs (Aadhaar, PAN, GST, bank account, employee) and Payout API (UPI, IMPS, NEFT).",
+      "Go-live path: discover and scope, sandbox access with documentation, build and test, security review and go live.",
+      "The full endpoint reference is shared with sandbox access. Pages: /developers/docs, /developers/api-reference, /developers/integration.",
+      "Never paste secret keys, OTPs, tokens or customer details into this chat.",
+    ],
+    keywords: ["api", "sdk", "code", "docs", "authentication", "webhook", "developer", "integration", "reference", "sandbox"],
+    source: "/developers/docs", href: "/developers/docs",
+  },
+  ...INDUSTRIES_FULL.map((ind) => ({
+    name: ind.name + " solutions",
+    aliases: [ind.name.toLowerCase(), ind.slug.replace(/-/g, " "), ...(ind.legacy ? [ind.legacy] : [])],
+    description: ind.headline + " " + ind.intro,
+    details: [
+      "Audiences: " + ind.audiences.join(", ") + ".",
+      ...ind.challenges.map((c) => "Challenge - " + c.title + ": " + c.desc),
+      ...ind.plays.map((p) => p.title + ": " + p.desc),
+    ],
+    keywords: ["industry", "sector", "use case", ind.group.toLowerCase(), ind.slug],
+    source: "/solutions/" + ind.slug, href: "/solutions/" + ind.slug,
+  })),
 ];
 docs.push(...additionalDocs);
 
