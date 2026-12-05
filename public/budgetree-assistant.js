@@ -348,9 +348,9 @@ textarea.in::placeholder{color:var(--muted)}
     this.ctrl = null; this.gen = 0;
   }
   Speaker.prototype.unlock = function () {
-    if (this.unlocked) return; this.unlocked = true;
+    if (this.unlocked) { try { if (window.speechSynthesis) window.speechSynthesis.resume(); } catch (e) {} return; } this.unlocked = true;
     try { this.audio.src = silentWav(); var p = this.audio.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
-    try { if (window.speechSynthesis) window.speechSynthesis.getVoices(); } catch (e) {}
+    try { if (window.speechSynthesis) { window.speechSynthesis.getVoices(); window.speechSynthesis.resume(); } } catch (e) {}
   };
   Speaker.prototype.level = function () {
     if (!this.playing) return 0;
@@ -426,19 +426,28 @@ textarea.in::placeholder{color:var(--muted)}
     var male = /\bmale\b|prabhat|hemant|madhur|ravi|david|mark|guy|daniel|rishi|alex|fred/i;
     var pool = vs.filter(function (v) { return hindi ? /^hi/i.test(v.lang) : /^en-IN/i.test(v.lang); });
     if (!pool.length) pool = vs.filter(function (v) { return hindi ? /^hi/i.test(v.lang) : /^en/i.test(v.lang); });
-    return pool.filter(function (v) { return fem.test(v.name) && !male.test(v.name); })[0] || null;
+    return pool.filter(function (v) { return fem.test(v.name) && !male.test(v.name); })[0] || pool.find(function(v) { return v.default; }) || pool[0] || null;
   };
   Speaker.prototype._browserSay = function (item) {
     var self = this, ss = window.speechSynthesis;
     if (!ss || item.gen !== this.gen) return this._next();
-    var u = new SpeechSynthesisUtterance(item.text), v = this._pickVoice(item.text);
-    if (!v) { this.browserSpeaking = false; return this._next(); } u.voice = v; u.lang = v.lang;
-    u.rate = 1.04; u.pitch = 1.08;
-    var done = false, fin = function () { if (done) return; done = true; clearTimeout(guard); self.browserSpeaking = false; if (item.gen === self.gen) self._next(); };
-    var guard = setTimeout(fin, 1500 + item.text.length * 110); // some browsers never fire onend
-    u.onend = fin; u.onerror = fin;
-    this.browserSpeaking = true; this.onState("speaking");
-    try { ss.speak(u); } catch (e) { fin(); }
+    var started = false, timer;
+    function say() {
+      if (started) return; started = true;
+      clearTimeout(timer); if (ss.removeEventListener) ss.removeEventListener("voiceschanged", say);
+      if (item.gen !== self.gen) return;
+      var u = new SpeechSynthesisUtterance(item.text), v = self._pickVoice(item.text);
+      if (v) { u.voice = v; u.lang = v.lang; }
+      else u.lang = /[\u0900-\u097F]/.test(item.text) ? "hi-IN" : "en-IN";
+      u.rate = 1.04; u.pitch = 1.08;
+      var done = false, fin = function () { if (done) return; done = true; clearTimeout(guard); self.browserSpeaking = false; self.utterance = null; if (item.gen === self.gen) self._next(); };
+      var guard = setTimeout(fin, 3000 + item.text.length * 130);
+      u.onend = fin; u.onerror = fin;
+      self.utterance = u; self.browserSpeaking = true; self.onState("speaking");
+      try { ss.resume(); ss.speak(u); } catch (e) { fin(); }
+    }
+    if (ss.getVoices().length) say();
+    else { if (ss.addEventListener) ss.addEventListener("voiceschanged", say); timer = setTimeout(say, 700); }
   };
   Speaker.prototype.stop = function () {
     this.gen++;
