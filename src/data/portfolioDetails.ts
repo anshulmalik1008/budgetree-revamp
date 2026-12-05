@@ -255,7 +255,7 @@ export const DETAILS: Record<string, OfferingDetails> = {
     stats: [
       { value: "500+", label: "Gift card brands" },
       { value: "SDK + API", label: "Plug into any app" },
-      { value: "₹0", label: "Setup cost" },
+      { value: "White-label", label: "Your brand, your domain" },
     ],
     capabilities: ["Gift cards", "Merchandise", "Flights", "Hotels", "Gold & silver", "Bill payments", "Recharge", "Experiences", "Two- & four-wheelers"],
     useCases: [
@@ -281,8 +281,8 @@ export const DETAILS: Record<string, OfferingDetails> = {
   },
   "qr-cashtoken": {
     stats: [
-      { value: "<5s", label: "Reward delivery" },
-      { value: "99.9%", label: "Success rate" },
+      { value: "Instant", label: "Cashback on scan" },
+      { value: "1-time", label: "Unique QR codes" },
       { value: "RBI", label: "Compliant flows" },
     ],
     capabilities: ["QR per product or amount", "Bulk transfers", "Campaign dashboard", "Webhooks", "TDS handling", "Audit trails"],
@@ -361,8 +361,8 @@ export const DETAILS: Record<string, OfferingDetails> = {
   "gift-card-api": {
     stats: [
       { value: "500+", label: "Gift card brands" },
-      { value: "<2s", label: "Average issuance" },
-      { value: "24/7", label: "Developer support" },
+      { value: "Real-time", label: "Issuance & delivery" },
+      { value: "Sandbox", label: "Test before you go live" },
     ],
     capabilities: ["Catalogue & brand discovery", "Single & bulk orders", "Order tracking", "Balance & redemption status", "Sandbox", "Reconciliation reports", "White-label ready"],
     useCases: [

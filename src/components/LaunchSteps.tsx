@@ -8,22 +8,22 @@ const STEPS = [
   {
     icon: Blocks,
     num: "01",
-    title: "Plug in your tools",
-    desc: "Connect HRMS, CRM or sheets in clicks. Contacts, teams and budgets sync themselves.",
-    meta: "Avg. setup · 3h 42m",
+    title: "Plan with our team",
+    desc: "Tell us who you want to reward or pay. We set up the programme, catalogue and integrations with you.",
+    meta: "Guided onboarding",
   },
   {
     icon: Rocket,
     num: "02",
-    title: "Launch a campaign",
-    desc: "Pick a template, set rules, hit send. Rewards fly out over SMS, email & WhatsApp.",
-    meta: "First reward · under 24h",
+    title: "Launch your programme",
+    desc: "Set the rules and budget, then send. Rewards and payouts go out by SMS, email, WhatsApp or straight to UPI.",
+    meta: "Portal, app, SDK or API",
   },
   {
     icon: TrendingUp,
     num: "03",
-    title: "Watch ROI compound",
-    desc: "Delivery, redemption and retention stream into one dashboard your CFO will love.",
+    title: "Track every rupee",
+    desc: "Delivery, redemption and spend stream into one dashboard, with reconciliation and a full audit trail.",
     meta: "Reporting · real-time",
   },
 ];
@@ -37,16 +37,16 @@ export default function LaunchSteps() {
         <div className="mt-5 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <Reveal delay={0.05}>
             <h2 className="max-w-xl font-display text-4xl font-bold leading-[1.02] tracking-tight text-fg sm:text-5xl lg:text-6xl">
-              Live before{" "}
+              Three steps to{" "}
               <span className="bt-grad-text">
-                lunch tomorrow.
+                your first reward.
               </span>
             </h2>
           </Reveal>
           <Reveal delay={0.12}>
             <p className="max-w-md text-base leading-relaxed text-fg/60 sm:text-lg">
-              Three steps stand between you and your first delivered reward.
-              No IT tickets, no six-week onboarding.
+              Our team works with yours from the first call to the first reward
+              delivered - and stays with you after launch.
             </p>
           </Reveal>
         </div>

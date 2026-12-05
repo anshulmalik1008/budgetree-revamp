@@ -7,28 +7,28 @@ import { EASE, Reveal, SectionTag, cn } from "./ui";
 
 const FAQS = [
   {
-    q: "How fast can we actually launch?",
-    a: "Most teams go live in under 24 hours. Pick a pre-built template, connect your HRMS or CRM, load funds - and your first campaign is out the same day. Enterprise onboarding with SSO and custom workflows takes 3-5 days.",
+    q: "What does Budgetree do?",
+    a: "Budgetree is one platform for loyalty, rewards, gifting, payouts, APIs and business software. Businesses across India use it to reward employees, channel partners and customers - and to build their own fintech and business apps.",
   },
   {
     q: "Do reward recipients need to install an app?",
-    a: "No. UPI cash tokens arrive as a secure link over SMS, email or WhatsApp. Recipients tap, verify and receive money straight in their bank account. Gift cards work the same way - zero downloads, zero sign-ups.",
+    a: "No. UPI rewards and QR cashback arrive as a link or a scan - recipients verify and get the money straight in their bank account. Gift cards are delivered by email or SMS.",
   },
   {
-    q: "Is Budgetree compliant for Indian enterprises?",
-    a: "Yes. We handle TDS deduction, GST invoicing, PAN verification and audit trails out of the box. Payouts run over RBI-compliant rails with bank-level encryption, and you get 99.99% uptime SLAs.",
+    q: "Is Budgetree secure and compliant?",
+    a: "Budgetree is ISO/IEC 27001:2022 certified and a member of FACE, the RBI-recognised fintech self-regulatory organisation. Payouts run on connected banking from your own bank account, with maker-checker approvals and a full audit trail.",
   },
   {
     q: "Can we white-label the experience?",
-    a: "Completely. Your logo, brand colors, custom domains and email templates - recipients only ever see your brand. The Redemption Portal even plugs into your app through a native SDK.",
+    a: "Yes. Run it as a branded web portal, a mobile app, an embedded SDK inside your app, or through APIs with webhooks - your brand, your domain.",
   },
   {
-    q: "What does pricing look like?",
-    a: "Simple platform fee plus a small per-transaction charge that drops with volume. No setup fees, no lock-in on starter plans. Most customers recover the cost within their first campaign through automation savings alone.",
+    q: "How is pricing decided?",
+    a: "Pricing depends on the products you use, your volumes and the scope of the programme. Share your requirement and we will send a proposal.",
   },
   {
-    q: "Which tools does it integrate with?",
-    a: "30+ native integrations including HubSpot, Salesforce, Zoho, Workday, BambooHR, Typeform and Google Sheets - plus a full REST API, webhooks and Zapier/Make connectors for anything custom.",
+    q: "How does Budgetree integrate with our systems?",
+    a: "Through REST APIs with webhooks, an embeddable SDK or a white-label portal. Integrations for payments, payouts, bill payments, travel, gift cards and verification are ready-built, which shortens the rollout.",
   },
 ];
 
@@ -51,7 +51,7 @@ export default function Faq() {
           <Reveal delay={0.12}>
             <p className="mt-5 max-w-sm leading-relaxed text-fg/60">
               Everything teams usually ask before switching. Still curious?
-              Talk to a human - we reply within hours, not days.
+              Talk to our team - we reply within one business day.
             </p>
           </Reveal>
           <Reveal delay={0.16}>

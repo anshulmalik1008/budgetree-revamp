@@ -15,23 +15,23 @@ import { EASE, Magnetic, Reveal, SectionTag } from "./ui";
 const CARDS = [
   {
     icon: Zap,
-    title: "Go live in under 24 hours",
-    desc: "API-first setup, guided onboarding and pre-built reward templates - no months-long IT projects.",
+    title: "One platform, every reward",
+    desc: "Loyalty, rewards, gifting, payouts, APIs and business software from one partner - no stitching vendors together.",
   },
   {
     icon: Gift,
-    title: "10M+ rewards, one catalog",
-    desc: "Gift cards, UPI cash, payouts and loyalty - with 500+ gift card brands to choose from.",
+    title: "500+ brands, one catalogue",
+    desc: "Gift cards, UPI cash, digital gold & silver, travel, merchandise and bill payments - all redeemable in one place.",
   },
   {
     icon: ShieldCheck,
     title: "Enterprise-grade trust",
-    desc: "Bank-level security, compliance-ready payouts and 99.99% uptime for mission-critical programs.",
+    desc: "ISO/IEC 27001:2022 certified, a FACE member, and payouts that run from your own bank account.",
   },
   {
     icon: BarChart3,
-    title: "ROI you can measure",
-    desc: "Real-time dashboards tie every single reward to engagement, retention and revenue impact.",
+    title: "Every rupee tracked",
+    desc: "Real-time dashboards, auto-reconciliation and a full audit trail for every reward and payout.",
   },
 ];
 
@@ -114,8 +114,8 @@ export default function WhyUs() {
           </Reveal>
           <Reveal delay={0.12}>
             <p className="max-w-md text-base leading-relaxed text-contrastfg/60 sm:text-lg">
-              Stop stitching vendors together. Budgetree unifies engagement,
-              loyalty, UPI rewards and payouts - with the speed enterprises need.
+              Since 2019, Budgetree has helped 250+ enterprises reward, pay and
+              engage employees, channel partners and customers across India.
             </p>
           </Reveal>
         </div>

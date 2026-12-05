@@ -100,36 +100,34 @@ export default function Calculator() {
   const [campaigns, setCampaigns] = useState(6);
 
   const volume = team * reward * campaigns;
-  const hoursSaved = Math.round(team * campaigns * 0.08);
-  const costSaved = hoursSaved * 450;
-  const lift = Math.min(28 + campaigns * 2.4 + (reward >= 1000 ? 6 : 0), 84);
-  const fee = Math.max(volume * 0.02, 1);
-  const roi = (volume * (lift / 100) * 0.35 + costSaved) / fee;
+  const yearly = volume * 12;
+  const rewardsYear = team * campaigns * 12;
+  const perPerson = reward * campaigns * 12;
 
   const results = [
     {
       icon: IndianRupee,
-      label: "Monthly reward volume",
+      label: "Monthly reward budget",
       value: volume,
       format: (n: number) => inr(n),
     },
     {
-      icon: Clock3,
-      label: "Manual hours saved / mo",
-      value: hoursSaved,
-      format: (n: number) => `${Math.round(n).toLocaleString("en-IN")} hrs`,
-    },
-    {
       icon: TrendingUp,
-      label: "Est. engagement lift",
-      value: lift,
-      format: (n: number) => `+${n.toFixed(0)}%`,
+      label: "Yearly reward budget",
+      value: yearly,
+      format: (n: number) => inr(n),
     },
     {
       icon: CalcIcon,
-      label: "Projected ROI multiple",
-      value: roi,
-      format: (n: number) => `${n.toFixed(1)}x`,
+      label: "Rewards sent a year",
+      value: rewardsYear,
+      format: (n: number) => Math.round(n).toLocaleString("en-IN"),
+    },
+    {
+      icon: Users,
+      label: "Value per person a year",
+      value: perPerson,
+      format: (n: number) => inr(n),
     },
   ];
 
@@ -137,20 +135,20 @@ export default function Calculator() {
     <section id="roi" className="relative overflow-hidden bg-base py-24 sm:py-32">
       <div className="pointer-events-none absolute right-0 top-0 h-[420px] w-[420px] rounded-full glow-volt" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-        <SectionTag index="07" label="ROI you can measure" />
+        <SectionTag index="07" label="Plan your budget" />
         <div className="mt-5 max-w-2xl">
           <Reveal delay={0.05}>
             <h2 className="font-display text-4xl font-bold leading-[1.02] tracking-tight text-fg sm:text-5xl lg:text-6xl">
               Drag the sliders.{" "}
               <span className="bt-grad-text">
-                See the payoff.
+                Plan your programme.
               </span>
             </h2>
           </Reveal>
           <Reveal delay={0.12}>
             <p className="mt-5 text-base leading-relaxed text-fg/60 sm:text-lg">
-              A live estimate of what automation does to your rewards budget  - 
-              no sales call required.
+              See what your reward programme adds up to - per month, per year
+              and per person - before you talk to us.
             </p>
           </Reveal>
         </div>
@@ -193,9 +191,8 @@ export default function Calculator() {
                 onChange={setCampaigns}
               />
               <p className="rounded-2xl bg-line/5 p-4 text-xs leading-relaxed text-fg/50">
-                Estimates assume 6 min of manual effort saved per reward at
-                ₹450/hr blended cost, plus retention gains modeled from
-                Budgetree customer benchmarks.
+                Simple arithmetic from your inputs. Your proposal reflects your
+                actual mix of gift cards, UPI cash, points and payouts.
               </p>
             </div>
 
@@ -203,7 +200,7 @@ export default function Calculator() {
             <div className="relative border-t border-line/10 bg-raise p-7 sm:p-10 lg:border-l lg:border-t-0">
               <div className="dot-grid pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_40%,black,transparent)]" />
               <p className="relative text-xs font-bold uppercase tracking-[0.22em] text-fg/45">
-                Projected outcome
+                Your programme
               </p>
               <div className="relative mt-6 grid grid-cols-2 gap-4">
                 {results.map((r) => (
@@ -220,53 +217,29 @@ export default function Calculator() {
                 ))}
               </div>
 
-              {/* Growth curve */}
+              {/* Year at a glance */}
               <div className="relative mt-4 overflow-hidden rounded-2xl border border-line/10 bg-line/[0.03] p-4 sm:p-5">
-                <div className="flex items-center justify-between">
-                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-fg/50">
-                    Engagement trajectory
-                  </p>
-                  <span className="rounded-full bg-jade/15 px-2.5 py-1 text-[11px] font-bold text-jade">
-                    {inr(costSaved)} saved / mo
-                  </span>
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-fg/50">Year at a glance</p>
+                  <span className="rounded-full bg-jade/15 px-2.5 py-1 text-[11px] font-bold text-jade">{inr(yearly)} a year</span>
                 </div>
-                <svg viewBox="0 0 400 120" className="mt-2 h-28 w-full">
-                  <defs>
-                    <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" style={{ stopColor: "rgb(var(--c-acc))" }} stopOpacity="0.35" />
-                      <stop offset="100%" style={{ stopColor: "rgb(var(--c-acc))" }} stopOpacity="0" />
-                    </linearGradient>
-                  </defs>
-                  {[30, 60, 90].map((y) => (
-                    <line key={y} x1="0" y1={y} x2="400" y2={y} style={{ stroke: "rgb(var(--c-line) / 0.09)" }} strokeWidth="1" />
+                <div className="mt-4 flex h-28 items-end gap-1.5">
+                  {Array.from({ length: 12 }).map((_, i) => (
+                    <motion.span
+                      key={i}
+                      className="flex-1 rounded-t-md bg-gradient-to-t from-electric/40 to-cyan"
+                      initial={{ height: "4%" }}
+                      whileInView={{ height: `${((i + 1) / 12) * 100}%` }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.6, delay: i * 0.05, ease: EASE }}
+                    />
                   ))}
-                  <motion.path
-                    d="M0,105 C50,100 80,88 120,80 C170,68 200,72 250,52 C300,32 340,30 400,10 L400,120 L0,120 Z"
-                    fill="url(#areaFill)"
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 1, delay: 0.8 }}
-                  />
-                  <motion.path
-                    d="M0,105 C50,100 80,88 120,80 C170,68 200,72 250,52 C300,32 340,30 400,10"
-                    fill="none"
-                    style={{ stroke: "rgb(var(--c-acc))" }}
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    initial={{ pathLength: 0 }}
-                    whileInView={{ pathLength: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 1.8, ease: EASE }}
-                  />
-                  <motion.circle
-                    cx="400" cy="10" r="5" style={{ fill: "rgb(var(--c-acc))" }}
-                    initial={{ scale: 0, opacity: 0 }}
-                    whileInView={{ scale: 1, opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 1.7, type: "spring", stiffness: 300, damping: 12 }}
-                  />
-                </svg>
+                </div>
+                <div className="mt-2 flex justify-between text-[10px] font-semibold text-fg/40">
+                  <span>Month 1</span>
+                  <span>Month 6</span>
+                  <span>Month 12</span>
+                </div>
               </div>
             </div>
           </div>

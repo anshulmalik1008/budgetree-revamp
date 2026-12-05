@@ -41,9 +41,9 @@ export default function CtaFooter() {
               <BadgeCheck className="h-4 w-4" /> Join 250+ enterprises
             </span>
             <h2 className="mx-auto mt-6 max-w-3xl font-display text-4xl font-bold leading-[1.0] tracking-tight text-fg sm:text-6xl">
-              Launch your first campaign in{" "}
+              Launch your next programme{" "}
               <span className="bt-grad-text">
-                under 24 hours.
+                with Budgetree.
               </span>
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-fg/60 sm:text-lg">

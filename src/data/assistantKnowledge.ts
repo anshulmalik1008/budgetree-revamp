@@ -20,7 +20,7 @@ export const LIVE_KNOWLEDGE: KnowledgeItem[] = [
     details: [
       "It unifies digital rewards, loyalty campaigns, UPI cash rewards, payouts, bill payments and gift-card solutions.",
       "Teams can configure campaigns, onboard audiences and track rewards, redemptions, engagement and ROI in dashboards.",
-      "The website promotes API-first onboarding, guided implementation and a typical go-live target of under 24 hours; custom integrations may take longer.",
+      "Onboarding is guided by the Budgetree team; timelines depend on the products and integrations in scope.",
       "It serves enterprise use cases across BFSI, retail, e-commerce, automotive, healthcare, travel, education and other sectors."
     ],
     keywords: ["about", "kaam", "kya", "company", "business", "services", "products", "overview", "काम", "क्या करता", "features"],
@@ -110,7 +110,7 @@ export const LIVE_KNOWLEDGE: KnowledgeItem[] = [
       "Step 1: select the rewards, loyalty or payout use case and complete required onboarding/KYC.",
       "Step 2: configure reward type, audience, budgets and integrations.",
       "Step 3: launch the program and monitor rewards, redemptions and ROI.",
-      "The public website describes guided onboarding and a typical launch target of under 24 hours, depending on scope.",
+      "Onboarding is guided by the Budgetree team; launch timelines depend on scope.",
       "Use the Book Demo page for a walkthrough and discuss commercial terms with sales."
     ],
     keywords: ["onboard", "onboarding", "kyc", "how works", "kaise", "process", "start", "setup", "demo"],

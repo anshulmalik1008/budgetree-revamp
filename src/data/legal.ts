@@ -89,7 +89,7 @@ export const LEGAL: LegalDoc[] = [
       {
         h: "5. Liability & termination",
         body: [
-          "The service is provided with enterprise SLAs (99.99% uptime target). Our aggregate liability is limited to fees paid in the preceding 12 months; we are not liable for indirect losses.",
+          "The service is provided under the service levels agreed in your contract. Our aggregate liability is limited to fees paid in the preceding 12 months; we are not liable for indirect losses.",
           "Either party may terminate for material breach with 30 days' notice. Sections on IP, liability and confidentiality survive termination.",
         ],
       },

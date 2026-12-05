@@ -3,7 +3,6 @@ import { INDUSTRIES_FULL } from "@/data/industries";
 import { CATEGORIES } from "@/data/portfolio";
 import { POSTS } from "@/data/blog";
 import { SERVICES } from "@/data/services";
-import { products as SUITE } from "@/data/suiteProducts";
 
 const BASE = "https://budgetree.in";
 
@@ -23,7 +22,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...INDUSTRIES_FULL.map((i) => page(`/solutions/${i.slug}`, 0.8)),
     ...CATEGORIES.flatMap((c) => c.offerings.map((o) => page(`/platform/${c.slug}/${o.slug}`, 0.8))),
     ...SERVICES.map((s) => page(`/${s.slug}`, 0.8)),
-    ...SUITE.map((p) => page(`/products/suite/${p.slug}`, 0.6)),
     page("/solutions", 0.8),
     page("/about", 0.7),
     page("/contact", 0.7),
