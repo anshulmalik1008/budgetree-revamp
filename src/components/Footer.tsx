@@ -126,7 +126,7 @@ export default function Footer() {
                 <Phone className="h-4 w-4 text-acc" /> +91 91939 11100
               </a>
               <p className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-acc" /> Greater Noida, Uttar Pradesh, India
+                <MapPin className="h-4 w-4 text-acc" /> Greater Noida West, Uttar Pradesh, India
               </p>
             </div>
           </div>
