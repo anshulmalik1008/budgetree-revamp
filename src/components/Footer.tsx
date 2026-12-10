@@ -2,6 +2,7 @@ import { BadgeCheck, Landmark, Mail, MapPin, Phone, Plus, ShieldCheck } from "lu
 import Logo from "./Logo";
 import NewsletterForm from "./NewsletterForm";
 import { CATEGORIES, offeringHref } from "@/data/portfolio";
+import { PROGRAM_TYPES } from "@/data/portfolioDetails";
 
 type Col = { head: string; links: Array<{ label: string; href: string }> };
 
@@ -56,6 +57,30 @@ const COLS: Col[] = [
     ],
   },
 ];
+
+const PROGRAM_LABELS: Record<string, string> = {
+  "Channel Loyalty": "Channel Loyalty Program",
+  "Shared Loyalty": "Shared Loyalty Programs",
+  "Dealer Education": "Dealer Education programs",
+  "Dealer Loyalty": "Dealer loyalty Programs",
+  "Dealer Incentives": "Dealer Incentives Program",
+  "Earn & Burn": "Earn & Burn Programs",
+  "Festive Rewards": "Festive Rewards Program",
+  "Gamified Rewards": "Gamified Rewards Program",
+  "In-store Sales Training": "Instore sales Training",
+  "In-store Promotions": "Instore Promote Management",
+  "Influencer Loyalty": "Influencer Loyalty Programs",
+  "Product Launch": "Product Launch Programs",
+  "Product Sampling": "Product Sampling Programs",
+  "Partner Training": "Partner Training Programs",
+  "Paid Loyalty": "Paid Loyalty Programs",
+  "Partner Payout": "Partner Payout programs",
+  "Perks Rewards": "Perks Rewards Program",
+  "Retailer Loyalty": "Retailer Loyalty Programs",
+  "Referral Rewards": "Referral rewards Program",
+  "Sales Incentives": "Sales Incentives Program",
+  "Scratch Card Campaigns": "Scratch Card Campaign",
+};
 
 const LEGAL = [
   { label: "Privacy Policy", href: "/privacypolicy" },
@@ -154,12 +179,19 @@ export default function Footer() {
           ))}
         </div>
 
-        {/* oversized wordmark */}
-        <div aria-hidden className="pointer-events-none select-none overflow-hidden border-t border-line/10 pt-8">
-          <p className="bt-grad-text text-center font-display text-[17vw] font-bold leading-[0.9] tracking-[-0.05em] opacity-20 xl:text-[200px]">
-            budgetree
-          </p>
-        </div>
+        {/* Service programs, sourced from the shared loyalty program catalogue. */}
+        <nav aria-label="Services Programs" className="border-t border-line/10 py-8 sm:py-10">
+          <h2 className="mb-4 font-display text-base font-semibold text-fg">Services Programs</h2>
+          <ul className="flex flex-wrap gap-x-5 gap-y-3">
+            {PROGRAM_TYPES.map((program) => (
+              <li key={program} className="max-w-full">
+                <a href="/platform/loyalty" className="text-sm leading-relaxed text-fg/75 transition hover:text-acc hover:underline focus-visible:underline">
+                  {PROGRAM_LABELS[program] ?? program}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <div className="flex flex-col items-center justify-between gap-4 border-t border-line/10 pt-6 text-xs text-fg/65 md:flex-row">
           <p>© {new Date().getFullYear()} Budgetree Technology Pvt. Ltd. All rights reserved.</p>
