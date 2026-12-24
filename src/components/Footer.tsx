@@ -1,5 +1,6 @@
 import { BadgeCheck, Landmark, Mail, MapPin, Phone, Plus, ShieldCheck } from "lucide-react";
 import Logo from "./Logo";
+import { LOYALTY_GROUPS, LOYALTY_PAGES, loyaltyHref } from "@/data/loyaltySolutions";
 import NewsletterForm from "./NewsletterForm";
 import { CATEGORIES, offeringHref } from "@/data/portfolio";
 import { PROGRAM_TYPES } from "@/data/portfolioDetails";
@@ -178,6 +179,22 @@ export default function Footer() {
             <Column key={c.head} c={c} />
           ))}
         </div>
+
+        <nav aria-label="Loyalty and promotions solutions" className="border-t border-line/10 py-8 sm:py-10">
+          <h2 className="mb-6 font-display text-lg font-semibold text-fg">
+            <a href="/loyalty" className="hover:text-acc">Loyalty &amp; Promotions Solutions</a>
+          </h2>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {LOYALTY_GROUPS.map((group) => (
+              <div key={group.id}>
+                <h3 className="mb-3 text-sm font-bold text-fg">
+                  <a href={loyaltyHref(group.id)} className="hover:text-acc hover:underline">{group.name}</a>
+                </h3>
+                <LinkList c={{ head: group.name, links: LOYALTY_PAGES.filter((page) => page.group === group.id).map((page) => ({ label: page.name, href: loyaltyHref(page.slug) })) }} />
+              </div>
+            ))}
+          </div>
+        </nav>
 
         {/* Service programs, sourced from the shared loyalty program catalogue. */}
         <nav aria-label="Services Programs" className="border-t border-line/10 py-8 sm:py-10">
