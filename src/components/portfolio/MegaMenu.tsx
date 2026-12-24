@@ -5,6 +5,7 @@ import {
   Award,
   Mail,
   MapPin,
+  Megaphone,
   ShieldCheck,
   ArrowRight,
   ArrowUpRight,
@@ -31,6 +32,7 @@ import {
   Smartphone,
   Sparkles,
   Store,
+  UsersRound,
   Users,
   Workflow,
   type LucideIcon,
@@ -39,11 +41,12 @@ import { useRef, useState } from "react";
 import { CATEGORIES, offeringHref } from "@/data/portfolio";
 import { INDUSTRIES_FULL, INDUSTRY_GROUPS, productRef } from "@/data/industries";
 import { POSTS } from "@/data/blog";
+import { LOYALTY_GROUPS, LOYALTY_PAGES, loyaltyHref } from "@/data/loyaltySolutions";
 import { EASE, cn } from "../ui";
 import { col } from "../shared";
 import Scene3D from "./Scene3D";
 
-export type MenuKey = "products" | "solutions" | "services" | "developers" | "resources" | "about";
+export type MenuKey = "products" | "loyalty" | "solutions" | "services" | "developers" | "resources" | "about";
 
 /* Hubble-style menu building blocks:
    a small grey section label, a two-column grid of rows (icon tile + title
@@ -329,6 +332,41 @@ function ProductsPanel({ onNavigate }: { onNavigate: () => void }) {
           {open && <Preview catSlug={cat.slug} slug={focus} onNavigate={onNavigate} />}
         </div>
       </motion.div>
+    </Panel>
+  );
+}
+
+function LoyaltyPanel({ onNavigate }: { onNavigate: () => void }) {
+  const icons = { "consumer-promotions": Megaphone, "store-activations": Store, "rewards-incentives": Gift, "loyalty-solutions": UsersRound };
+  return (
+    <Panel className="w-[min(1080px,96vw)]">
+      <div className="grid gap-3 p-3 sm:grid-cols-2 xl:grid-cols-4">
+        {LOYALTY_GROUPS.map((group) => {
+          const Icon = icons[group.id];
+          return (
+            <section key={group.id} className="rounded-2xl border border-line/10 bg-base/50 p-3">
+              <a href={loyaltyHref(group.id)} onClick={onNavigate} className="flex items-center gap-2.5 rounded-xl px-2 py-2 hover:bg-line/[0.06]">
+                <span className="grid h-9 w-9 place-items-center rounded-xl" style={{ color: group.color, backgroundColor: group.color + "18" }}>
+                  <Icon className="h-4 w-4" />
+                </span>
+                <span className="text-sm font-bold text-fg">{group.name}</span>
+              </a>
+              <p className="px-2 pb-2 text-xs leading-relaxed text-fg/60">{group.description}</p>
+              <div className="space-y-0.5">
+                {LOYALTY_PAGES.filter((page) => page.group === group.id).map((page) => (
+                  <a key={page.slug} href={loyaltyHref(page.slug)} onClick={onNavigate} className="group flex items-center justify-between gap-2 rounded-lg px-2 py-2 text-[12px] font-medium leading-snug text-fg/75 hover:bg-line/[0.06] hover:text-fg">
+                    {page.name}
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-fg/55 group-hover:text-fg" />
+                  </a>
+                ))}
+              </div>
+            </section>
+          );
+        })}
+      </div>
+      <div className="border-t border-line/10 p-2">
+        <FooterRow icon={UsersRound} label="Explore all loyalty solutions" href="/loyalty" onNavigate={onNavigate} />
+      </div>
     </Panel>
   );
 }
@@ -701,6 +739,7 @@ function AboutPanel({ onNavigate }: { onNavigate: () => void }) {
 
 export function MenuPanel({ which, onNavigate }: { which: MenuKey; onNavigate: () => void }) {
   if (which === "products") return <ProductsPanel onNavigate={onNavigate} />;
+  if (which === "loyalty") return <LoyaltyPanel onNavigate={onNavigate} />;
   if (which === "solutions") return <SolutionsPanel onNavigate={onNavigate} />;
   if (which === "developers") return <DevelopersPanel onNavigate={onNavigate} />;
   if (which === "about") return <AboutPanel onNavigate={onNavigate} />;

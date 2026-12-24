@@ -38,9 +38,11 @@ import ThemeToggle from "./ThemeToggle";
 import { MenuPanel, type MenuKey } from "./portfolio/MegaMenu";
 import { CATEGORIES, offeringHref } from "@/data/portfolio";
 import { INDUSTRIES_FULL, INDUSTRY_GROUPS } from "@/data/industries";
+import { LOYALTY_GROUPS, LOYALTY_PAGES, loyaltyHref } from "@/data/loyaltySolutions";
 
 const LINKS: Array<{ label: string; href: string; menu?: MenuKey }> = [
   { label: "Products", href: "/platform", menu: "products" },
+  { label: "Loyalty", href: "/loyalty", menu: "loyalty" },
   { label: "Solutions", href: "/solutions", menu: "solutions" },
   { label: "Services", href: "/supergift", menu: "services" },
   { label: "Developers", href: "/developers/docs", menu: "developers" },
@@ -338,6 +340,25 @@ export default function Navbar() {
                       ))}
                     </div>
                   ))}
+                </div>
+              </MobileSection>
+              <MobileSection title="Loyalty" open={mob === "loyalty"} onToggle={() => setMob(mob === "loyalty" ? null : "loyalty")}>
+                <div className="space-y-4">
+                  {LOYALTY_GROUPS.map((group) => (
+                    <div key={group.id}>
+                      <a href={loyaltyHref(group.id)} onClick={() => setOpen(false)} className="flex items-center px-2 py-1 text-xs font-bold uppercase tracking-widest text-fg/65">
+                        {group.name}
+                      </a>
+                      {LOYALTY_PAGES.filter((page) => page.group === group.id).map((page) => (
+                        <a key={page.slug} href={loyaltyHref(page.slug)} onClick={() => setOpen(false)} className="flex items-center justify-between gap-3 rounded-xl px-2 py-2.5 text-sm text-fg/85 hover:bg-line/5">
+                          {page.name}<ArrowUpRight className="h-4 w-4 text-fg/60" />
+                        </a>
+                      ))}
+                    </div>
+                  ))}
+                  <a href="/loyalty" onClick={() => setOpen(false)} className="flex items-center gap-2 px-2 py-2 text-sm font-semibold text-fg">
+                    All loyalty solutions <ArrowRight className="h-4 w-4" />
+                  </a>
                 </div>
               </MobileSection>
               <MobileSection title="Solutions" open={mob === "solutions"} onToggle={() => setMob(mob === "solutions" ? null : "solutions")}>

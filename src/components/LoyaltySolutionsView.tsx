@@ -61,7 +61,7 @@ function JourneyPreview({ page }: { page: LoyaltyPage }) {
 export function LoyaltyDetail({ page }: { page: LoyaltyPage }) {
   const group = getLoyaltyGroup(page.group)!;
   const related = LOYALTY_PAGES.filter((p) => p.group === page.group && p.slug !== page.slug);
-  const icons = [Layers3, Workflow, BarChart3];
+  const icons = [Layers3, Workflow, BarChart3, BadgeCheck];
   return (
     <main className="overflow-x-clip">
       <section className="relative pb-14 pt-32 sm:pt-36">
@@ -95,6 +95,23 @@ export function LoyaltyDetail({ page }: { page: LoyaltyPage }) {
                 <p className="mt-2 text-sm leading-relaxed text-fg/70">{item.description}</p>
               </article>;
             })}
+          </div>
+        </div>
+      </section>
+      <section className="border-y border-line/10 bg-raise/40 py-14 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <p className="text-xs font-bold uppercase tracking-widest text-fg/60">Why this matters</p>
+          <p className="mt-3 max-w-3xl text-lg leading-relaxed text-fg/80">{page.why}</p>
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {page.benefits.map((benefit, i) => (
+              <article key={benefit.title} className="rounded-2xl border border-line/10 bg-base p-5">
+                <span className="grid h-8 w-8 place-items-center rounded-full" style={{ color: group.color, background: group.color + "18" }}>
+                  <Check className="h-4 w-4" strokeWidth={2.5} />
+                </span>
+                <h2 className="mt-4 font-semibold text-fg">{benefit.title}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-fg/70">{benefit.description}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
